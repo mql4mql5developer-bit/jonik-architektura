@@ -1,0 +1,57 @@
+name: Build and deploy
+
+# Buduje stronę i publikuje ją na GitHub Pages po każdym commicie na main.
+# Panel administratora commituje wpisy i zdjęcia, więc ten workflow jest tym,
+# co faktycznie publikuje zmiany wprowadzone przez administratora.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Nowy commit anuluje trwającą budowę, ale nie przerywa publikacji w toku.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+        env:
+          # Po podpięciu własnej domeny ustaw zmienną repozytorium
+          # CUSTOM_DOMAIN (Settings, Secrets and variables, Actions, Variables)
+          # na przykład na jonik-architektura.pl. Wtedy adresy przestaną
+          # zawierać nazwę repozytorium.
+          CUSTOM_DOMAIN: ${{ vars.CUSTOM_DOMAIN }}
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

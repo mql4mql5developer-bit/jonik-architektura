@@ -1,0 +1,44 @@
+---
+import { AREA_COUNTIES } from '../consts';
+
+/* Wszystkie liczby są sprawdzalne: powiaty z obszaru działania, dwie
+   technologie, którymi biuro faktycznie się zajmuje, oraz numer wpisu
+   do wykazu Ministerstwa Rozwoju i Technologii. */
+const facts = [
+  {
+    value: AREA_COUNTIES.length.toString(),
+    unit: 'powiatów',
+    detail: AREA_COUNTIES.join(', '),
+  },
+  {
+    value: '2',
+    unit: 'technologie',
+    detail: 'konstrukcje tradycyjne murowane i drewniane szkieletowe',
+  },
+  {
+    value: '22255',
+    unit: 'numer wpisu',
+    detail: 'wykaz osób uprawnionych Ministerstwa Rozwoju i Technologii',
+  },
+];
+---
+
+<section class="border-b border-line">
+  <div class="shell">
+    <dl class="grid divide-y divide-line md:grid-cols-3 md:divide-x md:divide-y-0">
+      {
+        facts.map((fact, i) => (
+          <div class:list={['reveal py-8 md:py-10', i > 0 && 'md:pl-8', i < 2 && 'md:pr-8']}>
+            <dt class="flex items-baseline gap-2">
+              <span class="text-3xl font-semibold tabular-nums md:text-[2.125rem]">
+                {fact.value}
+              </span>
+              <span class="text-[0.9375rem] text-muted">{fact.unit}</span>
+            </dt>
+            <dd class="mt-2 text-[0.9375rem] leading-relaxed text-ink-soft">{fact.detail}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

@@ -1,0 +1,36 @@
+---
+import Icon from './Icon.astro';
+import { url } from '../lib/url';
+
+interface Props {
+  title: string;
+  lead?: string;
+  breadcrumb?: { label: string; href: string }[];
+}
+
+const { title, lead, breadcrumb = [] } = Astro.props;
+---
+
+<section class="border-b border-line pt-12 pb-14 md:pt-16 md:pb-20">
+  <div class="shell">
+    {
+      breadcrumb.length > 0 && (
+        <nav aria-label="Ścieżka nawigacji" class="mb-6">
+          <ol class="flex flex-wrap items-center gap-1.5 text-sm text-muted">
+            {breadcrumb.map((crumb, i) => (
+              <li class="flex items-center gap-1.5">
+                {i > 0 && <Icon name="caret-right" size={12} class="text-line-strong" />}
+                <a href={url(crumb.href)} class="transition-colors hover:text-ink">
+                  {crumb.label}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
+
+    <h1 class="max-w-[20ch] text-3xl leading-[1.1] font-semibold md:text-5xl">{title}</h1>
+    {lead && <p class="mt-6 max-w-[62ch] text-lg leading-relaxed text-ink-soft">{lead}</p>}
+  </div>
+</section>

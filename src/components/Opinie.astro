@@ -1,0 +1,49 @@
+---
+import Icon from './Icon.astro';
+import SectionHeader from './SectionHeader.astro';
+import { SITE } from '../consts';
+import { formatDateShort } from '../lib/url';
+import data from '../data/opinie.json';
+---
+
+<section class="py-20 md:py-28">
+  <div class="shell">
+    <SectionHeader
+      title="Co mówią klienci po odbiorze dokumentacji"
+      lead={data.zrodlo}
+    />
+
+    <!-- Poziomy przesuw zamiast siatki: opinii jest siedem, a każda ma być
+         przeczytana w całości, nie przycięta do trzech kolumn. -->
+    <ul class="scroll-row mt-12 -mx-5 px-5 md:-mx-10 md:px-10">
+      {
+        data.opinie.map((opinia) => (
+          <li class="w-[19rem] rounded-[2px] border border-line bg-surface p-6 sm:w-[22rem]">
+            <Icon name="quotes" weight="fill" size={20} class="text-accent" />
+            <blockquote class="mt-4 leading-relaxed text-ink">{opinia.cytat}</blockquote>
+            <div class="mt-5 border-t border-line pt-4">
+              <p class="text-[0.9375rem] font-medium">{opinia.autor}</p>
+              <p class="mt-0.5 text-sm text-muted">
+                opinia w Google, {formatDateShort(opinia.data)}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <a
+      href={SITE.googleReviews}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="group mt-8 inline-flex items-center gap-2 text-[0.9375rem] font-medium transition-colors hover:text-accent"
+    >
+      Wszystkie opinie w Google
+      <Icon
+        name="arrow-up-right"
+        size={16}
+        class="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+      />
+    </a>
+  </div>
+</section>

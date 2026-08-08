@@ -1,0 +1,79 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { url } from '../lib/url';
+import { resolveImage } from '../lib/media';
+import galleries from '../data/galleries.json';
+
+interface Props {
+  /* Na stronie głównej pokazujemy skrót, na podstronie pełną listę. */
+  layout?: 'home' | 'page';
+}
+
+const { layout = 'home' } = Astro.props;
+
+/* Pierwsza kategoria dostaje szerszy kafel: ma najwięcej zdjęć i najlepiej
+   pokazuje, czym biuro zajmuje się na co dzień. */
+const spans = ['lg:col-span-8', 'lg:col-span-4', 'lg:col-span-4', 'lg:col-span-4', 'lg:col-span-4'];
+const ratios = [
+  'aspect-[3/2]',
+  'aspect-[3/4] lg:aspect-[3/4]',
+  'aspect-[4/3]',
+  'aspect-[4/3]',
+  'aspect-[4/3]',
+];
+---
+
+<div class="grid gap-4 lg:grid-cols-12">
+  {
+    galleries.categories.map((category, i) => {
+      const cover = resolveImage(category.cover);
+      return (
+        <article
+          class:list={[
+            'reveal group relative overflow-hidden rounded-[2px] border border-line bg-surface',
+            spans[i % spans.length],
+          ]}
+        >
+          <a href={url(`/realizacje/${category.slug}/`)} class="block">
+            {cover && (
+              <Image
+                src={cover}
+                alt={`${category.title}: zdjęcie z galerii`}
+                widths={[420, 700, 1100, 1500]}
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                class:list={[
+                  'w-full rounded-none object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]',
+                  ratios[i % ratios.length],
+                ]}
+                loading={layout === 'page' && i < 2 ? 'eager' : 'lazy'}
+              />
+            )}
+
+            <div class="flex items-start justify-between gap-4 p-6">
+              <div>
+                <h3 class="text-lg font-semibold">{category.title}</h3>
+                <p class="mt-2 max-w-[48ch] text-[0.9375rem] leading-relaxed text-ink-soft">
+                  {category.summary}
+                </p>
+                <p class="mt-3 text-sm text-muted tabular-nums">
+                  {category.images.length}{' '}
+                  {category.images.length === 1
+                    ? 'zdjęcie'
+                    : category.images.length < 5
+                      ? 'zdjęcia'
+                      : 'zdjęć'}
+                </p>
+              </div>
+              <Icon
+                name="arrow-up-right"
+                size={18}
+                class="mt-1 shrink-0 text-muted transition-colors group-hover:text-accent"
+              />
+            </div>
+          </a>
+        </article>
+      );
+    })
+  }
+</div>

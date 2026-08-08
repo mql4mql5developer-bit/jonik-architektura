@@ -1,0 +1,133 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Gallery from '../../components/Gallery.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import Icon from '../../components/Icon.astro';
+import PostCard from '../../components/PostCard.astro';
+import { resolveImage } from '../../lib/media';
+import { url, formatDate, absolute } from '../../lib/url';
+import { SITE } from '../../consts';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+    (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+  );
+
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      /* Trzy kolejne wpisy pod tekstem, żeby czytelnik nie kończył ślepą uliczką. */
+      more: [...posts.slice(i + 1), ...posts.slice(0, i)].slice(0, 3),
+    },
+  }));
+}
+
+const { post, more } = Astro.props;
+const { Content } = await render(post);
+
+const cover = resolveImage(post.data.cover);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.excerpt,
+  datePublished: post.data.date.toISOString(),
+  url: absolute(`/aktualnosci/${post.id}/`, Astro.site),
+  author: { '@type': 'Organization', name: SITE.name },
+  publisher: { '@id': absolute('/#organizacja', Astro.site) },
+  ...(cover ? { image: absolute(cover.src, Astro.site) } : {}),
+};
+---
+
+<Base title={post.data.title} description={post.data.excerpt} schema={schema}>
+  <article>
+    <header class="border-b border-line pt-12 pb-12 md:pt-16">
+      <div class="shell">
+        <nav aria-label="Ścieżka nawigacji" class="mb-6">
+          <ol class="flex flex-wrap items-center gap-1.5 text-sm text-muted">
+            <li><a href={url('/')} class="transition-colors hover:text-ink">Strona główna</a></li>
+            <li class="flex items-center gap-1.5">
+              <Icon name="caret-right" size={12} class="text-line-strong" />
+              <a href={url('/aktualnosci/')} class="transition-colors hover:text-ink">Aktualności</a>
+            </li>
+          </ol>
+        </nav>
+
+        <p class="text-sm text-muted">
+          <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+        </p>
+
+        <h1 class="mt-3 max-w-[22ch] text-3xl leading-[1.1] font-semibold md:text-[2.75rem]">
+          {post.data.title}
+        </h1>
+
+        <p class="mt-6 max-w-[62ch] text-lg leading-relaxed text-ink-soft">{post.data.excerpt}</p>
+
+        {
+          post.data.tags.length > 0 && (
+            <ul class="mt-7 flex flex-wrap gap-2">
+              {post.data.tags.map((tag) => (
+                <li class="rounded-[2px] border border-line px-3 py-1.5 text-sm text-muted">
+                  {tag}
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+    </header>
+
+    {
+      cover && (
+        <div class="shell pt-10">
+          <Image
+            src={cover}
+            alt={post.data.coverAlt ?? ''}
+            widths={[720, 1080, 1440]}
+            sizes="(min-width: 1024px) 76rem, 100vw"
+            class="aspect-[16/9] w-full object-cover"
+            loading="eager"
+          />
+        </div>
+      )
+    }
+
+    <div class="shell py-12 md:py-16">
+      <div class="prose-jonik max-w-[68ch]">
+        <Content />
+      </div>
+
+      {
+        post.data.gallery.length > 0 && (
+          <div class="mt-14 border-t border-line pt-12">
+            <h2 class="text-lg font-semibold">Zdjęcia</h2>
+            <div class="mt-6">
+              <Gallery images={post.data.gallery} />
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </article>
+
+  {
+    more.length > 0 && (
+      <section class="border-t border-line bg-surface py-16 md:py-20">
+        <div class="shell">
+          <h2 class="text-lg font-semibold">Zobacz też</h2>
+          <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {more.map((other) => (
+              <PostCard post={other} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <ContactBand />
+</Base>

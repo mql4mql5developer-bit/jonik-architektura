@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import RealizacjeGrid from '../../components/RealizacjeGrid.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import galleries from '../../data/galleries.json';
+
+const total = galleries.categories.reduce((sum, c) => sum + c.images.length, 0);
+---
+
+<Base
+  title="Realizacje"
+  description="Galerie z budów prowadzonych przez Jonik Architektura oraz rysunki z dokumentacji projektowej: konstrukcje murowane i szkieletowe, projekty indywidualne, adaptacje i wizualizacje wnętrz."
+>
+  <PageHero
+    title="Realizacje"
+    lead={`${total} zdjęć z placów budowy i plansz z dokumentacji, pogrupowanych według rodzaju zlecenia.`}
+    breadcrumb={[
+      { label: 'Strona główna', href: '/' },
+      { label: 'Realizacje', href: '/realizacje/' },
+    ]}
+  />
+
+  <div class="shell py-16 md:py-20">
+    <RealizacjeGrid layout="page" />
+  </div>
+
+  <ContactBand />
+</Base>

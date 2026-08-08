@@ -1,0 +1,226 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import ContactBand from '../components/ContactBand.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../consts';
+import { url, absolute } from '../lib/url';
+import { resolveImage } from '../lib/media';
+
+const city = 'Zgorzelec';
+
+const foto = resolveImage(
+  '/src/media/realizacje/nadzor-budowy-konstrukcje-szkieletowe/nadzor-budowy-konstrukcje-szkieletowe-02.jpg'
+)!;
+const rysunek = resolveImage(
+  '/src/media/realizacje/projekty-indywidualne/projekty-indywidualne-04.jpg'
+)!;
+
+const gminy = ['Zgorzelec', 'Bogatynia', 'Pieńsk', 'Węgliniec', 'Zawidów', 'Sulików'];
+
+const faq = [
+  {
+    q: 'Dojeżdżacie na działkę w Zgorzelcu i okolicach?',
+    a: 'Tak. Oględziny działki są dla nas standardowym elementem wyceny, nie usługą dodatkową. Cały powiat zgorzelecki mieści się w promieniu bezpłatnego dojazdu.',
+  },
+  {
+    q: 'Ile trwa adaptacja projektu gotowego?',
+    a: 'Sama adaptacja to zwykle kwestia kilku tygodni. Więcej czasu zajmują rzeczy niezależne od biura: mapa do celów projektowych od geodety, badania gruntu, warunki przyłączeniowe od gestorów sieci oraz termin urzędu.',
+  },
+  {
+    q: 'Czy załatwiacie pozwolenie na budowę?',
+    a: 'Tak. Kompletujemy dokumentację, składamy wniosek i prowadzimy sprawę w Starostwie Powiatowym w Zgorzelcu aż do decyzji. Inwestor podpisuje pełnomocnictwo i nie musi jeździć do urzędu.',
+  },
+  {
+    q: 'Mam warunki zabudowy, a nie plan miejscowy. To problem?',
+    a: 'Nie. Decyzja o warunkach zabudowy jest równorzędną podstawą projektowania. Trzeba tylko zaprojektować budynek zgodnie z jej zapisami: kątem dachu, wysokością, szerokością elewacji frontowej i linią zabudowy.',
+  },
+  {
+    q: 'Prowadzicie też budowę, nie tylko projekt?',
+    a: 'Tak, obejmujemy funkcję kierownika budowy przy konstrukcjach murowanych i drewnianych szkieletowych. Można zamówić samą dokumentację, sam nadzór albo obie usługi razem.',
+  },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: `Biuro projektowe ${city}`,
+    serviceType: 'Projektowanie budowlane i nadzór budowy',
+    provider: { '@id': absolute('/#organizacja', Astro.site) },
+    areaServed: { '@type': 'City', name: city },
+    url: absolute('/biuro-projektowe-zgorzelec/', Astro.site),
+  },
+];
+---
+
+<Base
+  title={`Biuro projektowe ${city}: projekty domów, adaptacje, kierownik budowy`}
+  description="Adaptacje projektów, projekty indywidualne i kierownik budowy w Zgorzelcu i powiecie zgorzeleckim. Dojazd na działkę i prowadzenie sprawy w Starostwie Powiatowym w Zgorzelcu."
+  schema={schema}
+>
+  <PageHero
+    title="Biuro projektowe Zgorzelec: projekty domów i budynków usługowych"
+    lead="Adaptacje projektów gotowych, projekty indywidualne, świadectwa energetyczne i kierownik budowy dla inwestorów ze Zgorzelca oraz z całego powiatu zgorzeleckiego."
+    breadcrumb={[
+      { label: 'Strona główna', href: '/' },
+      { label: 'Obszar działania', href: '/obszar-dzialania/' },
+      { label: `Biuro projektowe ${city}`, href: '/biuro-projektowe-zgorzelec/' },
+    ]}
+  />
+
+  <div class="shell py-16 md:py-20">
+    <div class="grid gap-14 lg:grid-cols-12 lg:gap-16">
+      <div class="prose-jonik lg:col-span-7">
+        <p class="text-lg text-ink">
+          Zgorzelec leży na zachodnim krańcu naszego obszaru, ale jeździmy tu regularnie od lat.
+          Powiat zgorzelecki ma swoją specyfikę: dużo działek po dawnej zabudowie poniemieckiej,
+          sporo terenów objętych ochroną konserwatorską i gminy, które prowadzą politykę
+          przestrzenną bardzo różnie. To wszystko trzeba sprawdzić, zanim ktokolwiek kupi projekt.
+        </p>
+
+        <h2>Od czego zaczynamy na działce w powiecie zgorzeleckim</h2>
+        <p>
+          Pierwsze pytanie zawsze brzmi tak samo: czy działka jest objęta miejscowym planem
+          zagospodarowania przestrzennego, czy trzeba wystąpić o decyzję o warunkach zabudowy. To
+          rozróżnienie decyduje o wszystkim, co dalej. Gminy powiatu zgorzeleckiego mają plany
+          pokryte bardzo nierówno. Część terenów w mieście Zgorzelec jest objęta planem, znaczna
+          część działek w gminach wiejskich nie.
+        </p>
+        <p>
+          Jeśli plan istnieje, czytamy go razem z inwestorem i mówimy wprost, co się zmieści na
+          działce, a co nie. Jeśli planu nie ma, przygotowujemy wniosek o warunki zabudowy i
+          prowadzimy tę sprawę. W praktyce to właśnie na tym etapie najczęściej okazuje się, że
+          wybrany z katalogu projekt trzeba zamienić na inny, bo nie mieści się w wymaganym kącie
+          dachu albo w linii zabudowy.
+        </p>
+
+        <h2>Zabudowa poniemiecka i tereny pod ochroną konserwatorską</h2>
+        <p>
+          W Zgorzelcu i w gminach ościennych trafiamy na budynki przedwojenne dużo częściej niż w
+          pozostałych powiatach, które obsługujemy. Rozbudowa, nadbudowa albo zmiana sposobu
+          użytkowania takiego obiektu wymaga inwentaryzacji stanu istniejącego, a czasem także
+          uzgodnienia z konserwatorem zabytków. Robimy jedno i drugie. Inwentaryzację wykonujemy
+          samodzielnie, z pomiarem na miejscu, bo dokumentacja archiwalna przy takich budynkach
+          bywa niekompletna albo nie zgadza się ze stanem faktycznym.
+        </p>
+
+        <h2>Formalności w Starostwie Powiatowym w Zgorzelcu</h2>
+        <p>
+          Wnioski o pozwolenie na budowę dla całego powiatu rozpatruje Wydział Architektury i
+          Budownictwa Starostwa Powiatowego w Zgorzelcu. Ustawowy termin na wydanie decyzji to 65
+          dni od złożenia kompletnego wniosku, przy czym do tego terminu nie wlicza się czasu,
+          którego urząd potrzebuje na wezwanie do uzupełnienia braków. Dlatego pilnujemy, żeby
+          wniosek od razu był kompletny. Przy zgłoszeniu zamiaru budowy urząd ma 21 dni na
+          wniesienie sprzeciwu; brak sprzeciwu w tym terminie oznacza zgodę.
+        </p>
+        <p>
+          Sprawę prowadzimy na pełnomocnictwie. Inwestor podpisuje je raz, a potem dostaje od nas
+          informację o kolejnych krokach. Do urzędu nie musi jechać ani razu.
+        </p>
+
+        <h2>Gminy, w których pracujemy najczęściej</h2>
+        <p>
+          Obsługujemy wszystkie gminy powiatu zgorzeleckiego: {gminy.join(', ')}. Każda ma trochę
+          inne wymagania proceduralne i inne tempo pracy, co uwzględniamy przy podawaniu terminu.
+        </p>
+      </div>
+
+      <aside class="lg:col-span-5">
+        <div class="lg:sticky lg:top-28">
+          <Image
+            src={foto}
+            alt="Montaż więźby dachowej domu w konstrukcji szkieletowej podczas nadzoru budowy"
+            widths={[480, 760, 1000]}
+            sizes="(min-width: 1024px) 34vw, 100vw"
+            class="aspect-[16/10] w-full object-cover"
+            loading="lazy"
+          />
+
+          <div class="mt-6 rounded-[2px] border border-line bg-surface p-6">
+            <h2 class="font-semibold">Co robimy dla inwestorów ze Zgorzelca</h2>
+            <ul class="mt-4 grid gap-3 text-[0.9375rem]">
+              {
+                [
+                  'Adaptacja projektu gotowego wraz z projektem zagospodarowania działki',
+                  'Projekt indywidualny domu lub budynku usługowego',
+                  'Wniosek o warunki zabudowy i prowadzenie sprawy',
+                  'Kierownik budowy: konstrukcje murowane i szkieletowe',
+                  'Inwentaryzacja budynku przed przebudową',
+                  'Świadectwo charakterystyki energetycznej',
+                ].map((item) => (
+                  <li class="flex gap-2.5 leading-relaxed text-ink-soft">
+                    <Icon name="check-circle" size={18} class="mt-0.5 shrink-0 text-accent" />
+                    {item}
+                  </li>
+                ))
+              }
+            </ul>
+
+            <a href={url('/kontakt/')} class="btn btn-primary mt-7 w-full">Umów wycenę</a>
+            <a href={`tel:${SITE.phoneHref}`} class="btn btn-ghost mt-3 w-full">
+              <Icon name="phone" size={16} />
+              <span class="tabular-nums">{SITE.phone}</span>
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <section class="border-t border-line bg-surface py-16 md:py-20">
+    <div class="shell">
+      <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-6">
+          <h2 class="text-2xl font-semibold md:text-[2rem]">
+            Projekt indywidualny, kiedy działka nie przyjmuje katalogu
+          </h2>
+          <p class="mt-5 leading-relaxed text-ink-soft">
+            Wąskie działki w zabudowie śródmiejskiej, spadki terenu, sąsiedztwo istniejących
+            budynków po granicy: to sytuacje, w których gotowy projekt trzeba by przerobić tak
+            mocno, że taniej i szybciej wychodzi zaprojektowanie domu od nowa. W takim wypadku
+            zaczynamy od koncepcji na konkretnym obrysie działki, a dopiero po jej akceptacji
+            robimy dokumentację budowlaną.
+          </p>
+          <a
+            href={url('/realizacje/projekty-indywidualne/')}
+            class="group mt-7 inline-flex items-center gap-2 font-medium transition-colors hover:text-accent"
+          >
+            Zobacz projekty indywidualne
+            <Icon
+              name="arrow-right"
+              size={16}
+              class="transition-transform duration-200 group-hover:translate-x-1"
+            />
+          </a>
+        </div>
+
+        <div class="lg:col-span-6">
+          <Image
+            src={rysunek}
+            alt="Przekrój budynku z dokumentacji projektu indywidualnego"
+            widths={[520, 800, 1100]}
+            sizes="(min-width: 1024px) 46vw, 100vw"
+            class="aspect-[16/11] w-full border border-line object-cover"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faq} title="Pytania inwestorów ze Zgorzelca" />
+
+  <ContactBand />
+</Base>

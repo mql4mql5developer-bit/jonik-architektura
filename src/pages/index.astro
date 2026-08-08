@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Facts from '../components/Facts.astro';
+import ServicesBento from '../components/ServicesBento.astro';
+import RealizacjeGrid from '../components/RealizacjeGrid.astro';
+import AreaSection from '../components/AreaSection.astro';
+import Opinie from '../components/Opinie.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import PostCard from '../components/PostCard.astro';
+import ContactBand from '../components/ContactBand.astro';
+
+import { getCollection } from 'astro:content';
+import { SITE } from '../consts';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+---
+
+<Base
+  title={`${SITE.name}: biuro projektowe, adaptacje i nadzór budowy`}
+  description={SITE.description}
+>
+  <Hero />
+  <Facts />
+  <ServicesBento />
+
+  <section class="border-t border-line bg-surface py-20 md:py-28">
+    <div class="shell">
+      <SectionHeader
+        eyebrow="Realizacje"
+        title="Projekty i budowy, które prowadziliśmy"
+        lead="Zdjęcia z placu budowy oraz rysunki z dokumentacji. Galerie uzupełniamy na bieżąco."
+        linkHref="/realizacje/"
+        linkLabel="Wszystkie galerie"
+      />
+      <div class="mt-12">
+        <RealizacjeGrid />
+      </div>
+    </div>
+  </section>
+
+  <AreaSection />
+  <Opinie />
+
+  {
+    posts.length > 0 && (
+      <section class="border-t border-line bg-surface py-20 md:py-28">
+        <div class="shell">
+          <SectionHeader
+            title="Aktualności z biura i z budowy"
+            lead="Krótkie relacje z realizacji oraz odpowiedzi na pytania, które słyszymy najczęściej."
+            linkHref="/aktualnosci/"
+            linkLabel="Wszystkie wpisy"
+          />
+          <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {posts.map((post) => (
+              <PostCard post={post} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <ContactBand />
+</Base>

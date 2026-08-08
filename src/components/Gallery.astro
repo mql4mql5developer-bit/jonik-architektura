@@ -1,0 +1,187 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { resolveImages } from '../lib/media';
+
+interface Props {
+  images: { src: string; alt?: string }[];
+  /* Ile kolumn na dużym ekranie. Rysunki techniczne czytają się lepiej w dwóch. */
+  columns?: 2 | 3;
+}
+
+const { images, columns = 3 } = Astro.props;
+const items = resolveImages(images);
+---
+
+{
+  items.length === 0 ? (
+    <div class="rounded-[2px] border border-dashed border-line-strong px-6 py-16 text-center">
+      <Icon name="image" size={26} class="mx-auto text-muted" />
+      <p class="mt-4 font-medium">Ta galeria jest jeszcze pusta</p>
+      <p class="mx-auto mt-2 max-w-[46ch] text-[0.9375rem] leading-relaxed text-muted">
+        Zdjęcia dodaje się w panelu administratora, w zakładce Galerie.
+      </p>
+    </div>
+  ) : (
+    <>
+      <ul
+        class:list={[
+          'grid gap-3 sm:grid-cols-2',
+          columns === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2',
+        ]}
+        data-gallery
+      >
+        {items.map((item, i) => (
+          <li class="reveal">
+            <button
+              type="button"
+              class="group block w-full overflow-hidden rounded-[2px] border border-line bg-surface"
+              data-lightbox-open={i}
+              aria-label={`Powiększ zdjęcie ${i + 1} z ${items.length}`}
+            >
+              <Image
+                src={item.image}
+                alt={item.alt}
+                widths={[360, 560, 860]}
+                sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 100vw"
+                class="aspect-[4/3] w-full rounded-none object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                loading={i < 6 ? 'eager' : 'lazy'}
+              />
+            </button>
+          </li>
+        ))}
+      </ul>
+
+      {/* Podgląd pełnoekranowy. Natywny <dialog> daje pułapkę fokusu i obsługę
+          klawisza Escape bez dopisywania własnego kodu. */}
+      <dialog
+        data-lightbox
+        class="m-0 h-full max-h-none w-full max-w-none bg-transparent p-0 backdrop:bg-black/85"
+        aria-label="Podgląd zdjęcia"
+      >
+        <div class="relative flex h-full w-full flex-col bg-black/85">
+          <div class="flex items-center justify-between px-4 py-3 text-white/90 md:px-6">
+            <p class="text-sm tabular-nums" data-lightbox-counter />
+            <button
+              type="button"
+              data-lightbox-close
+              class="grid h-10 w-10 place-items-center rounded-[2px] border border-white/25 transition-colors hover:bg-white/10"
+              aria-label="Zamknij podgląd"
+            >
+              <Icon name="x" size={18} />
+            </button>
+          </div>
+
+          <div class="relative flex min-h-0 flex-1 items-center justify-center px-4 pb-4 md:px-16">
+            <img data-lightbox-image alt="" class="max-h-full max-w-full object-contain" />
+
+            <button
+              type="button"
+              data-lightbox-prev
+              class="absolute left-2 grid h-11 w-11 place-items-center rounded-[2px] border border-white/25 bg-black/40 text-white transition-colors hover:bg-white/15 md:left-4"
+              aria-label="Poprzednie zdjęcie"
+            >
+              <Icon name="caret-right" size={18} class="rotate-180" />
+            </button>
+            <button
+              type="button"
+              data-lightbox-next
+              class="absolute right-2 grid h-11 w-11 place-items-center rounded-[2px] border border-white/25 bg-black/40 text-white transition-colors hover:bg-white/15 md:right-4"
+              aria-label="Następne zdjęcie"
+            >
+              <Icon name="caret-right" size={18} />
+            </button>
+          </div>
+
+          <p
+            data-lightbox-caption
+            class="px-4 pb-5 text-center text-sm text-white/80 md:px-16"
+          />
+        </div>
+      </dialog>
+
+      <script
+        is:inline
+        type="application/json"
+        data-lightbox-data
+        set:html={JSON.stringify(
+          items.map((item) => ({
+            src: item.image.src,
+            width: item.image.width,
+            height: item.image.height,
+            alt: item.alt,
+          }))
+        )}
+      />
+    </>
+  )
+}
+
+<script>
+  type Slide = { src: string; width: number; height: number; alt: string };
+
+  const holder = document.querySelector<HTMLScriptElement>('[data-lightbox-data]');
+  const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox]');
+
+  if (holder && dialog) {
+    const modal = dialog;
+    const slides: Slide[] = JSON.parse(holder.textContent || '[]');
+    const img = modal.querySelector<HTMLImageElement>('[data-lightbox-image]')!;
+    const counter = modal.querySelector<HTMLElement>('[data-lightbox-counter]')!;
+    const caption = modal.querySelector<HTMLElement>('[data-lightbox-caption]')!;
+    let index = 0;
+
+    function show(next: number) {
+      index = (next + slides.length) % slides.length;
+      const slide = slides[index];
+      img.src = slide.src;
+      img.alt = slide.alt;
+      img.width = slide.width;
+      img.height = slide.height;
+      counter.textContent = `${index + 1} / ${slides.length}`;
+      caption.textContent = slide.alt;
+    }
+
+    // Blokadę przewijania zdejmujemy w każdym miejscu, które zamyka podgląd.
+    // Zdarzenie 'close' elementu <dialog> nie jest wywoływane we wszystkich
+    // przeglądarkach, a gdy nie zadziała, strona zostaje nieprzewijalna.
+    function lock() {
+      document.body.style.overflow = 'hidden';
+    }
+
+    function unlock() {
+      document.body.style.overflow = '';
+    }
+
+    function closeLightbox() {
+      modal.close();
+      unlock();
+    }
+
+    document.querySelectorAll<HTMLButtonElement>('[data-lightbox-open]').forEach((button) => {
+      button.addEventListener('click', () => {
+        show(Number(button.dataset.lightboxOpen));
+        modal.showModal();
+        lock();
+      });
+    });
+
+    modal.querySelector('[data-lightbox-close]')?.addEventListener('click', closeLightbox);
+    modal.querySelector('[data-lightbox-prev]')?.addEventListener('click', () => show(index - 1));
+    modal.querySelector('[data-lightbox-next]')?.addEventListener('click', () => show(index + 1));
+
+    // Kliknięcie w tło zamyka podgląd, kliknięcie w zdjęcie nie.
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) closeLightbox();
+    });
+
+    modal.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') show(index + 1);
+      if (event.key === 'ArrowLeft') show(index - 1);
+      // Escape zamyka <dialog> natywnie, my musimy tylko odblokować stronę.
+      if (event.key === 'Escape') unlock();
+    });
+
+    modal.addEventListener('close', unlock);
+  }
+</script>

@@ -1,0 +1,219 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import ContactBand from '../components/ContactBand.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../consts';
+import { url, absolute } from '../lib/url';
+import { resolveImage } from '../lib/media';
+
+const city = 'Bolesławiec';
+
+const budowa = resolveImage(
+  '/src/media/realizacje/nadzor-budowy-konstrukcje-murowane/nadzor-budowy-konstrukcje-murowane-13.jpg'
+)!;
+const wnetrze = resolveImage(
+  '/src/media/realizacje/aranzacje-wnetrz-wizualizacje/aranzacje-wnetrz-wizualizacje-03.jpg'
+)!;
+
+const gminy = ['Bolesławiec', 'Nowogrodziec', 'Gromadka', 'Osiecznica', 'Warta Bolesławiecka'];
+
+const faq = [
+  {
+    q: 'Ile kosztuje adaptacja projektu gotowego?',
+    a: 'Cena zależy od tego, ile trzeba w projekcie zmienić i czy dochodzą opracowania dodatkowe: projekt zjazdu, przydomowa oczyszczalnia, przyłącza. Podajemy jedną kwotę po obejrzeniu działki i przeczytaniu planu miejscowego, a nie widełki, które później rosną.',
+  },
+  {
+    q: 'Kupiłem projekt z katalogu. Możecie go zaadaptować?',
+    a: 'Tak, adaptujemy projekty wszystkich pracowni katalogowych. Zanim jednak kupicie projekt, warto zadzwonić: sprawdzenie, czy dany dom zmieści się w zapisach planu, zajmuje kilkanaście minut i potrafi zaoszczędzić koszt niepotrzebnie kupionej dokumentacji.',
+  },
+  {
+    q: 'Projektujecie domy w konstrukcji szkieletowej?',
+    a: 'Tak. Szkielet drewniany to jedna z dwóch technologii, którymi zajmujemy się na co dzień, zarówno na etapie projektu, jak i przy pełnieniu funkcji kierownika budowy.',
+  },
+  {
+    q: 'Jak długo czeka się na pozwolenie na budowę w Bolesławcu?',
+    a: 'Ustawowy termin na wydanie decyzji to 65 dni od złożenia kompletnego wniosku. Realny czas zależy głównie od tego, czy komplet dokumentów jest od razu poprawny, dlatego wniosek składamy dopiero wtedy, gdy nie brakuje w nim niczego.',
+  },
+  {
+    q: 'Robicie świadectwa energetyczne dla mieszkań na sprzedaż?',
+    a: 'Tak, dla mieszkań, domów i lokali użytkowych. Świadectwo wykonuje osoba wpisana do wykazu Ministerstwa Rozwoju i Technologii pod numerem 22255.',
+  },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: `Biuro projektowe ${city}`,
+    serviceType: 'Projektowanie budowlane i nadzór budowy',
+    provider: { '@id': absolute('/#organizacja', Astro.site) },
+    areaServed: { '@type': 'City', name: city },
+    url: absolute('/biuro-projektowe-boleslawiec/', Astro.site),
+  },
+];
+---
+
+<Base
+  title={`Biuro projektowe ${city}: projekty domów, adaptacje, kierownik budowy`}
+  description="Adaptacje projektów gotowych, projekty indywidualne i nadzór budowy w Bolesławcu i powiecie bolesławieckim. Dojazd na działkę, formalności po stronie biura."
+  schema={schema}
+>
+  <PageHero
+    title="Biuro projektowe Bolesławiec: projekty domów i nadzór budowy"
+    lead="Powiat bolesławiecki to nasz najczęstszy kierunek wyjazdów na działkę, do urzędu i na plac budowy."
+    breadcrumb={[
+      { label: 'Strona główna', href: '/' },
+      { label: 'Obszar działania', href: '/obszar-dzialania/' },
+      { label: `Biuro projektowe ${city}`, href: '/biuro-projektowe-boleslawiec/' },
+    ]}
+  />
+
+  <div class="shell py-16 md:py-20">
+    <div class="grid gap-14 lg:grid-cols-12 lg:gap-16">
+      <div class="prose-jonik lg:col-span-7">
+        <p class="text-lg text-ink">
+          Wokół Bolesławca powstaje najwięcej domów jednorodzinnych z całego obszaru, który
+          obsługujemy. Nowe osiedla w gminie wiejskiej Bolesławiec, rozproszona zabudowa w kierunku
+          Nowogrodźca i Warty Bolesławieckiej, coraz więcej inwestycji w technologii szkieletowej.
+          Znamy tutejsze grunty, tutejsze ekipy i tutejsze tempo pracy urzędu.
+        </p>
+
+        <h2>Adaptacja projektu gotowego: najczęstszy scenariusz w powiecie</h2>
+        <p>
+          Zdecydowana większość zleceń, które trafiają do nas z Bolesławca, to adaptacje projektów
+          katalogowych. Praca zaczyna się od projektu zagospodarowania działki: usytuowania budynku
+          względem granic i stron świata, dojazdu, miejsc postojowych, zieleni i odprowadzenia wody
+          opadowej. Dopiero potem wchodzimy w sam budynek.
+        </p>
+        <p>
+          W obrębie adaptacji dostosowujemy fundamenty do warunków gruntowych z badań
+          geotechnicznych, przeliczamy konstrukcję dla lokalnej strefy obciążenia śniegiem i wiatrem
+          oraz dopasowujemy instalacje do dostępnych mediów. Zmiany w układzie ścian wewnętrznych,
+          w otworach okiennych czy w źródle ciepła również mieszczą się w adaptacji, jeśli autor
+          projektu na nie zezwala.
+        </p>
+
+        <h2>Grunty i fundamenty w okolicy Bolesławca</h2>
+        <p>
+          Okolice Bolesławca to w wielu miejscach grunty gliniaste i iły, historycznie związane z
+          tutejszym ceramicznym rzemiosłem. Dla inwestora oznacza to dwie rzeczy: wodę opadową
+          trzeba świadomie zagospodarować na działce, a rozwiązanie fundamentów warto oprzeć na
+          badaniu geotechnicznym, a nie na założeniu z katalogu. Odradzamy oszczędzanie na tym
+          etapie, bo poprawki po wykonaniu fundamentów kosztują wielokrotnie więcej.
+        </p>
+
+        <h2>Kierownik budowy dla domów murowanych i szkieletowych</h2>
+        <p>
+          Przy budowach w powiecie bolesławieckim najczęściej obejmujemy funkcję kierownika budowy.
+          Oznacza to prowadzenie dziennika budowy, odbiory kolejnych etapów, obecność przy pracach
+          zanikających i kompletowanie dokumentacji potrzebnej przy zakończeniu budowy. Przy domach
+          szkieletowych zwracamy szczególną uwagę na szczelność warstw i poprawność montażu
+          poszycia, bo błędy z tego etapu ujawniają się dopiero po kilku sezonach.
+        </p>
+
+        <h2>Gminy powiatu bolesławieckiego</h2>
+        <p>
+          Pracujemy w gminach: {gminy.join(', ')}. Wnioski o pozwolenie na budowę składamy w
+          Wydziale Architektury i Budownictwa Starostwa Powiatowego w Bolesławcu, na pełnomocnictwie
+          od inwestora.
+        </p>
+      </div>
+
+      <aside class="lg:col-span-5">
+        <div class="lg:sticky lg:top-28">
+          <Image
+            src={budowa}
+            alt="Więźba dachowa nad murowanymi ścianami domu jednorodzinnego pod nadzorem kierownika budowy"
+            widths={[480, 760, 1000]}
+            sizes="(min-width: 1024px) 34vw, 100vw"
+            class="aspect-[16/10] w-full object-cover"
+            loading="lazy"
+          />
+
+          <div class="mt-6 rounded-[2px] border border-line bg-surface p-6">
+            <h2 class="font-semibold">Co robimy dla inwestorów z Bolesławca</h2>
+            <ul class="mt-4 grid gap-3 text-[0.9375rem]">
+              {
+                [
+                  'Adaptacja projektu katalogowego z projektem zagospodarowania działki',
+                  'Projekt indywidualny domu i budynku usługowego',
+                  'Kierownik budowy przez cały czas trwania inwestycji',
+                  'Kosztorys pod kredyt bankowy',
+                  'Przegląd techniczny i inwentaryzacja',
+                  'Świadectwo charakterystyki energetycznej',
+                ].map((item) => (
+                  <li class="flex gap-2.5 leading-relaxed text-ink-soft">
+                    <Icon name="check-circle" size={18} class="mt-0.5 shrink-0 text-accent" />
+                    {item}
+                  </li>
+                ))
+              }
+            </ul>
+
+            <a href={url('/kontakt/')} class="btn btn-primary mt-7 w-full">Umów wycenę</a>
+            <a href={`tel:${SITE.phoneHref}`} class="btn btn-ghost mt-3 w-full">
+              <Icon name="phone" size={16} />
+              <span class="tabular-nums">{SITE.phone}</span>
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <section class="border-t border-line bg-surface py-16 md:py-20">
+    <div class="shell">
+      <div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-5">
+          <Image
+            src={wnetrze}
+            alt="Wizualizacja salonu w domu jednorodzinnym"
+            widths={[440, 700, 960]}
+            sizes="(min-width: 1024px) 38vw, 100vw"
+            class="aspect-[4/3] w-full object-cover"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="lg:col-span-7">
+          <h2 class="text-2xl font-semibold md:text-[2rem]">
+            Wizualizacja wnętrza razem z projektem domu
+          </h2>
+          <p class="mt-5 leading-relaxed text-ink-soft">
+            Rzut na papierze rzadko odpowiada na pytanie, czy salon nie będzie za ciemny i czy kuchnia
+            faktycznie się rozplanuje. Wizualizacje przygotowujemy jako uzupełnienie projektu, zanim
+            zapadną decyzje o wielkości okien i o układzie ścian. To najtańszy moment na zmianę
+            zdania.
+          </p>
+          <a
+            href={url('/realizacje/aranzacje-wnetrz-wizualizacje/')}
+            class="group mt-7 inline-flex items-center gap-2 font-medium transition-colors hover:text-accent"
+          >
+            Zobacz wizualizacje wnętrz
+            <Icon
+              name="arrow-right"
+              size={16}
+              class="transition-transform duration-200 group-hover:translate-x-1"
+            />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faq} title="Pytania inwestorów z Bolesławca" />
+
+  <ContactBand />
+</Base>

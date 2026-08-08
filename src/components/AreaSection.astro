@@ -1,0 +1,87 @@
+---
+import Icon from './Icon.astro';
+import SectionHeader from './SectionHeader.astro';
+import { AREA_COUNTIES, CITIES, SITE } from '../consts';
+import { url } from '../lib/url';
+
+interface Props {
+  /* Na podstronie "Obszar działania" nagłówek powtarzałby tytuł strony. */
+  showHeader?: boolean;
+}
+
+const { showHeader = true } = Astro.props;
+
+/* Mapa z OpenStreetMap: nie wymaga klucza API ani zgody na ciasteczka
+   marketingowe, w odróżnieniu od osadzonych Map Google. */
+const d = 0.75;
+const bbox = [SITE.geo.lng - d, SITE.geo.lat - d / 1.7, SITE.geo.lng + d, SITE.geo.lat + d / 1.7]
+  .map((n) => n.toFixed(4))
+  .join(',');
+const mapSrc = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik`;
+const mapLink = `https://www.openstreetmap.org/#map=9/${SITE.geo.lat}/${SITE.geo.lng}`;
+---
+
+<section class="border-y border-line bg-surface py-20 md:py-28">
+  <div class="shell">
+    {
+      showHeader && (
+        <SectionHeader
+          eyebrow="Obszar działania"
+          title="Dojeżdżamy na działkę i prowadzimy sprawy w miejscowych urzędach"
+          lead={`Pracujemy na terenie województwa dolnośląskiego, przede wszystkim w powiatach ${AREA_COUNTIES.slice(0, -1).join(', ')} i ${AREA_COUNTIES.at(-1)}. Jeśli Wasza działka leży poza tym obszarem, i tak warto zadzwonić.`}
+        />
+      )
+    }
+
+    <div class:list={['grid gap-10 lg:grid-cols-12 lg:gap-14', showHeader && 'mt-12']}>
+      <div class="lg:col-span-7">
+        <div class="overflow-hidden rounded-[2px] border border-line">
+          <iframe
+            src={mapSrc}
+            title="Mapa obszaru działania biura projektowego Jonik Architektura"
+            loading="lazy"
+            class="block h-[340px] w-full border-0 md:h-[420px]"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <p class="mt-3 text-sm text-muted">
+          <a href={mapLink} target="_blank" rel="noopener noreferrer" class="hover:text-ink"
+            >Otwórz mapę w nowej karcie</a
+          >
+        </p>
+      </div>
+
+      <div class="lg:col-span-5">
+        <h3 class="text-sm font-semibold">Podstrony dla wybranych miast</h3>
+        <ul class="mt-4 grid gap-3">
+          {
+            CITIES.map((city) => (
+              <li>
+                <a
+                  href={url(`/${city.slug}/`)}
+                  class="group flex items-center justify-between gap-4 rounded-[2px] border border-line px-5 py-4 transition-colors hover:border-line-strong"
+                >
+                  <span>
+                    <span class="block font-medium">Biuro projektowe {city.name}</span>
+                    <span class="mt-1 block text-sm text-muted">powiat {city.county}</span>
+                  </span>
+                  <Icon
+                    name="arrow-right"
+                    size={16}
+                    class="shrink-0 text-muted transition-transform duration-200 group-hover:translate-x-1 group-hover:text-accent"
+                  />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+
+        <p class="mt-8 text-[0.9375rem] leading-relaxed text-ink-soft">
+          Dojazd na działkę w promieniu 80 km bez dodatkowej opłaty. Dalsze wyjazdy ustalamy
+          indywidualnie przy wycenie.
+        </p>
+
+        <a href={url('/kontakt/')} class="btn btn-primary mt-6">Umów wycenę</a>
+      </div>
+    </div>
+  </div>
+</section>

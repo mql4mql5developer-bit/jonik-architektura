@@ -1,0 +1,39 @@
+---
+/*
+  Wstawia w kod strony oryginalny plik SVG z biblioteki Phosphor Icons.
+  Nic nie jest rysowane ręcznie - komponent tylko czyta zasób z node_modules
+  w trakcie budowania, więc do przeglądarki nie leci żadna dodatkowa paczka.
+*/
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+
+interface Props {
+  name: string;
+  weight?: 'thin' | 'light' | 'regular' | 'bold' | 'fill' | 'duotone';
+  size?: number | string;
+  class?: string;
+  label?: string;
+}
+
+const { name, weight = 'regular', size = 20, class: className, label } = Astro.props;
+
+const require = createRequire(import.meta.url);
+const suffix = weight === 'regular' ? '' : `-${weight}`;
+const file = require.resolve(`@phosphor-icons/core/assets/${weight}/${name}${suffix}.svg`);
+
+let markup = fs.readFileSync(file, 'utf8');
+
+const attrs = [
+  `width="${size}"`,
+  `height="${size}"`,
+  className ? `class="${className}"` : '',
+  label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"',
+  'focusable="false"',
+]
+  .filter(Boolean)
+  .join(' ');
+
+markup = markup.replace('<svg', `<svg ${attrs}`);
+---
+
+<Fragment set:html={markup} />

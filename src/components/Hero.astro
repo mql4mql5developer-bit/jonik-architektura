@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { url } from '../lib/url';
+import { resolveImage } from '../lib/media';
+
+const hero = resolveImage(
+  '/src/media/realizacje/nadzor-budowy-konstrukcje-szkieletowe/nadzor-budowy-konstrukcje-szkieletowe-03.jpg'
+)!;
+---
+
+<section class="border-b border-line">
+  <div class="shell">
+    <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="pt-14 lg:col-span-6 lg:pt-24 lg:pb-24 xl:col-span-5">
+        <h1 class="text-4xl leading-[1.06] font-semibold md:text-5xl xl:text-[3.25rem]">
+          Od działki do gotowego domu.
+        </h1>
+
+        <p class="mt-6 max-w-[40ch] text-lg leading-relaxed text-ink-soft">
+          Adaptacje projektów, projekty indywidualne, pozwolenie na budowę i kierownik budowy.
+          Bolesławiec, Zgorzelec, Lubań i okolice.
+        </p>
+
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a href={url('/kontakt/')} class="btn btn-primary">Umów wycenę</a>
+          <a href={url('/realizacje/')} class="btn btn-ghost">
+            Zobacz realizacje
+            <Icon name="arrow-right" size={16} />
+          </a>
+        </div>
+      </div>
+
+      <!-- Zdjęcie wychodzi poza siatkę do prawej krawędzi ekranu: asymetria
+           zamiast wyśrodkowanego bloku tekstu nad obrazkiem. -->
+      <div class="lg:col-span-6 lg:-mr-[max(0px,calc((100vw-84rem)/2+2.5rem))] xl:col-span-7">
+        <Image
+          src={hero}
+          alt="Dom jednorodzinny w konstrukcji szkieletowej na etapie poszycia i więźby dachowej"
+          widths={[640, 960, 1280, 1600]}
+          sizes="(min-width: 1024px) 55vw, 100vw"
+          class="aspect-[4/3] w-full object-cover lg:aspect-[16/11] lg:h-[min(72vh,620px)]"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+  </div>
+</section>

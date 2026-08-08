@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import mark from '../media/brand/jonik-mark.png';
+import markDark from '../media/brand/jonik-mark-dark.png';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = 'h-7 w-auto' } = Astro.props;
+---
+
+<span class:list={['relative inline-block', className]}>
+  <Image src={mark} alt="" class="logo-light h-full w-auto" densities={[1, 2]} loading="eager" />
+  <Image src={markDark} alt="" class="logo-dark h-full w-auto" densities={[1, 2]} loading="eager" />
+</span>
+
+<style>
+  .logo-dark {
+    display: none;
+  }
+  :global(:root[data-theme='dark']) .logo-light {
+    display: none;
+  }
+  :global(:root[data-theme='dark']) .logo-dark {
+    display: block;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .logo-light {
+      display: none;
+    }
+    :global(:root:not([data-theme='light'])) .logo-dark {
+      display: block;
+    }
+  }
+</style>

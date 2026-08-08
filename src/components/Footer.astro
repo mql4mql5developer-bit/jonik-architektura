@@ -1,0 +1,150 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { SITE, SERVICES, CITIES, AREA_COUNTIES } from '../consts';
+import { url } from '../lib/url';
+
+const hasAddress = SITE.address.street.length > 0;
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-24 border-t border-line bg-surface md:mt-32">
+  <div class="shell py-14 md:py-16">
+    <div class="grid gap-12 md:grid-cols-12">
+      <!-- Blok NAP. Ten zestaw danych musi być identyczny w Google i katalogach. -->
+      <div class="md:col-span-5">
+        <Logo class="h-9 w-auto" />
+        <p class="mt-4 text-lg font-semibold tracking-tight">{SITE.legalName}</p>
+        <p class="mt-1 text-sm text-muted">{SITE.tagline}</p>
+
+        <address class="mt-6 grid gap-3 text-[0.9375rem] not-italic">
+          {
+            hasAddress && (
+              <span class="flex items-start gap-2.5 text-ink-soft">
+                <Icon name="map-pin" size={17} class="mt-0.5 shrink-0 text-muted" />
+                <span>
+                  {SITE.address.street}
+                  <br />
+                  {SITE.address.postalCode} {SITE.address.city}
+                </span>
+              </span>
+            )
+          }
+          <a
+            href={`tel:${SITE.phoneHref}`}
+            class="flex items-center gap-2.5 text-ink transition-colors hover:text-accent"
+          >
+            <Icon name="phone" size={17} class="shrink-0 text-muted" />
+            <span class="tabular-nums">{SITE.phone}</span>
+          </a>
+          <a
+            href={`mailto:${SITE.email}`}
+            class="flex items-center gap-2.5 break-all text-ink transition-colors hover:text-accent"
+          >
+            <Icon name="envelope-simple" size={17} class="shrink-0 text-muted" />
+            {SITE.email}
+          </a>
+        </address>
+
+        <p class="mt-5 text-sm text-muted">Godziny pracy: {SITE.openingHours}</p>
+
+        <div class="mt-6 flex gap-2">
+          <a
+            href={SITE.social.facebook}
+            rel="noopener noreferrer"
+            target="_blank"
+            class="grid h-10 w-10 place-items-center rounded-[2px] border border-line text-ink-soft transition-colors hover:border-line-strong hover:text-ink"
+          >
+            <Icon name="facebook-logo" size={18} label="Facebook" />
+          </a>
+          <a
+            href={SITE.social.instagram}
+            rel="noopener noreferrer"
+            target="_blank"
+            class="grid h-10 w-10 place-items-center rounded-[2px] border border-line text-ink-soft transition-colors hover:border-line-strong hover:text-ink"
+          >
+            <Icon name="instagram-logo" size={18} label="Instagram" />
+          </a>
+        </div>
+      </div>
+
+      <div class="md:col-span-4">
+        <h2 class="text-sm font-semibold">Usługi</h2>
+        <ul class="mt-4 grid gap-2.5 text-[0.9375rem]">
+          {
+            SERVICES.map((service) => (
+              <li>
+                <a
+                  href={`${url('/uslugi/')}#${service.slug}`}
+                  class="text-muted transition-colors hover:text-ink"
+                >
+                  {service.title}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="md:col-span-3">
+        <h2 class="text-sm font-semibold">Obszar działania</h2>
+        <ul class="mt-4 grid gap-2.5 text-[0.9375rem]">
+          {
+            CITIES.map((city) => (
+              <li>
+                <a href={url(`/${city.slug}/`)} class="text-muted transition-colors hover:text-ink">
+                  Biuro projektowe {city.name}
+                </a>
+              </li>
+            ))
+          }
+          <li>
+            <a href={url('/obszar-dzialania/')} class="text-muted transition-colors hover:text-ink">
+              Cały obszar dojazdu
+            </a>
+          </li>
+        </ul>
+
+        <h2 class="mt-8 text-sm font-semibold">Firma</h2>
+        <ul class="mt-4 grid gap-2.5 text-[0.9375rem]">
+          <li>
+            <a href={url('/realizacje/')} class="text-muted transition-colors hover:text-ink"
+              >Realizacje</a
+            >
+          </li>
+          <li>
+            <a href={url('/aktualnosci/')} class="text-muted transition-colors hover:text-ink"
+              >Aktualności</a
+            >
+          </li>
+          <li>
+            <a href={url('/kontakt/')} class="text-muted transition-colors hover:text-ink">Kontakt</a
+            >
+          </li>
+          <li>
+            <a
+              href={url('/polityka-prywatnosci/')}
+              class="text-muted transition-colors hover:text-ink">Polityka prywatności</a
+            >
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="rule my-10" />
+
+    <p class="max-w-3xl text-sm leading-relaxed text-muted">
+      Obsługujemy powiaty {AREA_COUNTIES.slice(0, -1).join(', ')} i {AREA_COUNTIES.at(-1)} w województwie
+      dolnośląskim. Dojazd na działkę w promieniu 80 km bez dodatkowej opłaty.
+    </p>
+
+    <div
+      class="mt-8 flex flex-col gap-3 text-sm text-muted sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p>&copy; {year} {SITE.legalName}</p>
+      <a href={url('/admin/')} class="transition-colors hover:text-ink" rel="nofollow"
+        >Panel administratora</a
+      >
+    </div>
+  </div>
+</footer>

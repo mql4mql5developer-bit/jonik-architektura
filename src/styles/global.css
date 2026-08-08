@@ -1,0 +1,386 @@
+@import 'tailwindcss';
+
+/*
+  Jonik Architektura - tokeny projektowe.
+
+  Akcent pochodzi z logo firmy (petrol #2890a8), przyciemniony do #176d83,
+  żeby biały tekst na przycisku miał kontrast 5.9:1 (WCAG AA z zapasem).
+  W trybie ciemnym ten sam odcień rozjaśniamy do #6fc4da.
+
+  Jeden akcent na całą stronę. Żaden inny kolor nie wchodzi do interfejsu.
+  Jeden promień zaokrąglenia na całą stronę: --r (2px).
+*/
+
+@theme {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 2px;
+
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+}
+
+:root {
+  color-scheme: light;
+
+  --bg: #f4f4f1;
+  --surface: #ffffff;
+  --surface-sunken: #ececeA;
+  --ink: #14181a;
+  --ink-soft: #3b4245;
+  --muted: #5e6669;
+  --line: #dedeD8;
+  --line-strong: #c6c6be;
+  --accent: #176d83;
+  --accent-hover: #12586a;
+  --accent-ink: #ffffff;
+  --accent-wash: #e3eef2;
+  --shadow: 0 1px 2px rgb(20 24 26 / 0.04), 0 12px 32px -12px rgb(20 24 26 / 0.14);
+  --r: 2px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #0f1211;
+  --surface: #161a19;
+  --surface-sunken: #121615;
+  --ink: #eceeec;
+  --ink-soft: #c3c9c6;
+  --muted: #99a19d;
+  --line: #262c2a;
+  --line-strong: #3a423f;
+  --accent: #6fc4da;
+  --accent-hover: #89d2e4;
+  --accent-ink: #0f1211;
+  --accent-wash: #12262e;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -12px rgb(0 0 0 / 0.6);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+
+    --bg: #0f1211;
+    --surface: #161a19;
+    --surface-sunken: #121615;
+    --ink: #eceeec;
+    --ink-soft: #c3c9c6;
+    --muted: #99a19d;
+    --line: #262c2a;
+    --line-strong: #3a423f;
+    --accent: #6fc4da;
+    --accent-hover: #89d2e4;
+    --accent-ink: #0f1211;
+    --accent-wash: #12262e;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -12px rgb(0 0 0 / 0.6);
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunken: var(--surface-sunken);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-wash: var(--accent-wash);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: var(--r);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  img {
+    border-radius: var(--r);
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 84rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 48rem) {
+    .shell {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  /* Jeden system przycisków. Wypełniony jest tylko przycisk główny. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+    border-radius: var(--r);
+    padding: 0.8rem 1.4rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1;
+    border: 1px solid transparent;
+    transition:
+      background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+      color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.12s ease-out;
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-hover);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--line-strong);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--ink);
+    background: var(--surface);
+  }
+
+  .rule {
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .prose-jonik {
+    color: var(--ink-soft);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+
+  .prose-jonik > * + * {
+    margin-top: 1.15em;
+  }
+
+  .prose-jonik h2 {
+    color: var(--ink);
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-top: 2.4em;
+    margin-bottom: -0.35em;
+  }
+
+  .prose-jonik h3 {
+    color: var(--ink);
+    font-size: 1.1875rem;
+    font-weight: 600;
+    margin-top: 2em;
+    margin-bottom: -0.4em;
+  }
+
+  .prose-jonik ul,
+  .prose-jonik ol {
+    padding-left: 1.35em;
+  }
+
+  .prose-jonik ul {
+    list-style: disc;
+  }
+
+  .prose-jonik ol {
+    list-style: decimal;
+  }
+
+  .prose-jonik li + li {
+    margin-top: 0.4em;
+  }
+
+  .prose-jonik a {
+    color: var(--accent);
+    text-underline-offset: 3px;
+    text-decoration: underline;
+  }
+
+  .prose-jonik strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .prose-jonik blockquote {
+    border-left: 2px solid var(--accent);
+    padding-left: 1.1em;
+    color: var(--ink);
+  }
+
+  .prose-jonik img {
+    width: 100%;
+    height: auto;
+  }
+
+  .field-label {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+
+  .field {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r);
+    padding: 0.7rem 0.85rem;
+    font-size: 0.9375rem;
+    font-family: inherit;
+    color: var(--ink);
+    transition: border-color 0.18s ease;
+  }
+
+  .field::placeholder {
+    color: var(--muted);
+  }
+
+  .field:hover {
+    border-color: var(--ink-soft);
+  }
+
+  .field:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-wash);
+  }
+
+  .field-error {
+    display: block;
+    font-size: 0.8125rem;
+    color: #b3261e;
+    margin-top: 0.4rem;
+  }
+
+  :root[data-theme='dark'] .field-error {
+    color: #f2b8b5;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) .field-error {
+      color: #f2b8b5;
+    }
+  }
+}
+
+/* Odsłanianie przy przewijaniu. Uzasadnienie: długa strona ma podawać sekcje
+   po kolei, a nie jako ścianę treści. Bez JavaScriptu i przy ograniczonym ruchu
+   wszystko jest po prostu widoczne od razu. */
+@layer utilities {
+  .reveal {
+    opacity: 1;
+  }
+
+  html.js .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  html.js .reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html.js .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+
+  .scroll-row {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+    padding-bottom: 1rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .scroll-row > * {
+    scroll-snap-align: start;
+    flex: 0 0 auto;
+  }
+
+  .clamp-4 {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}

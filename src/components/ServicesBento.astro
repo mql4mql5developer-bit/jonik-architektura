@@ -1,0 +1,135 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import SectionHeader from './SectionHeader.astro';
+import { SERVICES } from '../consts';
+import { url } from '../lib/url';
+import { resolveImage } from '../lib/media';
+
+const iconFor: Record<string, string> = {
+  blueprint: 'blueprint',
+  compass: 'compass',
+  hardhat: 'hard-hat',
+  certificate: 'certificate',
+  ruler: 'ruler',
+  calculator: 'calculator',
+  clipboard: 'clipboard-text',
+  excavator: 'crane-tower',
+  swap: 'swap',
+};
+
+const featured = SERVICES.filter((s) => s.featured);
+const rest = SERVICES.filter((s) => !s.featured);
+
+/* Cztery kafle wiodące. Trzy niosą prawdziwe zdjęcie z dokumentacji lub
+   budowy, czwarty jest utrzymany w kolorze akcentu - żeby siatka nie była
+   czterema identycznymi białymi prostokątami. */
+const tiles = [
+  {
+    service: featured[0],
+    span: 'lg:col-span-7',
+    image: resolveImage(
+      '/src/media/realizacje/adaptacje-projektow-powtarzalnych/adaptacje-projektow-powtarzalnych-02.jpg'
+    ),
+    imageAlt: 'Rzut kondygnacji z dokumentacji adaptacyjnej projektu gotowego',
+  },
+  {
+    service: featured[1],
+    span: 'lg:col-span-5',
+    image: resolveImage('/src/media/realizacje/projekty-indywidualne/projekty-indywidualne-01.jpg'),
+    imageAlt: 'Rysunek elewacji budynku z projektu indywidualnego',
+  },
+  {
+    service: featured[2],
+    span: 'lg:col-span-5',
+    image: resolveImage(
+      '/src/media/realizacje/nadzor-budowy-konstrukcje-murowane/nadzor-budowy-konstrukcje-murowane-13.jpg'
+    ),
+    imageAlt: 'Więźba dachowa nad murowanymi ścianami domu jednorodzinnego',
+  },
+  {
+    service: featured[3],
+    span: 'lg:col-span-7',
+    image: null,
+    imageAlt: '',
+  },
+];
+---
+
+<section class="py-20 md:py-28">
+  <div class="shell">
+    <SectionHeader
+      title="Cztery rzeczy, po które przychodzą do nas najczęściej"
+      lead="Prowadzimy sprawę od doboru projektu, przez uzgodnienia i pozwolenie, aż po odbiór budowy. Klient nie chodzi po urzędach sam."
+      linkHref="/uslugi/"
+      linkLabel="Pełna oferta"
+    />
+
+    <div class="mt-12 grid gap-4 lg:grid-cols-12">
+      {
+        tiles.map((tile) => (
+          <article
+            class:list={[
+              'reveal group relative flex flex-col overflow-hidden rounded-[2px] border border-line',
+              tile.span,
+              tile.image ? 'bg-surface' : 'bg-accent-wash',
+            ]}
+          >
+            {tile.image && (
+              <Image
+                src={tile.image}
+                alt={tile.imageAlt}
+                widths={[480, 760, 1100]}
+                sizes="(min-width: 1024px) 45vw, 100vw"
+                class="aspect-[16/9] w-full rounded-none object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                loading="lazy"
+              />
+            )}
+
+            <div class="flex flex-1 flex-col p-6 md:p-8">
+              <Icon
+                name={iconFor[tile.service.icon] ?? 'blueprint'}
+                size={24}
+                class="text-accent"
+              />
+              <h3 class="mt-5 text-xl font-semibold">
+                <a href={`${url('/uslugi/')}#${tile.service.slug}`} class="after:absolute after:inset-0">
+                  {tile.service.title}
+                </a>
+              </h3>
+              <p class="mt-3 leading-relaxed text-ink-soft">{tile.service.short}</p>
+            </div>
+          </article>
+        ))
+      }
+
+      <!-- Piąty kafel zbiera pozostałe usługi. Nie ma pustych komórek w siatce. -->
+      <article class="reveal rounded-[2px] border border-line bg-surface p-6 md:p-8 lg:col-span-12">
+        <h3 class="text-xl font-semibold">Pozostała oferta</h3>
+        <p class="mt-3 max-w-[62ch] leading-relaxed text-ink-soft">
+          Zlecenia mniejsze objętościowo, ale często pilne. Wykonujemy je również dla klientów,
+          którzy nie prowadzą u nas projektu.
+        </p>
+
+        <ul class="scroll-row mt-7 -mx-6 px-6 md:mx-0 md:grid md:grid-cols-2 md:gap-4 md:overflow-visible md:px-0 xl:grid-cols-3">
+          {
+            rest.map((service) => (
+              <li class="w-[17rem] rounded-[2px] border border-line p-5 md:w-auto">
+                <div class="flex items-center gap-2.5">
+                  <Icon name={iconFor[service.icon] ?? 'blueprint'} size={19} class="text-accent" />
+                  <a
+                    href={`${url('/uslugi/')}#${service.slug}`}
+                    class="font-medium transition-colors hover:text-accent"
+                  >
+                    {service.title}
+                  </a>
+                </div>
+                <p class="mt-2.5 text-[0.9375rem] leading-relaxed text-muted">{service.short}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>

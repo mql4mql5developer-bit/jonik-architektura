@@ -1,0 +1,367 @@
+---
+import '@fontsource-variable/geist';
+import '../../styles/global.css';
+import Icon from '../../components/Icon.astro';
+import Logo from '../../components/Logo.astro';
+import { url } from '../../lib/url';
+import galleries from '../../data/galleries.json';
+
+/* Panel działa w całości w przeglądarce i rozmawia bezpośrednio z API GitHuba.
+   GitHub Pages nie ma backendu, więc token wprowadza administrator i token
+   nigdy nie opuszcza jego urządzenia (localStorage). Każdy zapis to commit,
+   po którym GitHub Actions przebudowuje stronę. */
+
+const kategorie = galleries.categories.map((c) => ({ slug: c.slug, title: c.title }));
+---
+
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Panel administratora | Jonik Architektura</title>
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      try {
+        var t = localStorage.getItem('jonik-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+  </head>
+
+  <body class="min-h-[100dvh]">
+    <header class="border-b border-line bg-surface">
+      <div class="shell flex h-16 items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <Logo class="h-7 w-auto" />
+          <span class="font-semibold">Panel administratora</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <a href={url('/')} class="btn btn-ghost h-9 px-3 text-sm">
+            <Icon name="arrow-up-right" size={15} />
+            <span class="hidden sm:inline">Zobacz stronę</span>
+          </a>
+          <button type="button" class="btn btn-ghost h-9 px-3 text-sm" data-logout hidden>
+            Wyloguj
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============================ LOGOWANIE ============================ -->
+    <section data-view="login" class="shell py-14 md:py-20">
+      <div class="mx-auto max-w-xl">
+        <h1 class="text-2xl font-semibold">Połącz panel ze swoim repozytorium</h1>
+        <p class="mt-4 leading-relaxed text-ink-soft">
+          Panel zapisuje wpisy i zdjęcia bezpośrednio w repozytorium na GitHubie. Potrzebuje do
+          tego tokenu dostępu. Token zostaje w tej przeglądarce i nigdzie nie jest wysyłany poza
+          serwery GitHuba.
+        </p>
+
+        <form data-login-form class="mt-8 grid gap-5">
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label class="field-label" for="owner">Właściciel repozytorium</label>
+              <input
+                class="field"
+                id="owner"
+                name="owner"
+                required
+                placeholder="nazwa-uzytkownika"
+                autocomplete="off"
+              />
+            </div>
+            <div>
+              <label class="field-label" for="repo">Nazwa repozytorium</label>
+              <input
+                class="field"
+                id="repo"
+                name="repo"
+                required
+                placeholder="jonik-architektura"
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label" for="branch">Gałąź</label>
+            <input class="field" id="branch" name="branch" value="main" required autocomplete="off" />
+            <span class="mt-2 block text-sm text-muted">
+              Zwykle main. Zmieniaj tylko, jeśli wiesz, po co.
+            </span>
+          </div>
+
+          <div>
+            <label class="field-label" for="token">Token dostępu GitHub</label>
+            <input
+              class="field font-mono text-sm"
+              id="token"
+              name="token"
+              type="password"
+              required
+              placeholder="github_pat_..."
+              autocomplete="off"
+            />
+            <span class="mt-2 block text-sm text-muted">
+              Ustawienia GitHub, Developer settings, Fine-grained tokens. Dostęp tylko do tego
+              repozytorium, uprawnienie Contents: Read and write.
+            </span>
+          </div>
+
+          <span class="field-error" data-login-error hidden></span>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <button type="submit" class="btn btn-primary" data-login-submit>Połącz</button>
+            <p class="text-sm text-muted" data-login-status role="status" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <details class="mt-10 rounded-[2px] border border-line bg-surface p-6">
+          <summary class="cursor-pointer font-medium">Jak wygenerować token, krok po kroku</summary>
+          <ol class="mt-5 grid gap-3 pl-5 text-[0.9375rem] leading-relaxed text-ink-soft [list-style:decimal]">
+            <li>
+              Wejdź na <span class="font-mono text-sm text-ink">github.com/settings/tokens?type=beta</span>
+              i kliknij Generate new token.
+            </li>
+            <li>Nazwa dowolna, na przykład „Panel strony”. Termin ważności: 1 rok.</li>
+            <li>Repository access: Only select repositories, wybierz repozytorium ze stroną.</li>
+            <li>
+              Permissions, Repository permissions: ustaw <span class="text-ink">Contents</span> na
+              <span class="text-ink">Read and write</span>. Reszta może zostać bez zmian.
+            </li>
+            <li>Kliknij Generate token i skopiuj wartość. GitHub pokaże ją tylko raz.</li>
+          </ol>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============================= PANEL =============================== -->
+    <div data-view="app" hidden>
+      <div class="shell py-10">
+        <div
+          data-banner
+          hidden
+          class="mb-8 flex items-start gap-3 rounded-[2px] border border-line bg-accent-wash p-5"
+          role="status"
+          aria-live="polite"
+        >
+          <Icon name="check-circle" size={20} class="mt-0.5 shrink-0 text-accent" />
+          <p class="text-[0.9375rem] leading-relaxed" data-banner-text></p>
+        </div>
+
+        <div class="grid gap-10 lg:grid-cols-12 lg:gap-14">
+          <nav class="lg:col-span-3">
+            <div class="lg:sticky lg:top-8">
+              <ul class="flex gap-2 lg:grid">
+                <li>
+                  <button
+                    type="button"
+                    data-tab="wpisy"
+                    class="tab flex w-full items-center gap-2.5 rounded-[2px] border border-line px-4 py-3 text-left text-[0.9375rem]"
+                  >
+                    <Icon name="note-pencil" size={18} />
+                    Wpisy
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    data-tab="galerie"
+                    class="tab flex w-full items-center gap-2.5 rounded-[2px] border border-line px-4 py-3 text-left text-[0.9375rem]"
+                  >
+                    <Icon name="image" size={18} />
+                    Galerie
+                  </button>
+                </li>
+              </ul>
+
+              <p class="mt-6 hidden text-sm leading-relaxed text-muted lg:block">
+                Każdy zapis to commit w repozytorium. Zmiany pojawiają się na stronie po
+                przebudowaniu przez GitHub Actions, zwykle w ciągu 1 do 3 minut.
+              </p>
+
+              <p class="mt-4 hidden font-mono text-xs break-all text-muted lg:block" data-repo-label></p>
+            </div>
+          </nav>
+
+          <div class="lg:col-span-9">
+            <!-- ------------------------- WPISY ------------------------- -->
+            <section data-panel="wpisy" hidden>
+              <div data-posts-list>
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                  <h2 class="text-xl font-semibold">Wpisy</h2>
+                  <button type="button" class="btn btn-primary" data-post-new>
+                    <Icon name="plus" size={16} />
+                    Nowy wpis
+                  </button>
+                </div>
+
+                <div class="mt-8" data-posts-container>
+                  <p class="text-muted">Wczytywanie…</p>
+                </div>
+              </div>
+
+              <form data-post-form hidden class="grid gap-6">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                  <h2 class="text-xl font-semibold" data-post-form-title>Nowy wpis</h2>
+                  <button type="button" class="btn btn-ghost" data-post-cancel>Wróć do listy</button>
+                </div>
+
+                <div>
+                  <label class="field-label" for="p-title">Tytuł</label>
+                  <input class="field" id="p-title" name="title" required />
+                  <span class="field-error" data-error-for="title" hidden></span>
+                </div>
+
+                <div class="grid gap-6 sm:grid-cols-2">
+                  <div>
+                    <label class="field-label" for="p-date">Data publikacji</label>
+                    <input class="field" id="p-date" name="date" type="date" required />
+                  </div>
+                  <div>
+                    <label class="field-label" for="p-tags">Tagi</label>
+                    <input class="field" id="p-tags" name="tags" placeholder="Nadzór budowy, Bolesławiec" />
+                    <span class="mt-2 block text-sm text-muted">Oddzielone przecinkami.</span>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="field-label" for="p-excerpt">Zajawka</label>
+                  <textarea class="field min-h-[5rem]" id="p-excerpt" name="excerpt" required></textarea>
+                  <span class="mt-2 block text-sm text-muted">
+                    Dwa zdania widoczne na liście wpisów i w wynikach wyszukiwania.
+                  </span>
+                  <span class="field-error" data-error-for="excerpt" hidden></span>
+                </div>
+
+                <div>
+                  <span class="field-label">Zdjęcie główne</span>
+                  <div
+                    class="rounded-[2px] border border-dashed border-line-strong p-5"
+                    data-cover-zone
+                  >
+                    <div data-cover-preview hidden class="flex items-start gap-4">
+                      <img alt="" class="h-24 w-32 shrink-0 object-cover" data-cover-img />
+                      <div class="min-w-0 flex-1">
+                        <input
+                          class="field"
+                          data-cover-alt
+                          placeholder="Opis zdjęcia dla wyszukiwarek i czytników ekranu"
+                        />
+                        <button
+                          type="button"
+                          class="btn btn-ghost mt-3 h-9 px-3 text-sm"
+                          data-cover-remove
+                        >
+                          <Icon name="trash" size={15} />
+                          Usuń
+                        </button>
+                      </div>
+                    </div>
+
+                    <label class="flex cursor-pointer items-center gap-2.5 text-[0.9375rem] text-ink-soft" data-cover-picker>
+                      <Icon name="plus" size={17} class="text-accent" />
+                      Wybierz zdjęcie z dysku
+                      <input type="file" accept="image/*" class="sr-only" data-cover-input />
+                    </label>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="field-label" for="p-body">Treść</label>
+                  <textarea class="field min-h-[18rem] font-mono text-sm" id="p-body" name="body" required></textarea>
+                  <span class="mt-2 block text-sm text-muted">
+                    Zwykły tekst. Pusta linia rozdziela akapity. <span class="text-ink">## Tytuł</span>
+                    robi nagłówek, <span class="text-ink">**tekst**</span> pogrubienie, a linia
+                    zaczynająca się od <span class="text-ink">-</span> tworzy punkt listy.
+                  </span>
+                  <span class="field-error" data-error-for="body" hidden></span>
+                </div>
+
+                <div>
+                  <span class="field-label">Galeria zdjęć</span>
+                  <div class="rounded-[2px] border border-dashed border-line-strong p-5">
+                    <ul class="grid gap-3" data-gallery-list></ul>
+                    <label class="mt-4 flex cursor-pointer items-center gap-2.5 text-[0.9375rem] text-ink-soft">
+                      <Icon name="plus" size={17} class="text-accent" />
+                      Dodaj zdjęcia
+                      <input type="file" accept="image/*" multiple class="sr-only" data-gallery-input />
+                    </label>
+                  </div>
+                </div>
+
+                <label class="flex items-center gap-3 text-[0.9375rem]">
+                  <input type="checkbox" name="draft" class="h-4 w-4 accent-[var(--accent)]" />
+                  Zapisz jako szkic (nie pokaże się na stronie)
+                </label>
+
+                <div class="flex flex-wrap items-center gap-4 border-t border-line pt-6">
+                  <button type="submit" class="btn btn-primary" data-post-save>Opublikuj</button>
+                  <button type="button" class="btn btn-ghost" data-post-delete hidden>
+                    <Icon name="trash" size={15} />
+                    Usuń wpis
+                  </button>
+                  <p class="text-sm text-muted" data-post-status role="status" aria-live="polite"></p>
+                </div>
+              </form>
+            </section>
+
+            <!-- ------------------------ GALERIE ------------------------ -->
+            <section data-panel="galerie" hidden>
+              <h2 class="text-xl font-semibold">Galerie realizacji</h2>
+              <p class="mt-3 max-w-[64ch] leading-relaxed text-ink-soft">
+                Zdjęcia w kolejności, w jakiej pokazują się na stronie. Pierwsze na liście nie musi
+                być okładką: okładkę wybiera się osobno.
+              </p>
+
+              <div class="mt-8">
+                <label class="field-label" for="g-category">Kategoria</label>
+                <select class="field max-w-md" id="g-category" data-gallery-select>
+                  {kategorie.map((k) => <option value={k.slug}>{k.title}</option>)}
+                </select>
+              </div>
+
+              <div class="mt-8" data-gallery-editor>
+                <p class="text-muted">Wczytywanie…</p>
+              </div>
+
+              <div class="mt-8 flex flex-wrap items-center gap-4 border-t border-line pt-6">
+                <button type="button" class="btn btn-primary" data-gallery-save>Zapisz galerię</button>
+                <label class="btn btn-ghost cursor-pointer">
+                  <Icon name="plus" size={16} />
+                  Dodaj zdjęcia
+                  <input type="file" accept="image/*" multiple class="sr-only" data-gallery-upload />
+                </label>
+                <p class="text-sm text-muted" data-gallery-status role="status" aria-live="polite"></p>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      .tab[aria-selected='true'] {
+        background: var(--accent-wash);
+        border-color: var(--accent);
+        color: var(--ink);
+        font-weight: 500;
+      }
+      .tab[aria-selected='false'] {
+        color: var(--muted);
+      }
+      .tab[aria-selected='false']:hover {
+        color: var(--ink);
+      }
+    </style>
+
+    <script>
+      import { adminApp } from '../../scripts/admin';
+      adminApp();
+    </script>
+  </body>
+</html>

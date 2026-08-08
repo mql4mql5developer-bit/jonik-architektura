@@ -1,0 +1,113 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import AreaSection from '../components/AreaSection.astro';
+import ContactBand from '../components/ContactBand.astro';
+import Icon from '../components/Icon.astro';
+import { AREA_COUNTIES, CITIES } from '../consts';
+import { url } from '../lib/url';
+
+/* Miejscowości, w których faktycznie bywamy. Lista rośnie razem z zasięgiem,
+   ale nie wpisujemy tu miast, w których nie mamy żadnych realizacji. */
+const powiaty = [
+  {
+    nazwa: 'bolesławiecki',
+    miejscowosci: ['Bolesławiec', 'Nowogrodziec', 'Gromadka', 'Osiecznica', 'Warta Bolesławiecka'],
+  },
+  {
+    nazwa: 'zgorzelecki',
+    miejscowosci: ['Zgorzelec', 'Bogatynia', 'Pieńsk', 'Węgliniec', 'Zawidów', 'Sulików'],
+  },
+  {
+    nazwa: 'lubański',
+    miejscowosci: ['Lubań', 'Olszyna', 'Leśna', 'Świeradów-Zdrój', 'Siekierczyn', 'Platerówka'],
+  },
+  {
+    nazwa: 'lwówecki',
+    miejscowosci: ['Lwówek Śląski', 'Gryfów Śląski', 'Mirsk', 'Wleń', 'Lubomierz'],
+  },
+  {
+    nazwa: 'legnicki',
+    miejscowosci: ['Chojnów', 'Prochowice', 'Miłkowice', 'Kunice', 'Krotoszyce'],
+  },
+];
+---
+
+<Base
+  title="Obszar działania"
+  description="Biuro projektowe Jonik Architektura pracuje na terenie województwa dolnośląskiego: powiaty bolesławiecki, lubański, zgorzelecki, lwówecki i legnicki. Dojazd na działkę w promieniu 80 km."
+>
+  <PageHero
+    title="Gdzie pracujemy"
+    lead={`Pięć powiatów w zachodniej części województwa dolnośląskiego: ${AREA_COUNTIES.join(', ')}. Do każdego z nich dojeżdżamy na działkę i prowadzimy sprawy w miejscowych urzędach.`}
+    breadcrumb={[
+      { label: 'Strona główna', href: '/' },
+      { label: 'Obszar działania', href: '/obszar-dzialania/' },
+    ]}
+  />
+
+  <div class="shell py-16 md:py-20">
+    <div class="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+      {
+        powiaty.map((powiat) => (
+          <section class="reveal border-t-2 border-ink pt-6">
+            <h2 class="text-lg font-semibold">Powiat {powiat.nazwa}</h2>
+            <ul class="mt-4 flex flex-wrap gap-2">
+              {powiat.miejscowosci.map((miejscowosc) => (
+                <li class="rounded-[2px] border border-line px-3 py-1.5 text-[0.9375rem] text-ink-soft">
+                  {miejscowosc}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+
+      <section class="reveal border-t-2 border-accent bg-accent-wash p-6 md:col-span-2 xl:col-span-1 xl:pt-6">
+        <h2 class="text-lg font-semibold">Wasza działka leży poza tą listą?</h2>
+        <p class="mt-4 leading-relaxed text-ink-soft">
+          Lista opisuje miejsca, w których bywamy regularnie, a nie granicę, za którą odmawiamy
+          zlecenia. Dalsze wyjazdy wyceniamy indywidualnie. Wystarczy telefon i numer działki.
+        </p>
+        <a href={url('/kontakt/')} class="btn btn-primary mt-6">Umów wycenę</a>
+      </section>
+    </div>
+
+    <div class="mt-16 border-t border-line pt-12">
+      <h2 class="text-xl font-semibold">Strony poświęcone konkretnym miastom</h2>
+      <p class="mt-3 max-w-[62ch] leading-relaxed text-ink-soft">
+        Opisujemy tam lokalne uwarunkowania: pokrycie planami miejscowymi, właściwe starostwo i
+        rzeczy, które w danym powiecie potrafią wydłużyć procedurę.
+      </p>
+
+      <ul class="mt-8 grid gap-3 sm:grid-cols-2">
+        {
+          CITIES.map((city) => (
+            <li>
+              <a
+                href={url(`/${city.slug}/`)}
+                class="group flex h-full items-start justify-between gap-5 rounded-[2px] border border-line bg-surface p-6 transition-colors hover:border-line-strong"
+              >
+                <span>
+                  <span class="block text-lg font-semibold">Biuro projektowe {city.name}</span>
+                  <span class="mt-2 block text-[0.9375rem] leading-relaxed text-ink-soft">
+                    {city.metaDescription}
+                  </span>
+                </span>
+                <Icon
+                  name="arrow-up-right"
+                  size={18}
+                  class="mt-1 shrink-0 text-muted transition-colors group-hover:text-accent"
+                />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <AreaSection showHeader={false} />
+
+  <ContactBand />
+</Base>

@@ -1,0 +1,175 @@
+---
+import '@fontsource-variable/geist';
+import '../styles/global.css';
+
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { SITE, AREA_COUNTIES } from '../consts';
+import { absolute, url } from '../lib/url';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Obraz podglądu przy udostępnianiu linku. Domyślnie wizytówka firmy. */
+  ogImage?: string;
+  noindex?: boolean;
+  /** Dodatkowy blok JSON-LD wstawiany obok danych firmy. */
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  ogImage = '/og-jonik-architektura.jpg',
+  noindex = false,
+  schema,
+} = Astro.props;
+
+const ogImageUrl = absolute(ogImage, Astro.site);
+
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).toString();
+const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
+
+const hasAddress = SITE.address.street.length > 0;
+
+const businessSchema: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': absolute('/#organizacja', Astro.site),
+  name: SITE.name,
+  legalName: SITE.legalName,
+  description: SITE.description,
+  url: absolute('/', Astro.site),
+  telephone: SITE.phone,
+  email: SITE.email,
+  image: absolute('/og-jonik-architektura.jpg', Astro.site),
+  logo: absolute('/logo-jonik-architektura.png', Astro.site),
+  priceRange: '$$',
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '08:00',
+      closes: '16:00',
+    },
+  ],
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: SITE.geo.lat,
+    longitude: SITE.geo.lng,
+  },
+  areaServed: [
+    ...AREA_COUNTIES.map((county) => ({
+      '@type': 'AdministrativeArea',
+      name: `powiat ${county}`,
+    })),
+    { '@type': 'AdministrativeArea', name: 'województwo dolnośląskie' },
+  ],
+  sameAs: [SITE.social.facebook, SITE.social.instagram],
+};
+
+if (hasAddress) {
+  businessSchema.address = {
+    '@type': 'PostalAddress',
+    streetAddress: SITE.address.street,
+    addressLocality: SITE.address.city,
+    postalCode: SITE.address.postalCode,
+    addressCountry: SITE.address.country,
+  };
+}
+
+const schemaBlocks = [businessSchema, ...(schema ? (Array.isArray(schema) ? schema : [schema]) : [])];
+---
+
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <link rel="canonical" href={canonical} />
+
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${SITE.name}: ${SITE.tagline}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta name="theme-color" content="#f4f4f1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1211" media="(prefers-color-scheme: dark)" />
+
+    {schemaBlocks.map((block) => <script is:inline type="application/ld+json" set:html={JSON.stringify(block)} />)}
+
+    <script is:inline>
+      // Ustawiamy motyw przed pierwszym malowaniem, żeby strona nie mrugała.
+      (function () {
+        document.documentElement.classList.add('js');
+        try {
+          var saved = localStorage.getItem('jonik-theme');
+          if (saved === 'light' || saved === 'dark') {
+            document.documentElement.dataset.theme = saved;
+          }
+        } catch (e) {
+          /* tryb prywatny bez localStorage - zostaje ustawienie systemowe */
+        }
+      })();
+    </script>
+  </head>
+
+  <body class="min-h-[100dvh] antialiased">
+    <a
+      href="#tresc"
+      class="btn btn-primary sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[80]"
+      >Przejdź do treści</a
+    >
+
+    <Nav />
+
+    <main id="tresc">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <script>
+      // Odsłanianie sekcji przy przewijaniu. IntersectionObserver zamiast
+      // nasłuchu na zdarzeniu scroll: brak pracy na każdej klatce.
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      function initReveal() {
+        const items = Array.from(document.querySelectorAll<HTMLElement>('.reveal'));
+        if (!items.length) return;
+
+        if (reduce.matches || !('IntersectionObserver' in window)) {
+          items.forEach((el) => el.classList.add('is-in'));
+          return;
+        }
+
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              entry.target.classList.add('is-in');
+              io.unobserve(entry.target);
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.12 }
+        );
+
+        items.forEach((el) => io.observe(el));
+      }
+
+      initReveal();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE } from '../consts';
+
+const hasAddress = SITE.address.street.length > 0;
+---
+
+<Base
+  title="Polityka prywatności"
+  description="Zasady przetwarzania danych osobowych przez biuro projektowe Jonik Architektura."
+  noindex={true}
+>
+  <PageHero
+    title="Polityka prywatności"
+    breadcrumb={[
+      { label: 'Strona główna', href: '/' },
+      { label: 'Polityka prywatności', href: '/polityka-prywatnosci/' },
+    ]}
+  />
+
+  <div class="shell py-14 md:py-16">
+    <div class="prose-jonik max-w-[70ch]">
+      <p class="rounded-[2px] border border-line bg-accent-wash p-5 text-[0.9375rem] text-ink">
+        Uwaga dla administratora: poniższy tekst to szkielet oparty na tym, jak strona faktycznie
+        działa. Przed publikacją trzeba uzupełnić dane administratora danych i dać go do
+        sprawdzenia osobie odpowiedzialnej za zgodność z RODO w firmie.
+      </p>
+
+      <h2>Administrator danych</h2>
+      <p>
+        Administratorem danych osobowych jest {SITE.legalName}
+        {hasAddress ? `, ${SITE.address.street}, ${SITE.address.postalCode} ${SITE.address.city}` : ''}.
+        Kontakt w sprawach dotyczących danych: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>,
+        telefon <a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a>.
+      </p>
+
+      <h2>Jakie dane zbieramy</h2>
+      <p>
+        Zbieramy wyłącznie dane, które przekazujecie nam sami: imię i nazwisko, adres e-mail, numer
+        telefonu, miejscowość działki oraz treść wiadomości wysłanej przez formularz kontaktowy. Nie
+        prosimy o żadne dane wrażliwe i nie zbieramy ich automatycznie.
+      </p>
+
+      <h2>W jakim celu i na jakiej podstawie</h2>
+      <ul>
+        <li>
+          Odpowiedź na zapytanie i przygotowanie wyceny: podstawą jest Wasza zgoda oraz nasz
+          uzasadniony interes, czyli prowadzenie korespondencji handlowej.
+        </li>
+        <li>
+          Zawarcie i wykonanie umowy o wykonanie dokumentacji lub pełnienie funkcji kierownika
+          budowy: podstawą jest wykonanie umowy.
+        </li>
+        <li>
+          Obowiązki podatkowe i archiwizacja dokumentacji projektowej: podstawą jest przepis prawa.
+        </li>
+      </ul>
+
+      <h2>Jak długo przechowujemy dane</h2>
+      <p>
+        Zapytania, które nie zakończyły się zleceniem, usuwamy po roku. Dane związane z realizacją
+        umowy przechowujemy przez okres wymagany przepisami dla dokumentacji budowlanej i
+        rozliczeń podatkowych.
+      </p>
+
+      <h2>Komu przekazujemy dane</h2>
+      <p>
+        Dane z formularza kontaktowego trafiają do dostawcy usługi obsługi formularzy oraz do
+        naszego dostawcy poczty elektronicznej. W toku sprawy przekazujemy dane niezbędne do
+        prowadzenia postępowania administracyjnego właściwym urzędom, a w zakresie wynikającym z
+        umowy również branżowym projektantom. Nie sprzedajemy danych i nie przekazujemy ich w celach
+        marketingowych.
+      </p>
+
+      <h2>Wasze prawa</h2>
+      <p>
+        Macie prawo dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia
+        przetwarzania, przenoszenia oraz wniesienia sprzeciwu. Zgodę można wycofać w dowolnym
+        momencie, co nie wpływa na zgodność z prawem przetwarzania sprzed jej wycofania.
+        Przysługuje Wam także skarga do Prezesa Urzędu Ochrony Danych Osobowych.
+      </p>
+
+      <h2>Pliki cookie i statystyki</h2>
+      <p>
+        Ta strona nie używa plików cookie do śledzenia i nie korzysta z narzędzi analitycznych
+        profilujących użytkowników. Zapamiętujemy lokalnie w przeglądarce wyłącznie wybór trybu
+        jasnego lub ciemnego. Ta informacja nigdy nie opuszcza Waszego urządzenia.
+      </p>
+
+      <h2>Treści osadzone z innych serwisów</h2>
+      <p>
+        Na stronie „Obszar działania” osadzamy mapę z serwisu OpenStreetMap. Jej wyświetlenie
+        oznacza połączenie z serwerami tego serwisu, który może odnotować adres IP. Nie osadzamy
+        map ani wtyczek społecznościowych, które śledzą użytkowników w celach reklamowych.
+      </p>
+    </div>
+  </div>
+</Base>

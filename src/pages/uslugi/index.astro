@@ -1,0 +1,131 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import Icon from '../../components/Icon.astro';
+import { SERVICES, SITE } from '../../consts';
+import { absolute, url } from '../../lib/url';
+
+const iconFor: Record<string, string> = {
+  blueprint: 'blueprint',
+  compass: 'compass',
+  hardhat: 'hard-hat',
+  certificate: 'certificate',
+  ruler: 'ruler',
+  calculator: 'calculator',
+  clipboard: 'clipboard-text',
+  excavator: 'crane-tower',
+  swap: 'swap',
+};
+
+const detailed = SERVICES.filter((s) => s.body);
+const compact = SERVICES.filter((s) => !s.body);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Usługi biura projektowego Jonik Architektura',
+  itemListElement: SERVICES.map((service, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'Service',
+      name: service.title,
+      description: service.short,
+      url: `${absolute('/uslugi/', Astro.site)}#${service.slug}`,
+      provider: { '@id': absolute('/#organizacja', Astro.site) },
+    },
+  })),
+};
+---
+
+<Base
+  title="Usługi biura projektowego"
+  description="Adaptacje projektów gotowych, projekty indywidualne, kierownik budowy, świadectwa energetyczne, inwentaryzacje, kosztorysy i przeglądy techniczne."
+  schema={schema}
+>
+  <PageHero
+    title="Usługi"
+    lead="Dziewięć usług, które prowadzimy samodzielnie od pierwszej rozmowy do podpisu na dokumentacji. Nie podzlecamy formalności."
+    breadcrumb={[{ label: 'Strona główna', href: '/' }, { label: 'Usługi', href: '/uslugi/' }]}
+  />
+
+  <div class="shell py-16 md:py-20">
+    <div class="grid gap-16 lg:grid-cols-12 lg:gap-20">
+      <!-- Spis po lewej: dziewięć usług to za dużo, żeby skanować je pionowo
+           bez punktu odniesienia. -->
+      <nav aria-label="Spis usług" class="lg:col-span-4">
+        <div class="lg:sticky lg:top-28">
+          <h2 class="text-sm font-semibold">Na tej stronie</h2>
+          <ul class="mt-4 grid gap-1">
+            {
+              SERVICES.map((service) => (
+                <li>
+                  <a
+                    href={`#${service.slug}`}
+                    class="flex items-center gap-2.5 rounded-[2px] py-2 text-[0.9375rem] text-muted transition-colors hover:text-ink"
+                  >
+                    <Icon name={iconFor[service.icon]} size={17} class="shrink-0 text-accent" />
+                    {service.title}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+
+          <a href={url('/kontakt/')} class="btn btn-primary mt-8 w-full">Umów wycenę</a>
+        </div>
+      </nav>
+
+      <div class="lg:col-span-8">
+        {
+          detailed.map((service) => (
+            <section id={service.slug} class="reveal scroll-mt-28 border-t border-line py-12 first:border-t-0 first:pt-0">
+              <Icon name={iconFor[service.icon]} size={26} class="text-accent" />
+              <h2 class="mt-5 text-2xl font-semibold md:text-[1.75rem]">{service.title}</h2>
+              <p class="mt-4 text-lg leading-relaxed text-ink">{service.lead}</p>
+              <div class="prose-jonik mt-5">
+                {service.body!.map((paragraph) => (
+                  <p>{paragraph}</p>
+                ))}
+              </div>
+            </section>
+          ))
+        }
+
+        <section class="border-t border-line pt-12">
+          <h2 class="text-2xl font-semibold md:text-[1.75rem]">Pozostała oferta</h2>
+          <p class="mt-4 max-w-[62ch] leading-relaxed text-ink-soft">
+            Wykonujemy je również dla klientów, którzy nie prowadzą u nas projektu ani budowy.
+          </p>
+
+          <div class="mt-8 grid gap-4 sm:grid-cols-2">
+            {
+              compact.map((service) => (
+                <div
+                  id={service.slug}
+                  class="reveal scroll-mt-28 rounded-[2px] border border-line bg-surface p-6"
+                >
+                  <Icon name={iconFor[service.icon]} size={22} class="text-accent" />
+                  <h3 class="mt-4 font-semibold">{service.title}</h3>
+                  <p class="mt-2.5 text-[0.9375rem] leading-relaxed text-ink-soft">
+                    {service.short}
+                  </p>
+                </div>
+              ))
+            }
+          </div>
+        </section>
+
+        <p class="mt-12 rounded-[2px] border border-line bg-accent-wash p-6 leading-relaxed">
+          Nie wiecie, która pozycja z tej listy Was dotyczy? Zadzwońcie pod{' '}
+          <a href={`tel:${SITE.phoneHref}`} class="font-medium text-accent underline underline-offset-2"
+            >{SITE.phone}</a
+          >. Po dwóch pytaniach zwykle wiadomo, od czego zacząć.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <ContactBand />
+</Base>

@@ -1,0 +1,40 @@
+{
+  "zrodlo": "Opinie klientów wystawione w Google. Cytaty są skrócone; pełne treści są dostępne w Profilu Firmy w Google.",
+  "opinie": [
+    {
+      "autor": "Tomasz Cichoński",
+      "data": "2024-03-16",
+      "cytat": "Zespół wykazuje się kreatywnością i profesjonalizmem, a przy tym dba o indywidualne potrzeby klientów."
+    },
+    {
+      "autor": "Ireneusz Kot",
+      "data": "2024-03-09",
+      "cytat": "Rzeczowe prowadzenie wszelkich spraw budowlanych. Stały kontakt i informowanie o postępach."
+    },
+    {
+      "autor": "Ewa Chapska",
+      "data": "2024-03-08",
+      "cytat": "Szybko i z zaangażowaniem załatwiona sprawa związana z budową. Dziękuję za profesjonalną obsługę."
+    },
+    {
+      "autor": "Mateusz Olszowy",
+      "data": "2024-02-24",
+      "cytat": "Indywidualne podejście do potrzeb klienta. Wszystko, czego mogliśmy oczekiwać."
+    },
+    {
+      "autor": "Grzegorz Adamczuk",
+      "data": "2024-02-14",
+      "cytat": "Zespół był pomocny i kompetentny, a efekty ich pracy przerosły moje oczekiwania."
+    },
+    {
+      "autor": "Dagmara Wróblewska",
+      "data": "2024-02-14",
+      "cytat": "Jestem zadowolona ze współpracy i z całą pewnością poleciłabym to biuro."
+    },
+    {
+      "autor": "Joanna Walęga",
+      "data": "2024-01-12",
+      "cytat": "Formalności związane z uzyskaniem pozwolenia na budowę załatwione szybko i bezproblemowo."
+    }
+  ]
+}
