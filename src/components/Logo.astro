@@ -10,9 +10,29 @@ interface Props {
 const { class: className = 'h-7 w-auto' } = Astro.props;
 ---
 
+{/*
+  layout="none" jest tu konieczne. Globalne ustawienie obrazów (layout
+  "constrained") nadaje im width:100%, a znak firmowy siedzi w kontenerze
+  flex bez własnej szerokości. Obraz zapadałby się wtedy do zera.
+  Tutaj o rozmiarze decyduje wysokość, a szerokość dolicza się z proporcji.
+*/}
 <span class:list={['relative inline-block', className]}>
-  <Image src={mark} alt="" class="logo-light h-full w-auto" densities={[1, 2]} loading="eager" />
-  <Image src={markDark} alt="" class="logo-dark h-full w-auto" densities={[1, 2]} loading="eager" />
+  <Image
+    src={mark}
+    alt=""
+    layout="none"
+    class="logo-light h-full w-auto"
+    densities={[1, 2]}
+    loading="eager"
+  />
+  <Image
+    src={markDark}
+    alt=""
+    layout="none"
+    class="logo-dark h-full w-auto"
+    densities={[1, 2]}
+    loading="eager"
+  />
 </span>
 
 <style>
