@@ -1,0 +1,36 @@
+name: Publikacja na GitHub Pages
+
+# Serwis jest zbiorem gotowych plików HTML, więc nie ma tu żadnego budowania.
+# Workflow tylko pakuje repozytorium i wysyła je na GitHub Pages.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publikacja:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.wdrozenie.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - id: wdrozenie
+        uses: actions/deploy-pages@v4
