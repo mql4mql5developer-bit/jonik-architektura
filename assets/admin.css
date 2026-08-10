@@ -1,0 +1,390 @@
+@charset "UTF-8";
+
+/* Panel administratora. Korzysta z tych samych zmiennych co strona,
+   więc kolorystyka i typografia są wspólne. */
+
+.panel-body {
+  background: var(--tlo-szare);
+}
+
+/* Atrybut hidden ukrywa element przez display:none z arkusza przeglądarki,
+   a każda własna reguła display (na przykład grid albo flex) go pokonuje.
+   Panel steruje widocznością właśnie atrybutem hidden, więc musi on wygrywać. */
+[hidden] {
+  display: none !important;
+}
+
+.panel-naglowek {
+  background: #fff;
+  border-bottom: 1px solid var(--linia);
+}
+
+.panel-naglowek__pas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 68px;
+}
+
+.panel-marka {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Jost', sans-serif;
+  font-size: 17px;
+  color: var(--czern);
+}
+
+.panel-marka img {
+  height: 34px;
+  width: auto;
+}
+
+.panel-naglowek__akcje {
+  display: flex;
+  gap: 8px;
+}
+
+.panel-sekcja {
+  padding-block: 32px 60px;
+}
+
+.panel-waska {
+  max-width: 620px;
+}
+
+.panel-wstep {
+  margin: 16px 0 26px;
+  color: var(--tekst);
+  line-height: 1.65;
+  max-width: 68ch;
+}
+
+/* ------------------------------ formularze ------------------------ */
+
+.panel-formularz {
+  display: grid;
+  gap: 22px;
+}
+
+.panel-pola {
+  display: grid;
+  gap: 20px;
+}
+
+.panel-para {
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 560px) {
+  .panel-para {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.etykieta {
+  display: block;
+  font-family: 'Jost', sans-serif;
+  font-size: 14px;
+  color: var(--czern);
+  margin-bottom: 6px;
+}
+
+.pole {
+  width: 100%;
+  border: 1px solid #c9cdcf;
+  background: #fff;
+  padding: 10px 12px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 300;
+  font-size: 15px;
+  color: var(--czern);
+  border-radius: 0;
+}
+
+.pole--mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+}
+
+.pole--wybor {
+  max-width: 460px;
+  margin-bottom: 8px;
+}
+
+.pole:focus {
+  outline: none;
+  border-color: var(--petrol);
+  box-shadow: 0 0 0 3px rgba(39, 141, 166, 0.16);
+}
+
+.podpowiedz {
+  margin: 7px 0 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #6f7377;
+}
+
+.blad {
+  margin: 0;
+  font-size: 14px;
+  color: #b3261e;
+}
+
+/* wybór trybu połączenia */
+.wybor-trybu {
+  border: 1px solid var(--linia);
+  background: #fff;
+  padding: 18px;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.wybor-trybu legend {
+  padding-inline: 6px;
+}
+
+.tryb {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+.tryb input {
+  margin-top: 4px;
+  accent-color: var(--petrol-ciemny);
+  flex-shrink: 0;
+}
+
+.tryb strong {
+  display: block;
+  font-family: 'Jost', sans-serif;
+  font-weight: 500;
+  color: var(--czern);
+}
+
+.tryb__opis {
+  display: block;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--tekst);
+  margin-top: 2px;
+}
+
+/* ------------------------------- układ ---------------------------- */
+
+.panel-uklad {
+  display: grid;
+  gap: 28px;
+}
+
+@media (min-width: 900px) {
+  .panel-uklad {
+    grid-template-columns: 230px 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+}
+
+.panel-menu {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+@media (min-width: 900px) {
+  .panel-menu {
+    position: sticky;
+    top: 20px;
+  }
+}
+
+.panel-zakladka {
+  font-family: 'Jost', sans-serif;
+  font-size: 15px;
+  text-align: left;
+  padding: 12px 14px;
+  border: 1px solid var(--linia);
+  background: #fff;
+  color: var(--tekst);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.panel-zakladka[aria-selected='true'] {
+  border-color: var(--petrol);
+  border-left-width: 3px;
+  color: var(--czern);
+  font-weight: 500;
+}
+
+.panel-polaczenie {
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #6f7377;
+  word-break: break-word;
+}
+
+.panel-tresc {
+  min-width: 0;
+}
+
+.panel-info {
+  border: 1px solid var(--petrol);
+  border-left-width: 3px;
+  background: #fff;
+  padding: 14px 18px;
+  margin-bottom: 26px;
+}
+
+.panel-info p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--czern);
+}
+
+/* ------------------------------- listy ---------------------------- */
+
+.panel-lista {
+  margin-top: 22px;
+}
+
+.lista-zdjec {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.pozycja {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  background: #fff;
+  border: 1px solid var(--linia);
+  padding: 14px;
+}
+
+.pozycja img {
+  width: 132px;
+  height: 99px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--tlo-szare);
+}
+
+.pozycja__pola {
+  flex: 1;
+  min-width: 0;
+}
+
+.pozycja__nazwa {
+  margin: 0 0 10px;
+  font-family: 'Jost', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--czern);
+}
+
+.pozycja__plik {
+  margin: 7px 0 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: #6f7377;
+  word-break: break-all;
+}
+
+.pozycja__akcje {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 11px;
+}
+
+.grupa {
+  margin-bottom: 30px;
+}
+
+.grupa__tytul {
+  font-family: 'Jost', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--czern);
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--petrol);
+}
+
+.pusto {
+  border: 1px dashed #c1c6c8;
+  background: #fff;
+  padding: 34px 20px;
+  text-align: center;
+  color: var(--tekst);
+  margin: 0;
+}
+
+/* ------------------------------ przyciski ------------------------- */
+
+.mini {
+  font-family: 'Jost', sans-serif;
+  font-size: 13.5px;
+  padding: 7px 11px;
+  border: 1px solid var(--linia);
+  background: #fff;
+  color: var(--tekst);
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.mini:hover:not(:disabled) {
+  border-color: var(--petrol);
+  color: var(--czern);
+}
+
+.mini:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.mini--groźna:hover:not(:disabled) {
+  border-color: #b3261e;
+  color: #b3261e;
+}
+
+.mini--plik {
+  display: inline-block;
+  margin-top: 11px;
+}
+
+.przycisk--plik {
+  cursor: pointer;
+}
+
+.panel-akcje {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+.panel-akcje--dolne {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--linia);
+}
+
+.panel-status {
+  margin: 0;
+  font-size: 14px;
+  color: var(--tekst);
+}

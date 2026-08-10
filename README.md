@@ -1,26 +1,27 @@
-# Wybrane miasta: podstrony miejskie Jonik Architektura
+# Jonik Architektura: klon strony z podstronami miejskimi
 
-Zestaw podstron dokładanych do istniejącej strony **jonik-architektura.pl**. Nie zastępuje jej ani nie zmienia. Dokłada tylko to, czego na niej nie ma: strony poświęcone konkretnym miastom, dzięki którym firma może pojawiać się w wynikach wyszukiwania na frazy typu *biuro projektowe Bolesławiec* czy *architekt Zgorzelec*.
+Własna kopia serwisu **jonik-architektura.pl**. Jedyna różnica wobec oryginału to pozycja **Wybrane miasta** w menu, prowadząca do podstron poświęconych konkretnym miastom. Te podstrony realizują **Etap 3** z pliku `plan-lokalne-seo-biuro-projektowe.md`.
 
-To realizacja **Etapu 3** z pliku `plan-lokalne-seo-biuro-projektowe.md`.
+Zwykły HTML i CSS. Bez frameworka, bez kroku budowania, bez zależności. Pliki działają na dowolnym serwerze.
 
 ---
 
 ## 1. Co tu jest
 
 ```
-index.html                            Wybrane miasta: strona zbiorcza z mapą obszaru
-biuro-projektowe-boleslawiec/         podstrona miejska
-biuro-projektowe-zgorzelec/           podstrona miejska
-assets/styl.css                       jeden arkusz stylów
-assets/skrypt.js                      menu mobilne i odsłanianie sekcji
-assets/fonts/                         Jost i Poppins hostowane lokalnie
-assets/obrazy/                        mapa obszaru, znak firmowy, zdjęcia z realizacji
-sitemap.xml
-_zrodlo/                              pobrana strona źródłowa, materiał do audytu
+index.html                       klon strony głównej
+realizacje/                      strona zbiorcza i 5 galerii
+polityka-prywatnosci/
+wybrane-miasta/                  strona zbiorcza miast
+  biuro-projektowe-boleslawiec/
+  biuro-projektowe-zgorzelec/
+admin/                           panel administratora
+panel/                           zaplecze panelu dla hostingu z PHP
+dane/                            zdjęcia opisane w plikach JSON
+assets/                          style, skrypty, czcionki, zdjęcia
+narzedzia/                       skrypty pomocnicze uruchamiane ręcznie
+_zrodlo/                         pobrana strona źródłowa (materiał do audytu)
 ```
-
-Zwykły HTML i CSS. Bez frameworka, bez kroku budowania, bez zależności. Pliki można wgrać na dowolny serwer albo wkleić do WordPressa.
 
 ## 2. Podgląd lokalny
 
@@ -32,53 +33,125 @@ npm run wersja3
 
 Strona ruszy pod `http://localhost:4400`. Serwer to jeden plik `serwer.mjs`, korzysta wyłącznie z Node.
 
-## 3. Skąd wzięty jest wygląd
+> Panel administratora w trybie „Zwykły serwer" nie zadziała w tym podglądzie, bo serwer testowy nie uruchamia PHP. Tryb GitHub działa normalnie.
 
-Wygląd nie został wymyślony. Odczytałem rzeczywiste style ze strony jonik-architektura.pl i przeniosłem je:
+---
+
+## 3. Panel administratora
+
+Adres: **`/admin/`**. Nie jest indeksowany przez wyszukiwarki.
+
+Panel pozwala zarządzać zdjęciami:
+
+- **Galerie realizacji** – dodawanie, usuwanie, kolejność, opisy, wybór okładki. Okładka trafia automatycznie na kafel w Realizacjach i na stronę główną.
+- **Zdjęcia na stronach** – slajdy w nagłówku strony głównej, zdjęcia przy każdej sekcji, mapa obszaru, bannery i zdjęcia na podstronach miejskich.
+
+Zdjęcia są zmniejszane w przeglądarce do 1800 pikseli, więc można wrzucać pliki prosto z telefonu.
+
+### Dwa tryby połączenia
+
+Panel działa niezależnie od tego, gdzie stoi strona. Przy logowaniu wybiera się tryb:
+
+| Tryb | Kiedy | Logowanie |
+|---|---|---|
+| **GitHub Pages** | strona pod adresem `github.io` | token GitHuba |
+| **Zwykły serwer** | hosting z PHP, także obok WordPressa | hasło panelu |
+
+W obu przypadkach panel robi to samo: zapisuje pliki JSON w katalogu `dane/` i podmienia odpowiednie fragmenty gotowego HTML. Strona pozostaje statyczna i widoczna dla wyszukiwarek, a serwer nie musi niczego generować.
+
+### Tryb GitHub: jak zdobyć token
+
+1. `github.com/settings/tokens?type=beta` → **Generate new token**
+2. *Repository access*: **Only select repositories** → repozytorium ze stroną
+3. *Permissions → Repository permissions*: **Contents → Read and write**
+4. Skopiuj token i wklej w panelu razem z nazwą użytkownika i repozytorium
+
+Token zostaje w przeglądarce na tym urządzeniu. Na cudzym komputerze użyj przycisku **Wyloguj**.
+
+### Tryb serwer: jak uruchomić na hostingu
+
+1. Wgraj wszystkie pliki na serwer (razem z katalogiem `panel/`).
+2. Wygeneruj skrót hasła:
+
+   ```bash
+   php -r "echo password_hash('TWOJE-HASLO', PASSWORD_DEFAULT), PHP_EOL;"
+   ```
+
+   Jeśli nie masz dostępu do wiersza poleceń, ten sam skrót wygenerujesz w narzędziu hostingu albo w dowolnym generatorze `password_hash` w PHP.
+
+3. Skopiuj `panel/haslo-wzor.php` na `panel/haslo.php` i wklej skrót jako zwracaną wartość:
+
+   ```php
+   return '$2y$10$....';
+   ```
+
+4. Zaloguj się w panelu, wybierając **Zwykły serwer**. Adres `../panel/api.php` zwykle jest poprawny.
+
+**Bezpieczeństwo:** w pliku trzymany jest skrót, nie samo hasło. Katalog `panel/` ma `.htaccess` blokujący pobranie pliku z hasłem. `haslo.php` jest w `.gitignore`, więc nigdy nie trafi do repozytorium. Zapis jest ograniczony do katalogu strony i do bezpiecznych rozszerzeń plików.
+
+> Jeśli hosting nie używa Apache (na przykład nginx), regułę blokującą dostęp do `panel/haslo.php` trzeba dopisać w konfiguracji serwera, bo `.htaccess` nie zadziała.
+
+### Jak panel zmienia strony
+
+W plikach HTML są dwa rodzaje oznaczeń, których **nie wolno usuwać**:
+
+- `<!-- ZDJECIA:START -->` i `<!-- ZDJECIA:KONIEC -->` oraz `<!-- KARTY:START -->` i `<!-- KARTY:KONIEC -->` – panel podmienia wyłącznie to, co jest między nimi
+- `data-slot="nazwa"` i `data-okladka="kategoria"` – panel podmienia w tych elementach adres zdjęcia i opis
+
+Wszystko poza tymi miejscami, w tym cała treść pisana ręcznie, pozostaje nietknięte.
+
+---
+
+## 4. Publikacja
+
+### GitHub Pages
+
+Workflow `.github/workflows/deploy.yml` pakuje repozytorium i wysyła je na Pages. Nie ma kroku budowania. W ustawieniach repozytorium: **Settings → Pages → Source: GitHub Actions**.
+
+### Hosting docelowy z domeną .pl
+
+Wgraj zawartość katalogu na serwer. Jeśli strona ma stać obok WordPressa pod adresem `jonik-architektura.pl/wybrane-miasta/`, wystarczy wgrać sam katalog `wybrane-miasta` – WordPress nie przechwytuje żądań do istniejących plików.
+
+Po przeniesieniu na docelową domenę sprawdź adresy w znacznikach `<link rel="canonical">` oraz w `sitemap.xml`.
+
+---
+
+## 5. Skąd wzięty jest wygląd
+
+Wygląd nie został wymyślony. Odczytałem rzeczywiste style ze strony źródłowej i przeniosłem je:
 
 | Element | Wartość ze strony źródłowej |
 |---|---|
 | Akcent | `#278DA6`, ten sam petrol co w logo |
-| Nagłówki sekcji | Jost 25px, waga 300, WERSALIKI, dwukropek na końcu |
+| Nagłówki sekcji | Jost 25px, waga 300, WERSALIKI, dwukropek |
 | Sygnatura nagłówka | pierwsze słowo w petrolu wagi 500, reszta czarna |
-| Treść | Poppins 300, 16px/24px, justowana, kolor `#54595F` |
-| Menu | Jost 16px, kolor `#212121` |
-| Tło | białe |
+| Treść | Poppins 300, 16px/24px, justowana, `#54595F` |
+| Menu | Jost 16px, `#212121`, pasek 156px |
+| Nagłówek strony | pokaz slajdów 89vh, czarna nakładka 20% |
+| Zdjęcie sekcji | przesunięte o 48px na petrolowym prostokącie `rgba(39,141,166,0.38)` |
 
-Sygnatura nagłówka to znak rozpoznawczy tej marki, dlatego na tych stronach **nie ma żadnych dodatkowych etykietek** nad tytułami sekcji. Nagłówek sam pełni tę rolę, tak jak na stronie źródłowej.
+### Dwa odcienie akcentu
 
-### Jeden wyjątek: dwa odcienie akcentu
+Firmowy petrol `#278DA6` daje na bieli kontrast 3.86:1. Wystarcza to dla dużego tekstu (próg 3:1), ale nie dla małego (próg 4.5:1). Dlatego nagłówki i elementy dekoracyjne zachowują oryginalny kolor firmowy, a odnośniki, podpisy, przyciski i pasek kontaktu używają ciemniejszego `#1d6d81` (5.9:1).
 
-Firmowy petrol `#278DA6` daje na bieli kontrast 3.86:1. Wystarcza to dla dużego tekstu (próg 3:1), czyli dla nagłówków, ale nie dla małego tekstu (próg 4.5:1).
+---
 
-Dlatego nagłówki i elementy dekoracyjne zachowują oryginalny kolor firmowy, a odnośniki, podpisy, przyciski i pasek kontaktu używają ciemniejszego `#1d6d81` (5.9:1). Bez tego rozdzielenia strony nie spełniałyby WCAG AA. Wizualnie różnica jest ledwie zauważalna, marka pozostaje rozpoznawalna.
+## 6. Co jeszcze warto uzupełnić
 
-## 4. Podpięcie do istniejącej strony
+- **Formularz kontaktowy** – wklej klucz z [web3forms.com](https://web3forms.com) w `assets/klon.js` (stała `KLUCZ_WEB3FORMS`). Dopóki jest pusty, formularz kieruje na telefon i e-mail zamiast udawać, że wysłał.
+- **Objętość podstron miejskich** – mają około 700 słów, plan SEO zakłada 800 do 1200. Najlepiej dobić opisem dwóch lub trzech realizacji z danej okolicy wraz ze zdjęciami.
+- **Adres i NIP** – w danych strukturalnych jest tylko miejscowość (Nowogrodziec), odczytana z mapy obszaru. Warto dopisać pełny adres, dokładnie taki jak w CEIDG i w wizytówce Google.
+- **Opinie** – są skopiowane jako statyczna treść. Nie odświeżają się same, więc nowe opinie z Google trzeba dopisać ręcznie w `index.html`.
+- **Kolejne miasta** – dodawać po jednym, dopiero gdy są z nich realizacje. Treść pisana od nowa; skopiowana z podmienioną nazwą miasta zostanie przez Google zignorowana.
 
-W menu strony głównej trzeba dodać jedną pozycję, **zaraz po „Obszar działania"**:
+---
 
-> Wybrane miasta → `/wybrane-miasta/`
+## 7. Narzędzia
 
-W WordPressie: *Wygląd → Menu*, dodać własny odnośnik w tym miejscu. Menu na tych podstronach jest już przygotowane i zawiera tę pozycję, a odnośniki wracają na stronę główną.
+Skrypty w `narzedzia/` uruchamia się ręcznie, tylko przy większych zmianach:
 
-### Gdzie umieścić pliki
+```bash
+node narzedzia/generuj-realizacje.mjs .
+```
 
-Docelowo pod adresem `jonik-architektura.pl/wybrane-miasta/`. Wtedy podstrony korzystają z autorytetu domeny głównej, co jest sensem całego zabiegu. Wystarczy wgrać zawartość tego katalogu do folderu `wybrane-miasta` na serwerze WordPressa, obok katalogu `wp-content`. WordPress nie przechwytuje żądań do istniejących plików, więc podstrony zadziałają obok niego.
-
-Jeśli mają najpierw stanąć na GitHub Pages jako wersja robocza, trzeba podmienić adresy w znacznikach `<link rel="canonical">` oraz w `sitemap.xml`. Do czasu przeniesienia na domenę docelową warto na nich zostawić `noindex`, żeby nie konkurowały z docelowymi adresami.
-
-## 5. Co jeszcze warto uzupełnić
-
-- **Objętość treści.** Każda podstrona miejska ma około 700 słów. Plan SEO zakłada 800 do 1200. Najlepiej dobić do tego progu opisem **dwóch lub trzech realizacji z danej okolicy wraz ze zdjęciami**, bo to najmocniejszy element takiej strony, a jednocześnie coś, czego konkurencja nie skopiuje.
-- **Adres i NIP.** W danych strukturalnych podana jest tylko miejscowość (Nowogrodziec), odczytana z mapy obszaru na stronie źródłowej. Warto dopisać pełny adres, dokładnie taki jak w CEIDG i w wizytówce Google.
-- **Kolejne miasta.** Dodawać po jednym, co dwa lub trzy tygodnie, dopiero gdy są z nich realizacje. Wystarczy skopiować katalog istniejącej podstrony i napisać treść od nowa. Skopiowana z podmienioną nazwą miasta zostanie przez Google zignorowana, o czym plan SEO wyraźnie ostrzega.
-- **Zdjęcia geolokalizowane.** Zdjęcia robione telefonem na budowie, z włączoną lokalizacją, są naturalnym sygnałem lokalnym. Warto je podmieniać na podstronach miast na te z danej okolicy.
-
-## 6. Sprawdzone
-
-- brak przewijania w poziomie na 375, 1180 i 1440 pikselach
-- menu w jednej linii na desktopie, przycisk i panel na telefonie, obsługa klawisza Escape
-- kontrast tekstu zgodny z WCAG AA na wszystkich trzech stronach, zero błędów
-- każda strona: jeden nagłówek H1, canonical, dane strukturalne, komplet opisów alternatywnych zdjęć
-- dane strukturalne: `ProfessionalService` na stronie zbiorczej, `Service` i `FAQPage` na miejskich
-- animacje wyłączają się przy systemowej preferencji ograniczonego ruchu
+Odtwarza wszystkie strony Realizacji od zera na podstawie `dane/galerie.json`. Przydaje się po dodaniu nowej kategorii galerii. Przy codziennej pracy nie jest potrzebny, bo panel podmienia same bloki zdjęć.

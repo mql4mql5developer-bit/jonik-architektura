@@ -1,0 +1,81 @@
+{
+  "opis": "Zdjęcia w nazwanych miejscach na stronie głównej i podstronach miejskich. Klucz odpowiada atrybutowi data-slot w kodzie HTML.",
+  "miejsca": {
+    "hero-1": {
+      "plik": "hero-1.jpg",
+      "alt": ""
+    },
+    "hero-2": {
+      "plik": "hero-2.jpg",
+      "alt": ""
+    },
+    "hero-3": {
+      "plik": "hero-3.webp",
+      "alt": ""
+    },
+    "sekcja-adaptacje": {
+      "plik": "sekcja-adaptacje.jpg",
+      "alt": "Projektant przy desce kreślarskiej opracowujący dokumentację budowlaną"
+    },
+    "sekcja-projekty": {
+      "plik": "sekcja-projekty.webp",
+      "alt": "Wizualizacja domu jednorodzinnego zaprojektowanego indywidualnie"
+    },
+    "sekcja-nadzor": {
+      "plik": "sekcja-nadzor.jpg",
+      "alt": "Kierownik budowy na placu budowy domu jednorodzinnego"
+    },
+    "sekcja-swiadectwa": {
+      "plik": "sekcja-swiadectwa.webp",
+      "alt": "Świadectwo charakterystyki energetycznej budynku"
+    },
+    "sekcja-pozostala": {
+      "plik": "tlo-narada.jpg",
+      "alt": "Narada inżyniera i architekta nad dokumentacją projektową"
+    },
+    "sekcja-mapa": {
+      "plik": "mapa-obszaru.png",
+      "alt": "Mapa obszaru działania: powiaty bolesławiecki, zgorzelecki, lubański, lwówecki i legnicki, z siedzibą w Nowogrodźcu"
+    },
+    "sekcja-opinie": {
+      "plik": "sekcja-opinie.jpg",
+      "alt": "Dom jednorodzinny w konstrukcji szkieletowej w trakcie budowy"
+    },
+    "sekcja-kontakt": {
+      "plik": "sekcja-kontakt.jpg",
+      "alt": "Uścisk dłoni po podpisaniu umowy na wykonanie projektu"
+    },
+    "miasta-baner": {
+      "plik": "tlo-narada.jpg",
+      "alt": ""
+    },
+    "miasta-mapa": {
+      "plik": "mapa-obszaru.png",
+      "alt": "Mapa obszaru działania biura: powiaty bolesławiecki, zgorzelecki, lubański, lwówecki i legnicki, z siedzibą w Nowogrodźcu"
+    },
+    "miasta-kafel-boleslawiec": {
+      "plik": "boleslawiec-wiezba.jpg",
+      "alt": "Więźba dachowa nad murowanymi ścianami domu jednorodzinnego"
+    },
+    "miasta-kafel-zgorzelec": {
+      "plik": "zgorzelec-szkielet.jpg",
+      "alt": "Dom w konstrukcji szkieletowej na etapie poszycia i więźby dachowej"
+    },
+    "boleslawiec-baner": {
+      "plik": "boleslawiec-wiezba.jpg",
+      "alt": ""
+    },
+    "boleslawiec-tresc": {
+      "plik": "wnetrze.jpg",
+      "alt": "Wizualizacja wnętrza domu jednorodzinnego przygotowana razem z projektem"
+    },
+    "zgorzelec-baner": {
+      "plik": "zgorzelec-szkielet.jpg",
+      "alt": ""
+    },
+    "zgorzelec-tresc": {
+      "plik": "elewacja.jpg",
+      "alt": "Rysunek elewacji budynku z dokumentacji projektu indywidualnego"
+    }
+  }
+}

@@ -133,9 +133,9 @@
       <!-- =================== HERO =================== -->
       <section class="hero" aria-label="Jonik Architektura">
         <div class="hero__slajdy" aria-hidden="true">
-          <div class="hero__slajd aktywny" style="background-image: url('assets/obrazy/hero-1.jpg')"></div>
-          <div class="hero__slajd" style="background-image: url('assets/obrazy/hero-2.jpg')"></div>
-          <div class="hero__slajd" style="background-image: url('assets/obrazy/hero-3.webp')"></div>
+          <div class="hero__slajd aktywny" data-slot="hero-1" style="background-image: url('assets/obrazy/hero-1.jpg')"></div>
+          <div class="hero__slajd" data-slot="hero-2" style="background-image: url('assets/obrazy/hero-2.jpg')"></div>
+          <div class="hero__slajd" data-slot="hero-3" style="background-image: url('assets/obrazy/hero-3.webp')"></div>
         </div>
         <div class="hero__nakladka" aria-hidden="true"></div>
 
@@ -150,7 +150,7 @@
         <div class="szerokosc blok__uklad">
           <div class="blok__foto odslon">
             <img
-              src="assets/obrazy/sekcja-adaptacje.jpg"
+              data-slot="sekcja-adaptacje" src="assets/obrazy/sekcja-adaptacje.jpg"
               alt="Projektant przy desce kreślarskiej opracowujący dokumentację budowlaną"
               width="1400"
               height="933"
@@ -188,7 +188,7 @@
         <div class="szerokosc blok__uklad">
           <div class="blok__foto odslon">
             <img
-              src="assets/obrazy/sekcja-projekty.webp"
+              data-slot="sekcja-projekty" src="assets/obrazy/sekcja-projekty.webp"
               alt="Wizualizacja domu jednorodzinnego zaprojektowanego indywidualnie"
               width="1400"
               height="913"
@@ -222,7 +222,7 @@
         <div class="szerokosc blok__uklad">
           <div class="blok__foto odslon">
             <img
-              src="assets/obrazy/sekcja-nadzor.jpg"
+              data-slot="sekcja-nadzor" src="assets/obrazy/sekcja-nadzor.jpg"
               alt="Kierownik budowy na placu budowy domu jednorodzinnego"
               width="553"
               height="368"
@@ -253,7 +253,7 @@
         <div class="szerokosc blok__uklad">
           <div class="blok__foto odslon">
             <img
-              src="assets/obrazy/sekcja-swiadectwa.webp"
+              data-slot="sekcja-swiadectwa" src="assets/obrazy/sekcja-swiadectwa.webp"
               alt="Świadectwo charakterystyki energetycznej budynku"
               width="948"
               height="592"
@@ -288,7 +288,7 @@
         <div class="szerokosc blok__uklad">
           <div class="blok__foto blok__foto--wysoka odslon">
             <img
-              src="assets/obrazy/tlo-narada.jpg"
+              data-slot="sekcja-pozostala" src="assets/obrazy/tlo-narada.jpg"
               alt="Narada inżyniera i architekta nad dokumentacją projektową"
               width="1800"
               height="1200"
@@ -339,7 +339,7 @@
         <div class="szerokosc blok__uklad">
           <div class="blok__foto blok__foto--mapa odslon">
             <img
-              src="assets/obrazy/mapa-obszaru.png"
+              data-slot="sekcja-mapa" src="assets/obrazy/mapa-obszaru.png"
               alt="Mapa obszaru działania: powiaty bolesławiecki, zgorzelecki, lubański, lwówecki i legnicki, z siedzibą w Nowogrodźcu"
               width="904"
               height="652"
@@ -373,7 +373,7 @@
         <div class="szerokosc blok__uklad">
           <div class="blok__foto odslon">
             <img
-              src="assets/obrazy/sekcja-opinie.jpg"
+              data-slot="sekcja-opinie" src="assets/obrazy/sekcja-opinie.jpg"
               alt="Dom jednorodzinny w konstrukcji szkieletowej w trakcie budowy"
               width="1800"
               height="1200"
@@ -496,32 +496,32 @@
           <h2 class="tytul"><b>Nasze</b> realizacje:</h2>
 
           <div class="galerie">
-            <article class="galeria odslon">
-              <img src="assets/obrazy/galeria-murowane.jpg" alt="Budowa domu w technologii murowanej" width="800" height="600" loading="lazy" />
+            <article class="galeria odslon" data-kategoria="nadzor-budowy-konstrukcje-murowane">
+              <img data-okladka="nadzor-budowy-konstrukcje-murowane" src="assets/obrazy/galeria-murowane.jpg" alt="Budowa domu w technologii murowanej" width="800" height="600" loading="lazy" />
               <h3>Nadzór budowy, konstrukcje murowane</h3>
               <a class="galeria__link" href="realizacje/nadzor-budowy-konstrukcje-murowane/index.html">Zobacz galerię</a>
             </article>
 
-            <article class="galeria odslon">
-              <img src="assets/obrazy/galeria-szkieletowe.jpg" alt="Budowa domu w konstrukcji szkieletowej" width="800" height="600" loading="lazy" />
+            <article class="galeria odslon" data-kategoria="nadzor-budowy-konstrukcje-szkieletowe">
+              <img data-okladka="nadzor-budowy-konstrukcje-szkieletowe" src="assets/obrazy/galeria-szkieletowe.jpg" alt="Budowa domu w konstrukcji szkieletowej" width="800" height="600" loading="lazy" />
               <h3>Nadzór budowy, konstrukcje szkieletowe</h3>
               <a class="galeria__link" href="realizacje/nadzor-budowy-konstrukcje-szkieletowe/index.html">Zobacz galerię</a>
             </article>
 
-            <article class="galeria odslon">
-              <img src="assets/obrazy/galeria-indywidualne.jpg" alt="Rysunek elewacji z projektu indywidualnego" width="800" height="600" loading="lazy" />
+            <article class="galeria odslon" data-kategoria="projekty-indywidualne">
+              <img data-okladka="projekty-indywidualne" src="assets/obrazy/galeria-indywidualne.jpg" alt="Rysunek elewacji z projektu indywidualnego" width="800" height="600" loading="lazy" />
               <h3>Projekty indywidualne</h3>
               <a class="galeria__link" href="realizacje/projekty-indywidualne/index.html">Zobacz galerię</a>
             </article>
 
-            <article class="galeria odslon">
-              <img src="assets/obrazy/galeria-adaptacje.jpg" alt="Przekrój z dokumentacji adaptacyjnej" width="800" height="600" loading="lazy" />
+            <article class="galeria odslon" data-kategoria="adaptacje-projektow-powtarzalnych">
+              <img data-okladka="adaptacje-projektow-powtarzalnych" src="assets/obrazy/galeria-adaptacje.jpg" alt="Przekrój z dokumentacji adaptacyjnej" width="800" height="600" loading="lazy" />
               <h3>Adaptacje projektów powtarzalnych</h3>
               <a class="galeria__link" href="realizacje/adaptacje-projektow-powtarzalnych/index.html">Zobacz galerię</a>
             </article>
 
-            <article class="galeria odslon">
-              <img src="assets/obrazy/galeria-wnetrza.jpg" alt="Wizualizacja wnętrza domu jednorodzinnego" width="800" height="600" loading="lazy" />
+            <article class="galeria odslon" data-kategoria="aranzacje-wnetrz-wizualizacje">
+              <img data-okladka="aranzacje-wnetrz-wizualizacje" src="assets/obrazy/galeria-wnetrza.jpg" alt="Wizualizacja wnętrza domu jednorodzinnego" width="800" height="600" loading="lazy" />
               <h3>Aranżacje wnętrz, wizualizacje</h3>
               <a class="galeria__link" href="realizacje/aranzacje-wnetrz-wizualizacje/index.html">Zobacz galerię</a>
             </article>
@@ -538,7 +538,7 @@
         <div class="szerokosc blok__uklad">
           <div class="blok__foto odslon">
             <img
-              src="assets/obrazy/sekcja-kontakt.jpg"
+              data-slot="sekcja-kontakt" src="assets/obrazy/sekcja-kontakt.jpg"
               alt="Uścisk dłoni po podpisaniu umowy na wykonanie projektu"
               width="1800"
               height="1202"

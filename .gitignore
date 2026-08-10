@@ -6,3 +6,6 @@ node_modules/
 _zrodlo/html/
 _zrodlo/css/
 _zrodlo/obrazy/
+
+# Hasło panelu ustawiane na serwerze. Nigdy nie trafia do repozytorium.
+panel/haslo.php

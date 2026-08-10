@@ -1,0 +1,7 @@
+# Plik z hasłem nie może być pobrany przez przeglądarkę.
+<Files "haslo.php">
+    Require all denied
+</Files>
+<Files "haslo-wzor.php">
+    Require all denied
+</Files>

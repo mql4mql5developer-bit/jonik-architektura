@@ -1,57 +1,23 @@
 /*
-  Jednorazowy generator podstron Realizacji. Wypluwa zwykły HTML, który
-  potem żyje własnym życiem w repozytorium. Piszę go, żeby nie przepisywać
-  ręcznie sześciu prawie identycznych plików i nie pomylić się w ścieżkach.
+  Generator podstron Realizacji.
 
-  Uruchomienie z katalogu Wersja 3:  node _zrodlo/generuj-realizacje.mjs
+  Zrodlem prawdy jest dane/galerie.json, ktorym zarzadza panel administratora.
+  Ten skrypt sluzy do odtworzenia calych stron od zera, na przyklad po dodaniu
+  nowej kategorii. Przy codziennej pracy panel podmienia sam blok zdjec
+  miedzy znacznikami ZDJECIA:START i ZDJECIA:KONIEC, wiec uruchamianie
+  generatora nie jest potrzebne.
+
+  Uruchomienie z katalogu Wersja 3:  node narzedzia/generuj-realizacje.mjs
 */
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
 const KORZEN = path.resolve(process.argv[2] || '.');
 
-const GALERIE = [
-  {
-    slug: 'nadzor-budowy-konstrukcje-murowane',
-    tytul: 'Nadzór budowy, konstrukcje murowane',
-    akcent: 'Nadzór budowy,',
-    reszta: 'konstrukcje murowane:',
-    opis: 'Domy jednorodzinne w technologii tradycyjnej murowanej, prowadzone od ław fundamentowych po odbiór końcowy.',
-    alt: (i) => `Nadzór budowy domu murowanego, etap ${i} realizacji`,
-  },
-  {
-    slug: 'nadzor-budowy-konstrukcje-szkieletowe',
-    tytul: 'Nadzór budowy, konstrukcje szkieletowe',
-    akcent: 'Nadzór budowy,',
-    reszta: 'konstrukcje szkieletowe:',
-    opis: 'Drewniane konstrukcje szkieletowe: montaż ścian, więźby i poszycia pod nadzorem kierownika budowy.',
-    alt: (i) => `Budowa domu w konstrukcji szkieletowej drewnianej, etap ${i}`,
-  },
-  {
-    slug: 'projekty-indywidualne',
-    tytul: 'Projekty indywidualne',
-    akcent: 'Projekty',
-    reszta: 'indywidualne:',
-    opis: 'Rysunki elewacji, rzutów i przekrojów z dokumentacji projektów przygotowanych na miarę.',
-    alt: (i) => `Rysunek z projektu indywidualnego budynku, plansza ${i}`,
-  },
-  {
-    slug: 'adaptacje-projektow-powtarzalnych',
-    tytul: 'Adaptacje projektów powtarzalnych',
-    akcent: 'Adaptacje',
-    reszta: 'projektów powtarzalnych:',
-    opis: 'Przekroje i rzuty z dokumentacji adaptacyjnej projektów gotowych.',
-    alt: (i) => `Rysunek z adaptacji projektu gotowego, plansza ${i}`,
-  },
-  {
-    slug: 'aranzacje-wnetrz-wizualizacje',
-    tytul: 'Aranżacje wnętrz, wizualizacje',
-    akcent: 'Aranżacje wnętrz,',
-    reszta: 'wizualizacje:',
-    opis: 'Wizualizacje wnętrz przygotowane razem z projektem domu.',
-    alt: (i) => `Wizualizacja wnętrza domu jednorodzinnego, ujęcie ${i}`,
-  },
-];
+const dane = JSON.parse(
+  await fs.readFile(path.join(KORZEN, 'dane', 'galerie.json'), 'utf8')
+);
+const GALERIE = dane.kategorie;
 
 /* Nagłówek i stopka są wspólne dla wszystkich stron klonu.
    `g` to przedrostek prowadzący do korzenia serwisu. */
@@ -124,14 +90,11 @@ const glowa = (g, tytul, opis, kanoniczny) => `<!doctype html>
 async function zbuduj() {
   // ---------- strony poszczególnych galerii ----------
   for (const g of GALERIE) {
-    const katalogZdjec = path.join(KORZEN, 'assets', 'realizacje', g.slug);
-    const pliki = (await fs.readdir(katalogZdjec)).filter((f) => /\.(jpg|jpeg|png|webp)$/i.test(f)).sort();
-
-    const kafle = pliki
+    const kafle = g.zdjecia
       .map(
-        (plik, i) => `            <li>
-              <button type="button" class="kafel" data-podglad="${i}" aria-label="Powiększ zdjęcie ${i + 1} z ${pliki.length}">
-                <img src="../../assets/realizacje/${g.slug}/${plik}" alt="${g.alt(i + 1)}" loading="${i < 6 ? 'eager' : 'lazy'}" />
+        (z, i) => `            <li>
+              <button type="button" class="kafel" data-podglad="${i}" aria-label="Powiększ zdjęcie ${i + 1} z ${g.zdjecia.length}">
+                <img src="../../assets/realizacje/${g.slug}/${z.plik}" alt="${z.alt}" loading="${i < 6 ? 'eager' : 'lazy'}" />
               </button>
             </li>`
       )
@@ -157,8 +120,10 @@ ${naglowek('../../', 'realizacje')}
           <h1 class="tytul"><b>${g.akcent}</b> ${g.reszta}</h1>
           <p class="wstep">${g.opis}</p>
 
-          <ul class="siatka-zdjec">
+          <ul class="siatka-zdjec" data-galeria="${g.slug}">
+            <!-- ZDJECIA:START -->
 ${kafle}
+            <!-- ZDJECIA:KONIEC -->
           </ul>
         </div>
       </section>
@@ -184,32 +149,21 @@ ${stopka('../../')}
     const katalog = path.join(KORZEN, 'realizacje', g.slug);
     await fs.mkdir(katalog, { recursive: true });
     await fs.writeFile(path.join(katalog, 'index.html'), html);
-    console.log(`realizacje/${g.slug}/index.html  (${pliki.length} zdjęć)`);
+    console.log(`realizacje/${g.slug}/index.html  (${g.zdjecia.length} zdjęć)`);
   }
 
   // ---------- strona zbiorcza Realizacje ----------
-  const karty = [];
-  for (const g of GALERIE) {
-    const pliki = (await fs.readdir(path.join(KORZEN, 'assets', 'realizacje', g.slug)))
-      .filter((f) => /\.(jpg|jpeg|png|webp)$/i.test(f))
-      .sort();
-    karty.push(`            <article class="galeria odslon">
-              <img src="../assets/realizacje/${g.slug}/${pliki[0]}" alt="${g.alt(1)}" loading="lazy" />
+  const karty = GALERIE.map((g) => {
+    const okladka = g.zdjecia.find((z) => z.plik === g.okladka) ?? g.zdjecia[0];
+    return `            <article class="galeria odslon" data-kategoria="${g.slug}">
+              <img src="../assets/realizacje/${g.slug}/${okladka.plik}" alt="${okladka.alt}" loading="lazy" />
               <h3>${g.tytul}</h3>
               <p class="galeria__opis">${g.opis}</p>
               <a class="galeria__link" href="${g.slug}/index.html">Zobacz galerię</a>
-            </article>`);
-  }
+            </article>`;
+  });
 
-  const suma = (
-    await Promise.all(
-      GALERIE.map(async (g) =>
-        (await fs.readdir(path.join(KORZEN, 'assets', 'realizacje', g.slug))).filter((f) =>
-          /\.(jpg|jpeg|png|webp)$/i.test(f)
-        ).length
-      )
-    )
-  ).reduce((a, b) => a + b, 0);
+  const suma = GALERIE.reduce((s, g) => s + g.zdjecia.length, 0);
 
   const htmlIndeks = `${glowa('../', 'Realizacje | Jonik Architektura', `Galerie z budów prowadzonych przez Jonik Architektura oraz rysunki z dokumentacji projektowej. ${suma} zdjęć w pięciu kategoriach.`, 'https://jonik-architektura.pl/realizacje/')}
 
@@ -227,8 +181,10 @@ ${naglowek('../', 'realizacje')}
             zlecenia.
           </p>
 
-          <div class="galerie">
+          <div class="galerie" data-karty-galerii>
+            <!-- KARTY:START -->
 ${karty.join('\n')}
+            <!-- KARTY:KONIEC -->
           </div>
         </div>
       </section>

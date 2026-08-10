@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Panel administratora | Jonik Architektura</title>
+    <link rel="stylesheet" href="../assets/styl.css" />
+    <link rel="stylesheet" href="../assets/klon.css" />
+    <link rel="stylesheet" href="../assets/admin.css" />
+  </head>
+
+  <body class="panel-body">
+    <header class="panel-naglowek">
+      <div class="szerokosc panel-naglowek__pas">
+        <div class="panel-marka">
+          <img src="../assets/obrazy/znak.png" alt="" width="228" height="169" />
+          <span>Panel administratora</span>
+        </div>
+        <div class="panel-naglowek__akcje">
+          <a class="mini" href="../index.html">Zobacz stronę</a>
+          <button class="mini" type="button" data-wyloguj hidden>Wyloguj</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ======================= LOGOWANIE ======================= -->
+    <section class="szerokosc panel-sekcja" data-widok="logowanie">
+      <div class="panel-waska">
+        <h1 class="tytul"><b>Zaloguj</b> się do panelu:</h1>
+        <p class="panel-wstep">
+          Panel zapisuje zdjęcia bezpośrednio w plikach strony. Wybierz sposób połączenia zgodny z
+          tym, gdzie strona obecnie stoi.
+        </p>
+
+        <form data-logowanie class="panel-formularz">
+          <fieldset class="wybor-trybu">
+            <legend class="etykieta">Gdzie stoi strona</legend>
+
+            <label class="tryb">
+              <input type="radio" name="tryb" value="github" checked />
+              <span>
+                <strong>GitHub Pages</strong>
+                <span class="tryb__opis">Adres kończy się na github.io. Logowanie tokenem GitHuba.</span>
+              </span>
+            </label>
+
+            <label class="tryb">
+              <input type="radio" name="tryb" value="serwer" />
+              <span>
+                <strong>Zwykły serwer (WordPress, hosting .pl)</strong>
+                <span class="tryb__opis">Strona stoi na hostingu z PHP. Logowanie hasłem panelu.</span>
+              </span>
+            </label>
+          </fieldset>
+
+          <!-- pola dla GitHuba -->
+          <div data-pola="github" class="panel-pola">
+            <div class="panel-para">
+              <div>
+                <label class="etykieta" for="wlasciciel">Właściciel repozytorium</label>
+                <input class="pole" id="wlasciciel" name="wlasciciel" placeholder="nazwa-uzytkownika" autocomplete="off" />
+              </div>
+              <div>
+                <label class="etykieta" for="repozytorium">Nazwa repozytorium</label>
+                <input class="pole" id="repozytorium" name="repozytorium" placeholder="jonik-architektura" autocomplete="off" />
+              </div>
+            </div>
+
+            <div>
+              <label class="etykieta" for="galaz">Gałąź</label>
+              <input class="pole" id="galaz" name="galaz" value="main" autocomplete="off" />
+            </div>
+
+            <div>
+              <label class="etykieta" for="token">Token dostępu GitHub</label>
+              <input class="pole pole--mono" id="token" name="token" type="password" placeholder="github_pat_..." autocomplete="off" />
+              <p class="podpowiedz">
+                Ustawienia GitHub, Developer settings, Fine-grained tokens. Dostęp tylko do tego
+                repozytorium, uprawnienie Contents: Read and write.
+              </p>
+            </div>
+          </div>
+
+          <!-- pola dla serwera PHP -->
+          <div data-pola="serwer" class="panel-pola" hidden>
+            <div>
+              <label class="etykieta" for="adresApi">Adres pliku api.php</label>
+              <input class="pole pole--mono" id="adresApi" name="adresApi" value="../panel/api.php" autocomplete="off" />
+              <p class="podpowiedz">
+                Domyślna wartość działa, gdy katalog panel leży obok katalogu admin. Zmieniaj tylko,
+                jeśli wgrałeś pliki gdzie indziej.
+              </p>
+            </div>
+
+            <div>
+              <label class="etykieta" for="haslo">Hasło panelu</label>
+              <input class="pole" id="haslo" name="haslo" type="password" autocomplete="off" />
+              <p class="podpowiedz">Hasło ustawia się raz w pliku panel/haslo.php.</p>
+            </div>
+          </div>
+
+          <p class="blad" data-blad-logowania hidden></p>
+
+          <div class="panel-akcje">
+            <button class="przycisk" type="submit">Połącz</button>
+            <p class="panel-status" data-status-logowania role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ========================= PANEL ========================= -->
+    <div data-widok="panel" hidden>
+      <div class="szerokosc panel-sekcja">
+        <div class="panel-info" data-info hidden role="status" aria-live="polite">
+          <p data-info-tresc></p>
+        </div>
+
+        <div class="panel-uklad">
+          <nav class="panel-menu">
+            <button type="button" class="panel-zakladka" data-zakladka="galerie" aria-selected="true">
+              Galerie realizacji
+            </button>
+            <button type="button" class="panel-zakladka" data-zakladka="miejsca" aria-selected="false">
+              Zdjęcia na stronach
+            </button>
+
+            <p class="panel-polaczenie">
+              <span data-opis-polaczenia></span><br />
+              <span data-info-publikacja></span>
+            </p>
+          </nav>
+
+          <div class="panel-tresc">
+            <!-- ---------------- galerie ---------------- -->
+            <section data-sekcja="galerie">
+              <h2 class="tytul"><b>Galerie</b> realizacji:</h2>
+              <p class="panel-wstep">
+                Zdjęcia w kolejności, w jakiej pojawiają się na stronie galerii. Okładka trafia na
+                kafel w Realizacjach i na stronę główną.
+              </p>
+
+              <label class="etykieta" for="kategoria">Kategoria</label>
+              <select class="pole pole--wybor" id="kategoria" data-wybor-kategorii></select>
+
+              <div class="panel-lista" data-edytor-galerii></div>
+
+              <div class="panel-akcje panel-akcje--dolne">
+                <button class="przycisk" type="button" data-zapisz-galerie>Zapisz galerie</button>
+                <label class="przycisk przycisk--obrys przycisk--plik">
+                  Dodaj zdjęcia
+                  <input type="file" accept="image/*" multiple data-dodaj-zdjecia hidden />
+                </label>
+                <p class="panel-status" data-status-galerii role="status" aria-live="polite"></p>
+              </div>
+            </section>
+
+            <!-- ---------------- zdjęcia stron ---------------- -->
+            <section data-sekcja="miejsca" hidden>
+              <h2 class="tytul"><b>Zdjęcia</b> na stronach:</h2>
+              <p class="panel-wstep">
+                Pojedyncze zdjęcia poza galeriami: nagłówek strony głównej, zdjęcia przy sekcjach
+                oraz bannery i zdjęcia na podstronach miejskich.
+              </p>
+
+              <div class="panel-lista" data-lista-miejsc></div>
+
+              <div class="panel-akcje panel-akcje--dolne">
+                <button class="przycisk" type="button" data-zapisz-miejsca>Zapisz zdjęcia stron</button>
+                <p class="panel-status" data-status-miejsc role="status" aria-live="polite"></p>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module">
+      import { panel } from '../assets/admin.js';
+      panel();
+    </script>
+  </body>
+</html>
