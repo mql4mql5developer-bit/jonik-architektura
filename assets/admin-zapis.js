@@ -34,16 +34,23 @@ class ZapisGitHub {
   }
 
   async wolaj(sciezka, opcje = {}) {
-    const odpowiedz = await fetch(`https://api.github.com${sciezka}`, {
-      ...opcje,
-      headers: {
-        Accept: 'application/vnd.github+json',
-        Authorization: `Bearer ${this.token}`,
-        'X-GitHub-Api-Version': '2022-11-28',
-        ...(opcje.body ? { 'Content-Type': 'application/json' } : {}),
-        ...opcje.headers,
-      },
-    });
+    let odpowiedz;
+    try {
+      odpowiedz = await fetch(`https://api.github.com${sciezka}`, {
+        ...opcje,
+        headers: {
+          Accept: 'application/vnd.github+json',
+          Authorization: `Bearer ${this.token}`,
+          'X-GitHub-Api-Version': '2022-11-28',
+          ...(opcje.body ? { 'Content-Type': 'application/json' } : {}),
+          ...opcje.headers,
+        },
+      });
+    } catch {
+      // fetch rzuca sucho "Failed to fetch", nie mówiąc dlaczego.
+      // Podpowiadamy realne przyczyny, zamiast przepisywać ten komunikat.
+      throw new Error(bladPolaczenia('api.github.com'));
+    }
 
     if (odpowiedz.status === 401) throw new Error('Token został odrzucony. Sprawdź, czy nie wygasł.');
     if (odpowiedz.status === 403) throw new Error('Brak uprawnień. Token musi mieć Contents: Read and write.');
@@ -124,20 +131,35 @@ class ZapisSerwer {
   }
 
   async wolaj(polecenie, dane = {}) {
-    const odpowiedz = await fetch(this.adresApi, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ polecenie, haslo: this.haslo, ...dane }),
-    });
+    let odpowiedz;
+    try {
+      odpowiedz = await fetch(this.adresApi, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ polecenie, haslo: this.haslo, ...dane }),
+      });
+    } catch {
+      throw new Error(bladPolaczenia(this.adresApi));
+    }
 
     if (odpowiedz.status === 401) throw new Error('Błędne hasło.');
     if (odpowiedz.status === 404) throw new Error(`Nie znaleziono pliku api.php pod adresem ${this.adresApi}.`);
+    if (odpowiedz.status === 405) {
+      throw new Error(
+        'Serwer odrzucił zapytanie (405). Ten hosting nie uruchamia PHP. ' +
+          'Tryb "Zwykły serwer" działa dopiero po przeniesieniu strony na hosting z PHP. ' +
+          'Na GitHub Pages wybierz tryb "GitHub Pages".'
+      );
+    }
 
     let wynik;
     try {
       wynik = await odpowiedz.json();
     } catch {
-      throw new Error('Serwer odpowiedział czymś, co nie jest odpowiedzią panelu. Sprawdź, czy PHP działa.');
+      throw new Error(
+        'Serwer odpowiedział czymś, co nie jest odpowiedzią panelu. ' +
+          'Najczęstsza przyczyna: hosting nie uruchamia PHP i odesłał treść pliku api.php zamiast go wykonać.'
+      );
     }
 
     if (!odpowiedz.ok || wynik.blad) throw new Error(wynik.blad || `Błąd serwera (${odpowiedz.status}).`);
@@ -183,6 +205,25 @@ class ZapisSerwer {
 /* ------------------------------------------------------------------ */
 /* Pomocnicze                                                          */
 /* ------------------------------------------------------------------ */
+
+/*
+  Przeglądarka zgłasza każdy nieudany fetch tak samo: "Failed to fetch",
+  bez podania powodu (blokada rozszerzenia, brak sieci, otwarcie pliku
+  z dysku zamiast z serwera). Zamiast przepisywać ten komunikat, panel
+  wypisuje listę rzeczy, które warto sprawdzić.
+*/
+function bladPolaczenia(cel) {
+  const zDysku = location.protocol === 'file:';
+  const powody = [
+    zDysku
+      ? 'Panel został otwarty jako plik z dysku. Musi działać przez serwer, czyli spod adresu http lub https.'
+      : null,
+    `Połączenie z ${cel} zostało zablokowane. Sprawdź rozszerzenia przeglądarki blokujące reklamy i skrypty, a także zaporę lub sieć firmową.`,
+    'Sprawdź, czy masz połączenie z internetem.',
+  ].filter(Boolean);
+
+  return `Nie udało się połączyć. ${powody.join(' ')}`;
+}
 
 /** btoa() przyjmuje tylko bajty, więc UTF-8 kodujemy ręcznie. */
 export function doBase64(tekst) {

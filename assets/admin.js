@@ -187,6 +187,17 @@ export function panel() {
 
   let polaczenie = null;
 
+  /* Otwarcie pliku prosto z dysku (file://) blokuje wszystkie zapytania
+     sieciowe, a przeglądarka mówi wtedy tylko "Failed to fetch". Lepiej
+     uprzedzić od razu, niż pozwolić użytkownikowi walczyć z tokenem. */
+  if (location.protocol === 'file:') {
+    bladLogowania.textContent =
+      'Panel został otwarty jako plik z dysku, dlatego nie może się z niczym połączyć. ' +
+      'Otwórz go pod adresem strony, na przykład https://twoja-domena/admin/ ' +
+      'albo lokalnie http://localhost:4400/admin/.';
+    bladLogowania.hidden = false;
+  }
+
   /* dane w pamięci */
   let galerie = null;
   let wersjaGalerii = null;
