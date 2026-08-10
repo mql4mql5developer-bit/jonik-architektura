@@ -112,3 +112,77 @@
     }
   });
 })();
+
+/* ------------------------------------------------------------------ */
+/* Karuzela opinii                                                     */
+/* ------------------------------------------------------------------ */
+(() => {
+  const karuzela = document.querySelector('[data-karuzela]');
+  if (!karuzela) return;
+
+  const tor = karuzela.querySelector('[data-tor]');
+  const opinie = Array.from(tor.children);
+  const kropki = karuzela.querySelector('[data-kropki]');
+  if (opinie.length < 2) return;
+
+  const ODSTEP = 5000; // co ile zmienia się opinia, jak w oryginale
+  let biezaca = 0;
+  let zegar = null;
+
+  const bezRuchu = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Kropki nawigacyjne budujemy z kodu, żeby ich liczba zawsze zgadzała się
+  // z liczbą opinii, także po dopisaniu kolejnej w HTML.
+  opinie.forEach((_, i) => {
+    const kropka = document.createElement('button');
+    kropka.type = 'button';
+    kropka.className = 'opinie-kropka';
+    kropka.setAttribute('aria-label', `Opinia ${i + 1} z ${opinie.length}`);
+    kropka.addEventListener('click', () => {
+      pokaz(i);
+      zrestartuj();
+    });
+    kropki.appendChild(kropka);
+  });
+
+  function pokaz(nr) {
+    biezaca = (nr + opinie.length) % opinie.length;
+    tor.style.transform = `translateX(-${biezaca * 100}%)`;
+
+    opinie.forEach((op, i) => {
+      // Opinie poza kadrem nie mają być czytane przez czytniki ekranu
+      // ani łapać fokusu klawiaturą.
+      op.setAttribute('aria-hidden', String(i !== biezaca));
+    });
+
+    Array.from(kropki.children).forEach((k, i) => {
+      k.setAttribute('aria-current', String(i === biezaca));
+    });
+  }
+
+  function zrestartuj() {
+    clearInterval(zegar);
+    if (bezRuchu.matches) return;
+    zegar = setInterval(() => pokaz(biezaca + 1), ODSTEP);
+  }
+
+  karuzela.querySelector('[data-wstecz]').addEventListener('click', () => {
+    pokaz(biezaca - 1);
+    zrestartuj();
+  });
+  karuzela.querySelector('[data-dalej]').addEventListener('click', () => {
+    pokaz(biezaca + 1);
+    zrestartuj();
+  });
+
+  // Zatrzymanie, gdy użytkownik czyta: najechanie myszą albo fokus klawiatury
+  karuzela.addEventListener('mouseenter', () => clearInterval(zegar));
+  karuzela.addEventListener('mouseleave', zrestartuj);
+  karuzela.addEventListener('focusin', () => clearInterval(zegar));
+  karuzela.addEventListener('focusout', zrestartuj);
+
+  bezRuchu.addEventListener('change', zrestartuj);
+
+  pokaz(0);
+  zrestartuj();
+})();

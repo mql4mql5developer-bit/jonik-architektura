@@ -45,14 +45,16 @@
   }
 }
 
+/* Wysokość znaku dobrana tak, żeby zostawał zapas w pasku menu:
+   118px w pasku 156px daje po 19px góra i dół, więc logo go nie rozpycha. */
 .naglowek-klon__logo img {
-  height: 52px;
+  height: 58px;
   width: auto;
 }
 
 @media (min-width: 1024px) {
   .naglowek-klon__logo img {
-    height: 104px;
+    height: 118px;
   }
 }
 
@@ -379,6 +381,13 @@
   }
 }
 
+/* Bez tego kolumna tekstu nie chce się zwęzić poniżej szerokości swojej
+   zawartości. Karuzela opinii, będąca rzędem flex, rozpychała wtedy siatkę
+   i wywoływała poziomy pasek przewijania na całej stronie. */
+.blok__tresc {
+  min-width: 0;
+}
+
 .blok__tresc h2 {
   margin-bottom: 22px;
 }
@@ -481,13 +490,114 @@
 /* Opinie                                                            */
 /* ---------------------------------------------------------------- */
 
-.opinie {
+/*
+  Karuzela opinii, odwzorowana z oryginału: jedna opinia w kadrze,
+  przesuw transformem 0.3s ease-out, samoczynna zmiana co 5 sekund,
+  strzałki po bokach. Autoodtwarzanie zatrzymuje się przy najechaniu
+  myszą, przy fokusie klawiatury i przy systemowej preferencji
+  ograniczonego ruchu; strzałki działają zawsze.
+*/
+.opinie-karuzela {
+  position: relative;
+  /* Na wąskim ekranie strzałki zabierały zbyt dużo miejsca opinii */
+  padding-inline: 30px;
+  min-width: 0;
+}
+
+@media (min-width: 560px) {
+  .opinie-karuzela {
+    padding-inline: 42px;
+  }
+}
+
+.opinie-okno {
+  overflow: hidden;
+  min-width: 0;
+}
+
+.opinie-tor {
+  display: flex;
+  transition: transform 0.3s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opinie-tor {
+    transition: none;
+  }
+}
+
+.opinie-tor > .opinia {
+  flex: 0 0 100%;
+  min-width: 0;
+  /* Równa wysokość niezależnie od długości opinii, żeby sekcja nie skakała */
+  min-height: 232px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.opinie-strzalka {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--linia);
+  background: #fff;
+  color: var(--petrol-ciemny);
+  cursor: pointer;
   display: grid;
-  gap: 18px;
-  max-height: 520px;
-  overflow-y: auto;
-  padding-right: 8px;
-  scrollbar-width: thin;
+  place-items: center;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.opinie-strzalka:hover {
+  border-color: var(--petrol);
+  color: var(--czern);
+}
+
+.opinie-strzalka svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.opinie-strzalka--wstecz {
+  left: 0;
+}
+
+.opinie-strzalka--dalej {
+  right: 0;
+}
+
+@media (min-width: 560px) {
+  .opinie-strzalka {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+.opinie-kropki {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 16px;
+}
+
+.opinie-kropka {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #cfd4d6;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.opinie-kropka[aria-current='true'] {
+  background: var(--petrol-ciemny);
 }
 
 .opinia {

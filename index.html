@@ -395,7 +395,16 @@
               </span>
             </div>
 
-            <div class="opinie">
+            <div class="opinie-karuzela" data-karuzela aria-roledescription="karuzela" aria-label="Opinie klientów">
+              <button class="opinie-strzalka opinie-strzalka--wstecz" type="button" data-wstecz aria-label="Poprzednia opinia">
+                <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg>
+              </button>
+              <button class="opinie-strzalka opinie-strzalka--dalej" type="button" data-dalej aria-label="Następna opinia">
+                <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg>
+              </button>
+
+              <div class="opinie-okno">
+                <div class="opinie-tor" data-tor>
               <article class="opinia">
                 <div class="opinia__gora">
                   <span class="opinia__autor">Tomasz Cichoński</span>
@@ -472,6 +481,10 @@
                   pozwolenia na budowę zostały załatwione szybko i bezproblemowo. Polecamy w 100%.
                 </p>
               </article>
+                </div>
+              </div>
+
+              <div class="opinie-kropki" data-kropki role="tablist" aria-label="Wybór opinii"></div>
             </div>
           </div>
         </div>
