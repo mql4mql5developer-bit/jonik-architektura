@@ -29,7 +29,7 @@ const pathname = Astro.url.pathname;
                 href={url(item.href)}
                 aria-current={isActive(item.href, pathname) ? 'page' : undefined}
                 class:list={[
-                  'inline-block rounded-[2px] px-3 py-2 text-[0.9375rem] transition-colors',
+                  'inline-block rounded-[2px] px-3 py-2 text-[0.9375rem] whitespace-nowrap transition-colors',
                   isActive(item.href, pathname)
                     ? 'text-ink font-medium'
                     : 'text-muted hover:text-ink',
@@ -54,7 +54,13 @@ const pathname = Astro.url.pathname;
         <Icon name="moon" size={17} class="hidden dark-show" />
       </button>
 
-      <a href={`tel:${SITE.phoneHref}`} class="btn btn-ghost hidden h-9 px-3 sm:inline-flex">
+      <!-- Numer znika w przedziale 1024-1280, gdzie pełne menu konkuruje
+           o miejsce z przyciskiem wyceny. Poniżej 1024 menu jest zwinięte,
+           więc numer wraca na pasek. -->
+      <a
+        href={`tel:${SITE.phoneHref}`}
+        class="btn btn-ghost hidden h-9 px-3 sm:inline-flex lg:hidden xl:inline-flex"
+      >
         <Icon name="phone" size={16} />
         <span class="tabular-nums">{SITE.phone}</span>
       </a>
