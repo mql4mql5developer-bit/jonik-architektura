@@ -15,6 +15,8 @@ polityka-prywatnosci/
 wybrane-miasta/                  strona zbiorcza miast
   biuro-projektowe-boleslawiec/
   biuro-projektowe-zgorzelec/
+  biuro-projektowe-luban/
+  biuro-projektowe-lwowek-slaski/
 admin/                           panel administratora
 panel/                           zaplecze panelu dla hostingu z PHP
 dane/                            zdjęcia opisane w plikach JSON

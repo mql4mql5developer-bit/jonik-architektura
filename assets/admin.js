@@ -36,9 +36,12 @@ const MIEJSCA_NA_STRONACH = {
   ],
   'wybrane-miasta/index.html': [
     'miasta-baner', 'miasta-mapa', 'miasta-kafel-boleslawiec', 'miasta-kafel-zgorzelec',
+    'miasta-kafel-luban', 'miasta-kafel-lwowek-slaski',
   ],
   'wybrane-miasta/biuro-projektowe-boleslawiec/index.html': ['boleslawiec-baner', 'boleslawiec-tresc'],
   'wybrane-miasta/biuro-projektowe-zgorzelec/index.html': ['zgorzelec-baner', 'zgorzelec-tresc'],
+  'wybrane-miasta/biuro-projektowe-luban/index.html': ['luban-baner', 'luban-tresc'],
+  'wybrane-miasta/biuro-projektowe-lwowek-slaski/index.html': ['lwowek-slaski-baner', 'lwowek-slaski-tresc'],
 };
 
 /* Opisy miejsc pokazywane w panelu, pogrupowane po stronach. */
@@ -66,6 +69,8 @@ const GRUPY_MIEJSC = [
       ['miasta-mapa', 'Mapa obszaru'],
       ['miasta-kafel-boleslawiec', 'Kafel: Bolesławiec'],
       ['miasta-kafel-zgorzelec', 'Kafel: Zgorzelec'],
+      ['miasta-kafel-luban', 'Kafel: Lubań'],
+      ['miasta-kafel-lwowek-slaski', 'Kafel: Lwówek Śląski'],
     ],
   },
   {
@@ -80,6 +85,20 @@ const GRUPY_MIEJSC = [
     miejsca: [
       ['zgorzelec-baner', 'Baner u góry'],
       ['zgorzelec-tresc', 'Zdjęcie w treści'],
+    ],
+  },
+  {
+    nazwa: 'Podstrona: Lubań',
+    miejsca: [
+      ['luban-baner', 'Baner u góry'],
+      ['luban-tresc', 'Zdjęcie w treści'],
+    ],
+  },
+  {
+    nazwa: 'Podstrona: Lwówek Śląski',
+    miejsca: [
+      ['lwowek-slaski-baner', 'Baner u góry'],
+      ['lwowek-slaski-tresc', 'Zdjęcie w treści'],
     ],
   },
 ];

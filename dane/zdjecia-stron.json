@@ -61,6 +61,14 @@
       "plik": "zgorzelec-szkielet.jpg",
       "alt": "Dom w konstrukcji szkieletowej na etapie poszycia i więźby dachowej"
     },
+    "miasta-kafel-luban": {
+      "plik": "galeria-murowane.jpg",
+      "alt": "Budowa domu w technologii murowanej"
+    },
+    "miasta-kafel-lwowek-slaski": {
+      "plik": "galeria-szkieletowe.jpg",
+      "alt": "Budowa domu w konstrukcji szkieletowej"
+    },
     "boleslawiec-baner": {
       "plik": "boleslawiec-wiezba.jpg",
       "alt": ""
@@ -76,6 +84,22 @@
     "zgorzelec-tresc": {
       "plik": "elewacja.jpg",
       "alt": "Rysunek elewacji budynku z dokumentacji projektu indywidualnego"
+    },
+    "luban-baner": {
+      "plik": "galeria-murowane.jpg",
+      "alt": ""
+    },
+    "luban-tresc": {
+      "plik": "galeria-adaptacje.jpg",
+      "alt": "Przekrój z dokumentacji projektu adaptacji zabudowy zagrodowej"
+    },
+    "lwowek-slaski-baner": {
+      "plik": "galeria-szkieletowe.jpg",
+      "alt": ""
+    },
+    "lwowek-slaski-tresc": {
+      "plik": "galeria-indywidualne.jpg",
+      "alt": "Rysunek elewacji z projektu indywidualnego dostosowanego do nietypowej działki"
     }
   }
 }
