@@ -144,7 +144,7 @@ Firmowy petrol `#278DA6` daje na bieli kontrast 3.86:1. Wystarcza to dla dużego
 
 - **Formularz kontaktowy** – wklej klucz z [web3forms.com](https://web3forms.com) w `assets/klon.js` (stała `KLUCZ_WEB3FORMS`). Dopóki jest pusty, formularz kieruje na telefon i e-mail zamiast udawać, że wysłał.
 - **Objętość podstron miejskich** – mają około 700 słów, plan SEO zakłada 800 do 1200. Najlepiej dobić opisem dwóch lub trzech realizacji z danej okolicy wraz ze zdjęciami.
-- **Adres i NIP** – w danych strukturalnych (`schema.org`) jest wciąż sama miejscowość. Ze strony źródłowej odczytałem pełny adres: **ul. Kościuszki 1/1a, 59-730 Nowogrodziec** (jest w mapie nad stopką). Zanim trafi do danych strukturalnych, trzeba go potwierdzić z CEIDG i wizytówką Google, bo tam musi się zgadzać co do skrótu. NIP nadal do uzupełnienia.
+- **Wizytówka Google a adres** – w danych strukturalnych jest komplet: NIP, REGON i pełny adres **ul. Tadeusza Kościuszki 1/1A, 59-730 Nowogrodziec**. Uwaga: w CEIDG firma ma **dwa** adresy. Głównym stałym miejscem działalności jest **ul. Juliusza Słowackiego 27**, a Kościuszki to miejsce dodatkowe. Wybrane zostało Kościuszki, bo to ten adres pokazuje mapa na stronie źródłowej. **Adres w wizytówce Google musi być ten sam** – jeśli w wizytówce widnieje Słowackiego, trzeba zmienić albo wizytówkę, albo dane tutaj, bo rozjazd NAP osłabia pozycję w Mapach.
 - **Opinie** – są skopiowane jako statyczna treść. Nie odświeżają się same, więc nowe opinie z Google trzeba dopisać ręcznie w `index.html`.
 - **Kolejne miasta** – dodawać po jednym, dopiero gdy są z nich realizacje. Treść pisana od nowa; skopiowana z podmienioną nazwą miasta zostanie przez Google zignorowana.
 
