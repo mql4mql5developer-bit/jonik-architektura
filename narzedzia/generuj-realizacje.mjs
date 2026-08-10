@@ -65,7 +65,16 @@ const naglowek = (g, tytulStrony) => `    <header class="naglowek-klon">
       </div>
     </header>`;
 
-const stopka = (g) => `    <footer class="stopka-klon">
+const stopka = (g) => `    <!-- Mapa z siedziba biura, tak jak na stronie zrodlowej: nad stopka -->
+    <div class="stopka-mapa">
+      <iframe
+        src="https://maps.google.com/maps?q=%20ul.%20Ko%C5%9Bciuszki%201%2F1a%2C%20Nowogrodziec%2C%20Poland&amp;t=m&amp;z=10&amp;output=embed&amp;iwloc=near"
+        title="Mapa: ul. Kościuszki 1/1a, Nowogrodziec, siedziba biura Jonik Architektura"
+        loading="lazy"
+      ></iframe>
+    </div>
+
+    <footer class="stopka-klon">
       <div class="szerokosc">
         Copyright &copy; 2026r. Jonik Architektura |
         <a href="${g}polityka-prywatnosci/index.html">Polityka Prywatności</a>

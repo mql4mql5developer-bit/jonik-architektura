@@ -773,6 +773,20 @@
 /* Stopka oryginału                                                  */
 /* ---------------------------------------------------------------- */
 
+/* Mapa Google nad stopką, tak jak na stronie źródłowej: pełna szerokość,
+   300px wysokości. Ramka iframe jest domyślnie rysowana przez przeglądarkę,
+   dlatego zerujemy ją jawnie, a display block usuwa odstęp pod elementem. */
+.stopka-mapa {
+  line-height: 0;
+}
+
+.stopka-mapa iframe {
+  display: block;
+  width: 100%;
+  height: 300px;
+  border: 0;
+}
+
 .stopka-klon {
   border-top: 1px solid var(--linia);
   padding-block: 26px;

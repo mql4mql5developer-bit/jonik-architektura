@@ -102,6 +102,8 @@ W plikach HTML są dwa rodzaje oznaczeń, których **nie wolno usuwać**:
 
 Wszystko poza tymi miejscami, w tym cała treść pisana ręcznie, pozostaje nietknięte.
 
+> Mapa Google nad stopką nie jest zdjęciem i **nie da się jej zmienić z panelu**. To zwykła ramka `iframe` wpisana w każdą stronę (klasa `stopka-mapa`). Żeby zmienić adres pinezki albo przybliżenie, trzeba poprawić parametry `q=` i `z=` w kodzie HTML. Ten sam blok jest w szablonie `narzedzia/generuj-realizacje.mjs`, więc przy zmianie trzeba poprawić oba miejsca.
+
 ---
 
 ## 4. Publikacja
@@ -142,7 +144,7 @@ Firmowy petrol `#278DA6` daje na bieli kontrast 3.86:1. Wystarcza to dla dużego
 
 - **Formularz kontaktowy** – wklej klucz z [web3forms.com](https://web3forms.com) w `assets/klon.js` (stała `KLUCZ_WEB3FORMS`). Dopóki jest pusty, formularz kieruje na telefon i e-mail zamiast udawać, że wysłał.
 - **Objętość podstron miejskich** – mają około 700 słów, plan SEO zakłada 800 do 1200. Najlepiej dobić opisem dwóch lub trzech realizacji z danej okolicy wraz ze zdjęciami.
-- **Adres i NIP** – w danych strukturalnych jest tylko miejscowość (Nowogrodziec), odczytana z mapy obszaru. Warto dopisać pełny adres, dokładnie taki jak w CEIDG i w wizytówce Google.
+- **Adres i NIP** – w danych strukturalnych (`schema.org`) jest wciąż sama miejscowość. Ze strony źródłowej odczytałem pełny adres: **ul. Kościuszki 1/1a, 59-730 Nowogrodziec** (jest w mapie nad stopką). Zanim trafi do danych strukturalnych, trzeba go potwierdzić z CEIDG i wizytówką Google, bo tam musi się zgadzać co do skrótu. NIP nadal do uzupełnienia.
 - **Opinie** – są skopiowane jako statyczna treść. Nie odświeżają się same, więc nowe opinie z Google trzeba dopisać ręcznie w `index.html`.
 - **Kolejne miasta** – dodawać po jednym, dopiero gdy są z nich realizacje. Treść pisana od nowa; skopiowana z podmienioną nazwą miasta zostanie przez Google zignorowana.
 
