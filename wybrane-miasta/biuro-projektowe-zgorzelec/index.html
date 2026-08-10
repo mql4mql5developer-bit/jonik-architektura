@@ -12,6 +12,7 @@
     <link rel="preload" href="../assets/fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="../assets/fonts/poppins-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../assets/styl.css" />
+    <link rel="stylesheet" href="../../assets/klon.css" />
 
     <meta property="og:type" content="article" />
     <meta property="og:locale" content="pl_PL" />
@@ -99,22 +100,30 @@
   <body>
     <a class="pomin" href="#tresc">Przejdź do treści</a>
 
-    <header class="naglowek">
-      <div class="szerokosc naglowek__pas">
-        <a class="marka" href="https://jonik-architektura.pl/">
-          <img src="../assets/obrazy/znak.png" alt="" width="228" height="169" />
-          <span class="marka__nazwa"><b>Jonik</b> Architektura</span>
+    <header class="naglowek-klon">
+      <div class="szerokosc naglowek-klon__pas">
+        <a class="naglowek-klon__logo" href="../../index.html" aria-label="Jonik Architektura, strona główna">
+          <img src="../../assets/obrazy/logo.png" alt="Jonik Architektura" width="400" height="290" />
         </a>
 
-        <nav class="menu" aria-label="Menu główne">
-          <ul>
-            <li><a href="https://jonik-architektura.pl/">Strona główna</a></li>
-            <li><a href="https://jonik-architektura.pl/#obszar-dzialania">Obszar działania</a></li>
-            <li><a href="../index.html" aria-current="page">Wybrane miasta</a></li>
-            <li><a href="https://jonik-architektura.pl/realizacje/">Realizacje</a></li>
-            <li><a href="https://jonik-architektura.pl/#kontakt">Kontakt</a></li>
-          </ul>
-        </nav>
+        <div class="naglowek-klon__prawa">
+          <div class="pasek-ikon">
+            <a href="tel:+48510211524">+48 510 211 524</a>
+            <a href="mailto:jonik.architektura@gmail.com">jonik.architektura@gmail.com</a>
+          </div>
+
+          <nav class="menu-klon" aria-label="Menu główne">
+            <ul>
+              <li><a href="../../index.html">Jonik Architektura</a></li>
+              <li><a href="../../index.html#adaptacje-projektow-powtarzalnych">Nasza Oferta</a></li>
+              <li><a href="../../index.html#obszar-dzialania">Obszar działania</a></li>
+              <li><a href="../../wybrane-miasta/index.html" aria-current="page">Wybrane miasta</a></li>
+              <li><a href="../../index.html#opinie">Opinie</a></li>
+              <li><a href="../../realizacje/index.html">Realizacje</a></li>
+              <li><a href="../../index.html#kontakt">Kontakt</a></li>
+            </ul>
+          </nav>
+        </div>
 
         <button class="menu-przycisk" type="button" data-menu aria-expanded="false" aria-controls="menu-mobilne">
           Menu
@@ -124,11 +133,12 @@
       <div class="menu-mobilne" id="menu-mobilne" hidden>
         <nav class="szerokosc" aria-label="Menu mobilne">
           <ul>
-            <li><a href="https://jonik-architektura.pl/">Strona główna</a></li>
-            <li><a href="https://jonik-architektura.pl/#obszar-dzialania">Obszar działania</a></li>
-            <li><a href="../index.html">Wybrane miasta</a></li>
-            <li><a href="https://jonik-architektura.pl/realizacje/">Realizacje</a></li>
-            <li><a href="https://jonik-architektura.pl/#kontakt">Kontakt</a></li>
+            <li><a href="../../index.html#adaptacje-projektow-powtarzalnych">Nasza Oferta</a></li>
+            <li><a href="../../index.html#obszar-dzialania">Obszar działania</a></li>
+            <li><a href="../../wybrane-miasta/index.html">Wybrane miasta</a></li>
+            <li><a href="../../index.html#opinie">Opinie</a></li>
+            <li><a href="../../realizacje/index.html">Realizacje</a></li>
+            <li><a href="../../index.html#kontakt">Kontakt</a></li>
           </ul>
         </nav>
       </div>
@@ -138,7 +148,7 @@
       <section class="baner" style="background-image: url('../assets/obrazy/zgorzelec-szkielet.jpg')">
         <div class="szerokosc baner__tresc">
           <p class="okruchy">
-            <a href="https://jonik-architektura.pl/">Strona główna</a><span>/</span>
+            <a href="../../index.html">Strona główna</a><span>/</span>
             <a href="../index.html">Wybrane miasta</a><span>/</span>Zgorzelec
           </p>
           <h1 class="tytul tytul--duzy tytul--jasny"><b>Biuro projektowe</b> Zgorzelec:</h1>
@@ -263,7 +273,7 @@
                 i obiekty gospodarcze.
               </p>
               <p>
-                <a href="https://jonik-architektura.pl/realizacje/">Zobacz nasze realizacje</a>
+                <a href="../../realizacje/index.html">Zobacz nasze realizacje</a>
               </p>
             </div>
           </div>
@@ -340,42 +350,10 @@
       </section>
     </main>
 
-    <footer class="stopka">
+    <footer class="stopka-klon">
       <div class="szerokosc">
-        <div class="stopka__uklad">
-          <div>
-            <h2>Jonik Architektura</h2>
-            <p style="margin: 0 0 10px">projektowanie | adaptacje | nadzór budowy</p>
-            <ul>
-              <li>Nowogrodziec, powiat bolesławiecki</li>
-              <li><a href="tel:+48510211524">+48 510 211 524</a></li>
-              <li><a href="mailto:jonik.architektura@gmail.com">jonik.architektura@gmail.com</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <h2>Wybrane miasta</h2>
-            <ul>
-              <li><a href="../index.html">Wszystkie miasta</a></li>
-              <li><a href="../biuro-projektowe-boleslawiec/">Biuro projektowe Bolesławiec</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <h2>Serwis</h2>
-            <ul>
-              <li><a href="https://jonik-architektura.pl/">Strona główna</a></li>
-              <li><a href="https://jonik-architektura.pl/#obszar-dzialania">Obszar działania</a></li>
-              <li><a href="https://jonik-architektura.pl/realizacje/">Realizacje</a></li>
-              <li><a href="https://jonik-architektura.pl/polityka-prywatnosci/">Polityka prywatności</a></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="stopka__dol">
-          <p style="margin: 0">Copyright &copy; 2026r. Jonik Architektura</p>
-          <p style="margin: 0">Obsługujemy powiaty bolesławiecki, zgorzelecki, lubański, lwówecki i legnicki</p>
-        </div>
+        Copyright &copy; 2026r. Jonik Architektura |
+        <a href="../../polityka-prywatnosci/index.html">Polityka Prywatności</a>
       </div>
     </footer>
 

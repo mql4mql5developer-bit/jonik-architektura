@@ -1,0 +1,911 @@
+@charset "UTF-8";
+
+/*
+  Klon strony jonik-architektura.pl.
+
+  Wszystkie wartości pochodzą z pomiaru oryginału, nie z oszacowania:
+
+    nagłówek strony    156px, biały, logo z lewej, menu z prawej
+    hero               89vh, pokaz slajdów (3 zdjęcia), czarna nakładka 20%,
+                       H1 100px i H2 35px, oba białe z cieniem 0 0 10px
+    sekcja treści      kontener 1272px: zdjęcie 576px i tekst 540px,
+                       odstęp 60px, strony naprzemiennie
+    zdjęcie sekcji     przesunięte o 48px w prawo i w dół na petrolowym
+                       prostokącie rgba(39,141,166,0.38), cień 0 0 10px
+    nagłówek sekcji    Jost 25px waga 300, WERSALIKI, dwukropek,
+                       pierwsze słowo #278DA6 waga 500
+    treść              Poppins 300, 16px/24px, justowana, #54595F
+
+  Ten plik uzupełnia styl.css, który zawiera czcionki, zmienne i elementy
+  wspólne z podstronami miejskimi.
+*/
+
+/* ---------------------------------------------------------------- */
+/* Nagłówek strony                                                   */
+/* ---------------------------------------------------------------- */
+
+.naglowek-klon {
+  background: #fff;
+  border-bottom: 1px solid var(--linia);
+  position: relative;
+  z-index: 60;
+}
+
+.naglowek-klon__pas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 78px;
+}
+
+@media (min-width: 1024px) {
+  .naglowek-klon__pas {
+    min-height: 156px;
+  }
+}
+
+.naglowek-klon__logo img {
+  height: 52px;
+  width: auto;
+}
+
+@media (min-width: 1024px) {
+  .naglowek-klon__logo img {
+    height: 104px;
+  }
+}
+
+.naglowek-klon__prawa {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+/* Górny wiersz: telefon, e-mail i profile społecznościowe */
+.pasek-ikon {
+  display: none;
+  gap: 18px;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .pasek-ikon {
+    display: flex;
+  }
+}
+
+.pasek-ikon a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'Jost', sans-serif;
+  font-size: 15px;
+  color: var(--czern-menu);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.pasek-ikon a:hover {
+  color: var(--petrol-ciemny);
+}
+
+.pasek-ikon svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+/* Menu główne */
+.menu-klon {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .menu-klon {
+    display: block;
+  }
+}
+
+.menu-klon > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.menu-klon a {
+  display: block;
+  padding: 10px 13px;
+  font-family: 'Jost', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--czern-menu);
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.menu-klon a:hover,
+.menu-klon a[aria-current='page'] {
+  color: var(--petrol-ciemny);
+  border-bottom-color: var(--petrol);
+}
+
+/* Rozwijana lista usług */
+.menu-klon li {
+  position: relative;
+}
+
+.menu-klon .podmenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 310px;
+  background: #fff;
+  border: 1px solid var(--linia);
+  box-shadow: 0 14px 34px -18px rgba(0, 0, 0, 0.45);
+  list-style: none;
+  margin: 0;
+  padding: 6px 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+}
+
+.menu-klon li:hover > .podmenu,
+.menu-klon li:focus-within > .podmenu {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.menu-klon .podmenu a {
+  padding: 9px 18px;
+  font-size: 15px;
+  border-bottom: 0;
+  white-space: normal;
+}
+
+.menu-klon .podmenu a:hover {
+  background: var(--tlo-szare);
+  color: var(--petrol-ciemny);
+}
+
+.rozwijacz::after {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 7px;
+  vertical-align: 2px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
+/* ---------------------------------------------------------------- */
+/* Hero: pokaz slajdów                                               */
+/* ---------------------------------------------------------------- */
+
+.hero {
+  position: relative;
+  min-height: 89vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 5em 1.25rem;
+  text-align: center;
+}
+
+.hero__slajdy {
+  position: absolute;
+  inset: 0;
+}
+
+.hero__slajd {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.hero__slajd.aktywny {
+  opacity: 1;
+}
+
+/* Powolne najeżdżanie kamery, jak w oryginale (efekt Kena Burnsa).
+   Wyłącza się przy systemowej preferencji ograniczonego ruchu. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__slajd.aktywny {
+    animation: najazd 9s ease-out forwards;
+  }
+}
+
+@keyframes najazd {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+/* Czarna nakładka 20%, wartość z oryginału */
+.hero__nakladka {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0.2;
+}
+
+.hero__tresc {
+  position: relative;
+  max-width: 1100px;
+}
+
+.hero__tytul {
+  font-family: 'Jost', sans-serif;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 8vw, 100px);
+  line-height: 1.05;
+  color: #fff;
+  text-shadow: 0 0 10px #000;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.hero__tytul b {
+  font-weight: 600;
+}
+
+.hero__haslo {
+  font-family: 'Jost', sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.1rem, 3.2vw, 35px);
+  color: #fff;
+  text-shadow: 0 0 10px #000;
+  margin: 18px 0 0;
+}
+
+/* ---------------------------------------------------------------- */
+/* Sekcja treści: zdjęcie przesunięte na petrolowym prostokącie      */
+/* ---------------------------------------------------------------- */
+
+.blok {
+  padding-block: 44px;
+}
+
+@media (min-width: 1024px) {
+  .blok {
+    padding-block: 60px;
+  }
+}
+
+.blok__uklad {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .blok__uklad {
+    /* 576px zdjęcie, 60px odstęp, 540px tekst: proporcje z oryginału */
+    grid-template-columns: 576fr 540fr;
+    gap: 60px;
+  }
+
+  /* Warianty z odwróconą stroną. Kolejność wizualna zmienia się,
+     kolejność w kodzie zostaje, więc czytnik ekranu zawsze podaje
+     najpierw nagłówek i treść. */
+  .blok--foto-prawo .blok__foto {
+    order: 2;
+  }
+}
+
+/* W oryginale petrolowy prostokąt leży w lewym górnym rogu, a zdjęcie jest
+   przesunięte względem niego o 48px w prawo i w dół. Stąd wcięcie od góry
+   i od lewej, a nie od dołu. */
+.blok__foto {
+  position: relative;
+  padding: 48px 0 0 48px;
+}
+
+@media (min-width: 1024px) {
+  .blok--foto-prawo .blok__foto {
+    padding: 48px 48px 0 0;
+  }
+}
+
+/* Petrolowy prostokąt pod zdjęciem */
+.blok__foto::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 88%;
+  height: 92%;
+  background: rgba(39, 141, 166, 0.38);
+}
+
+@media (min-width: 1024px) {
+  .blok--foto-prawo .blok__foto::before {
+    left: auto;
+    right: 0;
+  }
+}
+
+.blok__foto img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 576 / 489;
+  object-fit: cover;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.blok__foto--wysoka img {
+  aspect-ratio: 576 / 707;
+}
+
+/* Mapa obszaru to rysunek na przezroczystym tle, a nie fotografia.
+   Petrolowy prostokąt prześwitywałby przez nią i zamulał kolory,
+   dlatego ten wariant nie ma ani przesunięcia, ani podkładu. */
+.blok__foto--mapa {
+  padding: 0;
+}
+
+.blok__foto--mapa::before {
+  content: none;
+}
+
+.blok__foto--mapa img {
+  aspect-ratio: auto;
+  object-fit: contain;
+  box-shadow: none;
+}
+
+@media (min-width: 1024px) {
+  .blok--foto-prawo .blok__foto--mapa {
+    padding: 0;
+  }
+}
+
+.blok__tresc h2 {
+  margin-bottom: 22px;
+}
+
+.blok__tresc p {
+  text-align: justify;
+  hyphens: auto;
+  color: var(--tekst);
+  margin: 0 0 16px;
+}
+
+.blok__tresc p:last-child {
+  margin-bottom: 0;
+}
+
+.blok__tresc strong {
+  font-weight: 500;
+  color: var(--czern);
+}
+
+.blok__tresc ul {
+  margin: 0 0 16px;
+  padding-left: 18px;
+}
+
+.blok__tresc li {
+  margin-bottom: 10px;
+  text-align: justify;
+}
+
+/* ---------------------------------------------------------------- */
+/* Realizacje: kafle galerii                                         */
+/* ---------------------------------------------------------------- */
+
+.galerie {
+  display: grid;
+  gap: 26px;
+  margin-top: 38px;
+}
+
+@media (min-width: 640px) {
+  .galerie {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .galerie {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.galeria {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.galeria img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.35);
+  transition: transform 0.35s ease;
+}
+
+.galeria:hover img {
+  transform: scale(1.02);
+}
+
+.galeria h3 {
+  font-family: 'Jost', sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--czern);
+  margin: 18px 0 8px;
+  letter-spacing: 0.02em;
+}
+
+.galeria__link {
+  font-family: 'Jost', sans-serif;
+  font-size: 15px;
+  color: var(--petrol-ciemny);
+  text-decoration: none;
+  margin-top: auto;
+}
+
+.galeria__link::after {
+  content: ' \00BB';
+}
+
+.galeria__link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* ---------------------------------------------------------------- */
+/* Opinie                                                            */
+/* ---------------------------------------------------------------- */
+
+.opinie {
+  display: grid;
+  gap: 18px;
+  max-height: 520px;
+  overflow-y: auto;
+  padding-right: 8px;
+  scrollbar-width: thin;
+}
+
+.opinia {
+  border: 1px solid var(--linia);
+  padding: 18px 20px;
+  background: #fff;
+}
+
+.opinia__gora {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.opinia__autor {
+  font-family: 'Jost', sans-serif;
+  font-size: 16px;
+  color: var(--czern);
+}
+
+/* Nie --tekst-jasny: przy 13px dawał kontrast 4.29:1, czyli poniżej progu
+   WCAG AA dla małego tekstu. #6f7377 daje 4.78:1 i nadal jest wyraźnie
+   jaśniejszy od treści opinii. */
+.opinia__data {
+  font-size: 13px;
+  color: #6f7377;
+}
+
+.gwiazdki {
+  display: inline-flex;
+  gap: 2px;
+  margin-bottom: 8px;
+}
+
+.gwiazdki svg {
+  width: 15px;
+  height: 15px;
+  fill: #fbbc04;
+}
+
+.opinia p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  text-align: left;
+}
+
+.opinie-podsumowanie {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  font-family: 'Jost', sans-serif;
+}
+
+.opinie-podsumowanie strong {
+  font-size: 22px;
+  color: var(--czern);
+  font-weight: 500;
+}
+
+/* ---------------------------------------------------------------- */
+/* Formularz kontaktowy                                              */
+/* ---------------------------------------------------------------- */
+
+.formularz {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 560px) {
+  .formularz__para {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+}
+
+.formularz label {
+  display: block;
+  font-family: 'Jost', sans-serif;
+  font-size: 15px;
+  color: var(--czern);
+  margin-bottom: 6px;
+}
+
+.formularz input[type='text'],
+.formularz input[type='tel'],
+.formularz input[type='email'],
+.formularz textarea {
+  width: 100%;
+  border: 1px solid #c9cdcf;
+  background: #fff;
+  padding: 11px 13px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 300;
+  font-size: 15px;
+  color: var(--czern);
+  border-radius: 0;
+}
+
+.formularz textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.formularz input:focus,
+.formularz textarea:focus {
+  outline: none;
+  border-color: var(--petrol);
+  box-shadow: 0 0 0 3px rgba(39, 141, 166, 0.16);
+}
+
+.formularz__zgoda {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.formularz__zgoda input {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--petrol-ciemny);
+  flex-shrink: 0;
+}
+
+.formularz__blad {
+  display: block;
+  font-size: 13px;
+  color: #b3261e;
+  margin-top: 5px;
+}
+
+.formularz__status {
+  font-size: 14px;
+  color: var(--tekst);
+  margin: 0;
+}
+
+.kontakt-dane {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 24px;
+  font-family: 'Jost', sans-serif;
+  font-size: 18px;
+}
+
+.kontakt-dane a {
+  color: var(--czern);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kontakt-dane a:hover {
+  color: var(--petrol-ciemny);
+}
+
+.kontakt-dane svg {
+  width: 18px;
+  height: 18px;
+  fill: var(--petrol);
+  flex-shrink: 0;
+}
+
+/* ---------------------------------------------------------------- */
+/* Stopka oryginału                                                  */
+/* ---------------------------------------------------------------- */
+
+.stopka-klon {
+  border-top: 1px solid var(--linia);
+  padding-block: 26px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--tekst);
+}
+
+.stopka-klon a {
+  color: var(--tekst);
+}
+
+.stopka-klon a:hover {
+  color: var(--petrol-ciemny);
+}
+
+/* ---------------------------------------------------------------- */
+/* Podstrony Realizacji                                              */
+/* ---------------------------------------------------------------- */
+
+.okruchy--ciemne {
+  color: var(--tekst-jasny);
+  margin-bottom: 16px;
+}
+
+.okruchy--ciemne a {
+  color: var(--tekst-jasny);
+  text-decoration: none;
+}
+
+.okruchy--ciemne a:hover {
+  color: var(--petrol-ciemny);
+  text-decoration: underline;
+}
+
+.wstep {
+  max-width: 68ch;
+  margin: 18px 0 0;
+  color: var(--tekst);
+  line-height: 1.7;
+}
+
+.siatka-zdjec {
+  list-style: none;
+  margin: 36px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 18px;
+}
+
+@media (min-width: 620px) {
+  .siatka-zdjec {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1000px) {
+  .siatka-zdjec {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.kafel {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
+.kafel img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.28);
+  transition: transform 0.35s ease;
+}
+
+.kafel:hover img {
+  transform: scale(1.03);
+}
+
+.galeria__opis {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--tekst);
+  margin: 0 0 16px;
+  text-align: left;
+}
+
+.lista-galerii {
+  list-style: none;
+  margin: 26px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+@media (min-width: 700px) {
+  .lista-galerii {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.lista-galerii a {
+  display: block;
+  border: 1px solid var(--linia);
+  padding: 16px 18px;
+  font-family: 'Jost', sans-serif;
+  font-size: 16px;
+  color: var(--czern);
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.lista-galerii a:hover {
+  border-color: var(--petrol);
+  color: var(--petrol-ciemny);
+}
+
+/* Podgląd pełnoekranowy */
+.podglad {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  background: transparent;
+}
+
+.podglad::backdrop {
+  background: rgba(0, 0, 0, 0.86);
+}
+
+.podglad__ramka {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.86);
+}
+
+.podglad__pasek {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  color: #fff;
+  font-family: 'Jost', sans-serif;
+  font-size: 15px;
+}
+
+.podglad__scena {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px 20px;
+}
+
+.podglad__scena img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.podglad button {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  font-family: 'Jost', sans-serif;
+  font-size: 15px;
+  padding: 9px 14px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.podglad button:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.podglad__poprzednie,
+.podglad__nastepne {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.podglad__poprzednie {
+  left: 10px;
+}
+
+.podglad__nastepne {
+  right: 10px;
+}
+
+/* ---------------------------------------------------------------- */
+/* Polityka prywatności                                              */
+/* ---------------------------------------------------------------- */
+
+.polityka {
+  max-width: 860px;
+}
+
+.polityka p,
+.polityka li {
+  color: var(--tekst);
+  font-size: 15.5px;
+  line-height: 1.75;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.polityka p {
+  margin: 0 0 14px;
+}
+
+.polityka__rozdzial {
+  font-family: 'Jost', sans-serif;
+  font-size: 19px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--czern);
+  margin: 38px 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--petrol);
+}
+
+.polityka__lista {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+}
+
+.polityka__lista li {
+  margin-bottom: 9px;
+  padding-left: 14px;
+  border-left: 2px solid var(--linia);
+}

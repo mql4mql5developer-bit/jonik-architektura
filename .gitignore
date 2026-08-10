@@ -1,8 +1,8 @@
 node_modules/
 
-# Materiał audytowy: pobrana kopia strony źródłowej.
-# Zostaje lokalnie, nie w repozytorium (to cudzy kod WordPressa i Elementora,
-# a skrypty pobierające są wersjonowane i pozwalają go odtworzyć).
+# Materiał audytowy: pobrana kopia strony źródłowej (cudzy kod WordPressa
+# i Elementora). Zostaje lokalnie; skrypty pobierające są wersjonowane
+# i pozwalają go odtworzyć w każdej chwili.
 _zrodlo/html/
 _zrodlo/css/
 _zrodlo/obrazy/

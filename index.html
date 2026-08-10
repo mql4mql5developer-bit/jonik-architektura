@@ -3,23 +3,24 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Wybrane miasta | Jonik Architektura</title>
+    <title>Jonik Architektura: projektowanie, adaptacje, nadzór budowy</title>
     <meta
       name="description"
-      content="Biuro projektowe Jonik Architektura z Nowogrodźca. Projekty domów, adaptacje i kierownik budowy w Bolesławcu, Zgorzelcu, Lubaniu i okolicznych gminach Dolnego Śląska."
+      content="Biuro projektowe Jonik Architektura. Adaptacje projektów powtarzalnych, projekty indywidualne, nadzór budowy i świadectwa energetyczne. Powiaty bolesławiecki, lubański, zgorzelecki, lwówecki i legnicki."
     />
-    <link rel="canonical" href="https://jonik-architektura.pl/wybrane-miasta/" />
+    <link rel="canonical" href="https://jonik-architektura.pl/" />
     <link rel="preload" href="assets/fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/poppins-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/styl.css" />
+    <link rel="stylesheet" href="assets/klon.css" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pl_PL" />
     <meta property="og:site_name" content="Jonik Architektura" />
-    <meta property="og:title" content="Wybrane miasta | Jonik Architektura" />
+    <meta property="og:title" content="Jonik Architektura: projektowanie, adaptacje, nadzór budowy" />
     <meta
       property="og:description"
-      content="Projekty domów, adaptacje i kierownik budowy w Bolesławcu, Zgorzelcu i okolicach."
+      content="Adaptacje projektów, projekty indywidualne i nadzór budowy na Dolnym Śląsku."
     />
 
     <script type="application/ld+json">
@@ -28,10 +29,10 @@
         "@type": "ProfessionalService",
         "@id": "https://jonik-architektura.pl/#organizacja",
         "name": "Jonik Architektura",
+        "description": "Projektowanie, adaptacje projektów gotowych i nadzór budowy.",
         "url": "https://jonik-architektura.pl/",
         "telephone": "+48 510 211 524",
         "email": "jonik.architektura@gmail.com",
-        "image": "https://jonik-architektura.pl/wp-content/uploads/2024/03/Jonik-Architektura-LOGO-9-kopia.png",
         "priceRange": "$$",
         "address": {
           "@type": "PostalAddress",
@@ -40,12 +41,15 @@
           "addressCountry": "PL"
         },
         "areaServed": [
-          { "@type": "City", "name": "Bolesławiec" },
-          { "@type": "City", "name": "Zgorzelec" },
-          { "@type": "City", "name": "Lubań" },
-          { "@type": "City", "name": "Lwówek Śląski" },
-          { "@type": "City", "name": "Chojnów" },
-          { "@type": "AdministrativeArea", "name": "województwo dolnośląskie" }
+          { "@type": "AdministrativeArea", "name": "powiat bolesławiecki" },
+          { "@type": "AdministrativeArea", "name": "powiat lubański" },
+          { "@type": "AdministrativeArea", "name": "powiat zgorzelecki" },
+          { "@type": "AdministrativeArea", "name": "powiat lwówecki" },
+          { "@type": "AdministrativeArea", "name": "powiat legnicki" }
+        ],
+        "sameAs": [
+          "https://www.facebook.com/biurojonik",
+          "https://www.instagram.com/jonik_architektura/"
         ]
       }
     </script>
@@ -54,22 +58,57 @@
   <body>
     <a class="pomin" href="#tresc">Przejdź do treści</a>
 
-    <header class="naglowek">
-      <div class="szerokosc naglowek__pas">
-        <a class="marka" href="https://jonik-architektura.pl/">
-          <img src="assets/obrazy/znak.png" alt="" width="228" height="169" />
-          <span class="marka__nazwa"><b>Jonik</b> Architektura</span>
+    <!-- =================== NAGŁÓWEK =================== -->
+    <header class="naglowek-klon">
+      <div class="szerokosc naglowek-klon__pas">
+        <a class="naglowek-klon__logo" href="index.html" aria-label="Jonik Architektura, strona główna">
+          <img src="assets/obrazy/logo.png" alt="Jonik Architektura" width="400" height="290" />
         </a>
 
-        <nav class="menu" aria-label="Menu główne">
-          <ul>
-            <li><a href="https://jonik-architektura.pl/">Strona główna</a></li>
-            <li><a href="https://jonik-architektura.pl/#obszar-dzialania">Obszar działania</a></li>
-            <li><a href="index.html" aria-current="page">Wybrane miasta</a></li>
-            <li><a href="https://jonik-architektura.pl/realizacje/">Realizacje</a></li>
-            <li><a href="https://jonik-architektura.pl/#kontakt">Kontakt</a></li>
-          </ul>
-        </nav>
+        <div class="naglowek-klon__prawa">
+          <div class="pasek-ikon">
+            <a href="tel:+48510211524">
+              <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46Z"/></svg>
+              +48 510 211 524
+            </a>
+            <a href="mailto:jonik.architektura@gmail.com">
+              <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></svg>
+              jonik.architektura@gmail.com
+            </a>
+            <a href="https://www.facebook.com/biurojonik" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm8,191.63V152h24a8,8,0,0,0,0-16H136V112a16,16,0,0,1,16-16h16a8,8,0,0,0,0-16H152a32,32,0,0,0-32,32v24H96a8,8,0,0,0,0,16h24v63.63a88,88,0,1,1,16,0Z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/jonik_architektura/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></svg>
+            </a>
+          </div>
+
+          <nav class="menu-klon" aria-label="Menu główne">
+            <ul>
+              <li><a href="index.html" aria-current="page">Jonik Architektura</a></li>
+              <li>
+                <a href="#adaptacje-projektow-powtarzalnych" class="rozwijacz">Nasza Oferta</a>
+                <ul class="podmenu">
+                  <li><a href="#adaptacje-projektow-powtarzalnych">Adaptacje projektów powtarzalnych</a></li>
+                  <li><a href="#projekty-indywidualne">Projekty indywidualne</a></li>
+                  <li><a href="#nadzory-inwestorskie">Nadzór budowy, kierownik budowy</a></li>
+                  <li><a href="#swiadectwa-charakterystyki-energetycznej">Świadectwa Charakterystyki Energetycznej</a></li>
+                  <li><a href="#pozostala-oferta">Inwentaryzacje</a></li>
+                  <li><a href="#pozostala-oferta">Kosztorysowanie</a></li>
+                  <li><a href="#pozostala-oferta">Przeglądy techniczne</a></li>
+                  <li><a href="#pozostala-oferta">Projekty rozbiórki</a></li>
+                  <li><a href="#pozostala-oferta">Zmiany sposobu użytkowania</a></li>
+                </ul>
+              </li>
+              <li><a href="#obszar-dzialania">Obszar działania</a></li>
+              <!-- Jedyna pozycja, której nie ma w oryginale -->
+              <li><a href="wybrane-miasta/index.html">Wybrane miasta</a></li>
+              <li><a href="#opinie">Opinie</a></li>
+              <li><a href="realizacje/index.html">Realizacje</a></li>
+              <li><a href="#kontakt">Kontakt</a></li>
+            </ul>
+          </nav>
+        </div>
 
         <button class="menu-przycisk" type="button" data-menu aria-expanded="false" aria-controls="menu-mobilne">
           Menu
@@ -79,210 +118,493 @@
       <div class="menu-mobilne" id="menu-mobilne" hidden>
         <nav class="szerokosc" aria-label="Menu mobilne">
           <ul>
-            <li><a href="https://jonik-architektura.pl/">Strona główna</a></li>
-            <li><a href="https://jonik-architektura.pl/#obszar-dzialania">Obszar działania</a></li>
-            <li><a href="index.html">Wybrane miasta</a></li>
-            <li><a href="https://jonik-architektura.pl/realizacje/">Realizacje</a></li>
-            <li><a href="https://jonik-architektura.pl/#kontakt">Kontakt</a></li>
+            <li><a href="#adaptacje-projektow-powtarzalnych">Nasza Oferta</a></li>
+            <li><a href="#obszar-dzialania">Obszar działania</a></li>
+            <li><a href="wybrane-miasta/index.html">Wybrane miasta</a></li>
+            <li><a href="#opinie">Opinie</a></li>
+            <li><a href="realizacje/index.html">Realizacje</a></li>
+            <li><a href="#kontakt">Kontakt</a></li>
           </ul>
         </nav>
       </div>
     </header>
 
     <main id="tresc">
-      <section class="baner" style="background-image: url('assets/obrazy/tlo-narada.jpg')">
-        <div class="szerokosc baner__tresc">
-          <p class="okruchy">
-            <a href="https://jonik-architektura.pl/">Strona główna</a><span>/</span>Wybrane miasta
-          </p>
-          <h1 class="tytul tytul--duzy tytul--jasny"><b>Wybrane</b> miasta:</h1>
-          <p class="baner__wstep">
-            Nasze biuro mieści się w Nowogrodźcu, w powiecie bolesławieckim. Na tej stronie
-            zebraliśmy miasta, do których jeździmy najczęściej, wraz z tym, co w każdym z nich
-            wygląda inaczej: pokryciem planami miejscowymi, właściwym starostwem i rzeczami, które
-            potrafią wydłużyć procedurę.
-          </p>
+      <!-- =================== HERO =================== -->
+      <section class="hero" aria-label="Jonik Architektura">
+        <div class="hero__slajdy" aria-hidden="true">
+          <div class="hero__slajd aktywny" style="background-image: url('assets/obrazy/hero-1.jpg')"></div>
+          <div class="hero__slajd" style="background-image: url('assets/obrazy/hero-2.jpg')"></div>
+          <div class="hero__slajd" style="background-image: url('assets/obrazy/hero-3.webp')"></div>
+        </div>
+        <div class="hero__nakladka" aria-hidden="true"></div>
+
+        <div class="hero__tresc">
+          <h1 class="hero__tytul"><b>Jonik</b> Architektura</h1>
+          <p class="hero__haslo">projektowanie | adaptacje | nadzór budowy</p>
         </div>
       </section>
 
-      <section class="sekcja">
-        <div class="szerokosc">
-          <div class="kolumny kolumny--mapa">
-            <div>
-              <img
-                src="assets/obrazy/mapa-obszaru.png"
-                alt="Mapa obszaru działania biura: powiaty bolesławiecki, zgorzelecki, lubański, lwówecki i legnicki, z siedzibą w Nowogrodźcu"
-                width="904"
-                height="652"
-                loading="eager"
-              />
-            </div>
-
-            <div class="tresc">
-              <h2 class="tytul"><b>Skąd</b> dojeżdżamy:</h2>
-              <p style="margin-top: 20px">
-                Z Nowogrodźca do Bolesławca jest kilkanaście minut, do Zgorzelca i Lubania niecała
-                godzina. To nie jest biuro, które ogląda działkę na zdjęciach lotniczych. Oględziny
-                terenu traktujemy jako część wyceny, a nie usługę dodatkową, bo połowa problemów
-                projektowych bierze się z rzeczy, których nie widać na mapie: spadku terenu,
-                sąsiedniej zabudowy przy granicy, dojazdu, który realnie nie istnieje.
-              </p>
-              <p>
-                Formalności prowadzimy na pełnomocnictwie. Inwestor podpisuje je raz i dostaje od
-                nas informację o kolejnych krokach. Do urzędu nie musi jechać ani razu.
-              </p>
-            </div>
+      <!-- =================== ADAPTACJE =================== -->
+      <section class="blok" id="adaptacje-projektow-powtarzalnych">
+        <div class="szerokosc blok__uklad">
+          <div class="blok__foto odslon">
+            <img
+              src="assets/obrazy/sekcja-adaptacje.jpg"
+              alt="Projektant przy desce kreślarskiej opracowujący dokumentację budowlaną"
+              width="1400"
+              height="933"
+              loading="lazy"
+            />
           </div>
-        </div>
-      </section>
 
-      <section class="sekcja sekcja--szara">
-        <div class="szerokosc">
-          <h2 class="tytul odslon"><b>Strony</b> poświęcone miastom:</h2>
-
-          <div class="miasta">
-            <article class="miasto odslon">
-              <img
-                class="miasto__foto"
-                src="assets/obrazy/boleslawiec-wiezba.jpg"
-                alt="Więźba dachowa nad murowanymi ścianami domu jednorodzinnego"
-                width="800"
-                height="500"
-                loading="lazy"
-              />
-              <div class="miasto__tresc">
-                <h3 class="miasto__nazwa">Bolesławiec</h3>
-                <p class="miasto__powiat">powiat bolesławiecki</p>
-                <p class="miasto__opis">
-                  Najczęstszy kierunek naszych wyjazdów. Dużo adaptacji projektów katalogowych,
-                  grunty gliniaste wymagające uwagi przy fundamentach, rosnąca liczba domów w
-                  konstrukcji szkieletowej.
-                </p>
-                <a class="miasto__link" href="biuro-projektowe-boleslawiec/">Biuro projektowe Bolesławiec</a>
-              </div>
-            </article>
-
-            <article class="miasto odslon">
-              <img
-                class="miasto__foto"
-                src="assets/obrazy/zgorzelec-szkielet.jpg"
-                alt="Dom w konstrukcji szkieletowej na etapie poszycia i więźby dachowej"
-                width="800"
-                height="500"
-                loading="lazy"
-              />
-              <div class="miasto__tresc">
-                <h3 class="miasto__nazwa">Zgorzelec</h3>
-                <p class="miasto__powiat">powiat zgorzelecki</p>
-                <p class="miasto__opis">
-                  Zabudowa poniemiecka, tereny pod ochroną konserwatorską i gminy prowadzące
-                  politykę przestrzenną bardzo różnie. Tu szczególnie opłaca się sprawdzić plan
-                  przed zakupem projektu.
-                </p>
-                <a class="miasto__link" href="biuro-projektowe-zgorzelec/">Biuro projektowe Zgorzelec</a>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="sekcja">
-        <div class="szerokosc">
-          <h2 class="tytul"><b>Pozostałe</b> gminy w zasięgu:</h2>
-          <p class="tresc" style="max-width: 70ch; margin-top: 18px">
-            Poniżej miejscowości, w których pracujemy regularnie, choć nie mają jeszcze własnej
-            podstrony. Zasięg opisuje miejsca, do których jeździmy, a nie granicę, za którą
-            odmawiamy zlecenia.
-          </p>
-
-          <div class="gminy">
-            <div class="gmina odslon">
-              <h3>Powiat bolesławiecki</h3>
-              <p>Nowogrodziec, Osiecznica, Gromadka, Warta Bolesławiecka</p>
-            </div>
-            <div class="gmina odslon">
-              <h3>Powiat zgorzelecki</h3>
-              <p>Bogatynia, Pieńsk, Węgliniec, Zawidów, Sulików</p>
-            </div>
-            <div class="gmina odslon">
-              <h3>Powiat lubański</h3>
-              <p>Lubań, Olszyna, Leśna, Świeradów-Zdrój, Siekierczyn</p>
-            </div>
-            <div class="gmina odslon">
-              <h3>Powiat lwówecki</h3>
-              <p>Lwówek Śląski, Gryfów Śląski, Mirsk, Wleń, Lubomierz</p>
-            </div>
-            <div class="gmina odslon">
-              <h3>Powiat legnicki</h3>
-              <p>Chojnów, Prochowice, Miłkowice, Krotoszyce, Ruja</p>
-            </div>
-            <div class="gmina odslon">
-              <h3>Dalej niż to</h3>
-              <p>
-                Wyjazdy poza wymieniony obszar wyceniamy indywidualnie. Wystarczy telefon i numer
-                działki.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="pasek-kontakt">
-        <div class="szerokosc pasek-kontakt__uklad">
-          <div>
-            <h2 class="tytul"><b>Zapraszamy</b> do kontaktu:</h2>
+          <div class="blok__tresc">
+            <h2 class="tytul"><b>Adaptacje</b> projektów:</h2>
             <p>
-              Sprawdzenie, czy wybrany projekt zmieści się na Waszej działce, zajmuje kilkanaście
-              minut i nic nie kosztuje. Warto zadzwonić przed zakupem dokumentacji.
+              Adaptacja projektu jest niezbędnym etapem w procesie uzyskania pozwolenia na budowę
+              lub zgłoszenia zamiaru budowy domu. Polega na dostosowaniu gotowego projektu budynku
+              mieszkalnego do uwarunkowań lokalizacyjnych, warunków gruntowych oraz wytycznych
+              Miejscowego Planu Zagospodarowania Przestrzennego lub Warunków Zabudowy.
+            </p>
+            <p>
+              Zespół Jonik Architektura specjalizuje się w kompleksowej adaptacji projektów
+              gotowych, dostosowując je do lokalnych warunków oraz indywidualnych potrzeb inwestora.
+              Zapewniamy pełne wsparcie od pierwszych kroków aż do finalnego uzyskania pozwolenia na
+              budowę. Nasze doświadczenie oraz znajomość przepisów i procedur pozwala nam skutecznie
+              przeprowadzić cały proces adaptacji, zapewniając klientom pewność i spokój podczas
+              realizacji ich projektu, o czym świadczy szereg zadowolonych klientów.
+            </p>
+            <p>
+              Specjalizujemy się w projektowaniu budynków tradycyjnych murowanych, jak i drewnianych
+              konstrukcji szkieletowych. Zapraszamy do współpracy z nami, abyśmy mogli pomóc
+              zrealizować Państwa marzenia o własnym domu.
             </p>
           </div>
-          <div class="przyciski" style="margin-top: 0">
-            <a class="przycisk przycisk--jasny" href="tel:+48510211524">510 211 524</a>
-            <a class="przycisk przycisk--jasny" href="mailto:jonik.architektura@gmail.com">Napisz e-mail</a>
+        </div>
+      </section>
+
+      <!-- =================== PROJEKTY INDYWIDUALNE =================== -->
+      <section class="blok blok--foto-prawo" id="projekty-indywidualne">
+        <div class="szerokosc blok__uklad">
+          <div class="blok__foto odslon">
+            <img
+              src="assets/obrazy/sekcja-projekty.webp"
+              alt="Wizualizacja domu jednorodzinnego zaprojektowanego indywidualnie"
+              width="1400"
+              height="913"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="blok__tresc">
+            <h2 class="tytul"><b>Projekty</b> indywidualne:</h2>
+            <p>
+              Indywidualny projekt domu uwzględnia szczegółowe potrzeby mieszkańców, często trudną
+              specyfikę działki, ukształtowanie terenu czy wymagające wytyczne konserwatorskie.
+            </p>
+            <p>
+              W Jonik Architektura rozumiemy, że czasem niełatwo znaleźć gotowy projekt, który
+              spełnia wszystkie oczekiwania. Dlatego też oferujemy profesjonalne doradztwo oraz
+              możliwość zaprojektowania własnego domu, dopasowanego w każdym szczególe do waszych
+              indywidualnych potrzeb.
+            </p>
+            <p>
+              Jesteśmy otwarci na poznanie Waszych preferencji i zawsze dokładamy wszelkich starań,
+              aby ostateczny projekt budynku był idealnie dopasowany dla waszej rodziny. Zapraszamy
+              do współpracy!
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================== NADZÓR BUDOWY =================== -->
+      <section class="blok" id="nadzory-inwestorskie">
+        <div class="szerokosc blok__uklad">
+          <div class="blok__foto odslon">
+            <img
+              src="assets/obrazy/sekcja-nadzor.jpg"
+              alt="Kierownik budowy na placu budowy domu jednorodzinnego"
+              width="553"
+              height="368"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="blok__tresc">
+            <h2 class="tytul"><b>Nadzór budowy</b> kierownik budowy:</h2>
+            <p>
+              Zapewniamy kompleksowe kierowanie budową oraz profesjonalny nadzór inwestorski, aby
+              Twoja inwestycja przebiegała sprawnie i zgodnie z planem. Specjalizujemy się w
+              nadzorowaniu inwestycji tradycyjnych murowanych, jak i drewnianych konstrukcji
+              szkieletowych. Oferujemy kompleksowe wsparcie zarówno podczas realizacji nowych
+              inwestycji, jak i w przypadku modernizacji czy remontów.
+            </p>
+            <p>
+              Kierownik budowy monitoruje postępy prac oraz dba o przestrzeganie wszystkich norm i
+              regulacji. Dzięki naszemu zaangażowaniu oraz precyzji w działaniu, masz pewność, że
+              budowa twojego wymarzonego domu jest w bezpiecznych rękach.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================== ŚWIADECTWA =================== -->
+      <section class="blok blok--foto-prawo" id="swiadectwa-charakterystyki-energetycznej">
+        <div class="szerokosc blok__uklad">
+          <div class="blok__foto odslon">
+            <img
+              src="assets/obrazy/sekcja-swiadectwa.webp"
+              alt="Świadectwo charakterystyki energetycznej budynku"
+              width="948"
+              height="592"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="blok__tresc">
+            <h2 class="tytul"><b>Świadectwa</b> charakterystyki energetycznej:</h2>
+            <p>
+              Czy wiesz, że każdy budynek przeznaczony do sprzedaży, wynajmu lub oddania do
+              użytkowania musi posiadać ważne świadectwo charakterystyki energetycznej? Dotyczy to
+              zarówno nowych, jak i istniejących budynków.
+            </p>
+            <p>
+              Przygotowujemy certyfikaty energetyczne dla mieszkań, domów oraz lokali użytkowych.
+              Realizujemy również świadectwa dla nietypowych nieruchomości.
+            </p>
+            <p>
+              Świadectwo charakterystyki energetycznej jest wykonywane przez specjalistę z bogatym
+              doświadczeniem w dziedzinie oceny energetycznej budynków, potwierdzone wpisem nr
+              <strong>22255</strong> do wykazu osób uprawnionych przez Ministerstwo Rozwoju i
+              Technologii.
+            </p>
+            <p>Działamy sprawnie i terminowo, oferujemy usługi na najwyższym poziomie!</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================== POZOSTAŁA OFERTA =================== -->
+      <section class="blok" id="pozostala-oferta">
+        <div class="szerokosc blok__uklad">
+          <div class="blok__foto blok__foto--wysoka odslon">
+            <img
+              src="assets/obrazy/tlo-narada.jpg"
+              alt="Narada inżyniera i architekta nad dokumentacją projektową"
+              width="1800"
+              height="1200"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="blok__tresc">
+            <h2 class="tytul"><b>Pozostała</b> oferta:</h2>
+            <p>
+              Oferujemy szeroki zakres usług związanych z inwentaryzacjami, kosztorysowaniem,
+              przeglądami technicznymi, projektami rozbiórki oraz zmianami sposobu użytkowania
+              budynków. Dzięki naszej wiedzy i doświadczeniu jesteśmy w stanie wykonać poniższe
+              usługi na najwyższym poziomie.
+            </p>
+            <ul>
+              <li>
+                <strong>Inwentaryzacje</strong> specjalizujemy się w wykonywaniu inwentaryzacji,
+                czyli sporządzeniu dokumentacji technicznej przedstawiającej aktualny stan
+                istniejącego obiektu, konieczna przy projektach przebudowy czy generalnych
+                remontach.
+              </li>
+              <li>
+                <strong>Kosztorysowanie</strong> nasz zespół przygotowuje szczegółowy dokument,
+                który określa planowane koszty robót budowlanych związanych z realizacją inwestycji.
+                Niezbędny przy kontaktach z bankiem czy wykonawcami poszczególnych etapów
+                inwestycji.
+              </li>
+              <li>
+                <strong>Przeglądy techniczne</strong> dla zapewnienia utrzymania obiektów
+                budowlanych we właściwym stanie, obowiązujące przepisy nakazują poddawanie obiektów
+                budowlanych okresowym kontrolom stanu technicznego, wykonywanym przez odpowiednio
+                wykwalifikowane osoby. Przeprowadzamy profesjonalne przeglądy, identyfikując
+                ewentualne problemy i proponując skuteczne rozwiązania naprawcze.
+              </li>
+              <li>
+                <strong>Projekty rozbiórki i zmiany sposobu użytkowania budynków</strong> w tych
+                obszarach również świadczymy kompleksowe usługi. Dzięki naszemu doświadczeniu i
+                wiedzy dbamy o najwyższe standardy jakościowe i terminowość.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================== OBSZAR DZIAŁANIA =================== -->
+      <section class="blok blok--foto-prawo" id="obszar-dzialania">
+        <div class="szerokosc blok__uklad">
+          <div class="blok__foto blok__foto--mapa odslon">
+            <img
+              src="assets/obrazy/mapa-obszaru.png"
+              alt="Mapa obszaru działania: powiaty bolesławiecki, zgorzelecki, lubański, lwówecki i legnicki, z siedzibą w Nowogrodźcu"
+              width="904"
+              height="652"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="blok__tresc">
+            <h2 class="tytul"><b>Obszar</b> działania:</h2>
+            <p>
+              Działamy na terenie województwa dolnośląskiego, działalność naszej firmy w
+              szczególności obejmuje obszar następujących powiatów: bolesławieckiego, lubańskiego,
+              zgorzeleckiego, lwóweckiego i legnickiego. Zapraszamy mieszkańców oraz przedsiębiorców
+              z wymienionych terenów do skorzystania z naszych usług i doświadczenia. Jesteśmy
+              gotowi sprostać Państwa oczekiwaniom i wesprzeć w realizacji projektów.
+            </p>
+            <p>
+              Cały czas się rozwijamy i poszerzamy obszar działalności, zapewniając kompleksowe i
+              spersonalizowane podejście do każdego zlecenia. Jeśli Wasza działka nie znajduje się w
+              zaznaczonym obszarze, mimo wszystko skontaktujcie się z nami!
+            </p>
+            <p style="margin-top: 24px">
+              <a class="przycisk" href="wybrane-miasta/index.html">Wybrane miasta</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================== OPINIE =================== -->
+      <section class="blok" id="opinie">
+        <div class="szerokosc blok__uklad">
+          <div class="blok__foto odslon">
+            <img
+              src="assets/obrazy/sekcja-opinie.jpg"
+              alt="Dom jednorodzinny w konstrukcji szkieletowej w trakcie budowy"
+              width="1800"
+              height="1200"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="blok__tresc">
+            <h2 class="tytul"><b>Opinie</b> naszych klientów:</h2>
+
+            <div class="opinie-podsumowanie">
+              <strong>Opinie w Google</strong>
+              <span class="gwiazdki" aria-label="Ocena pięć na pięć">
+                <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M239.2,97.29a16,16,0,0,0-13.81-11L166,81.17,142.72,25.81h0a15.95,15.95,0,0,0-29.44,0L90.07,81.17,30.61,86.32a16,16,0,0,0-9.11,28.06L66.61,153.8,53.09,212.34a16,16,0,0,0,23.84,17.34l51-31,51.11,31a16,16,0,0,0,23.84-17.34l-13.51-58.6,45.1-39.36A16,16,0,0,0,239.2,97.29Z"/></svg>
+                <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M239.2,97.29a16,16,0,0,0-13.81-11L166,81.17,142.72,25.81h0a15.95,15.95,0,0,0-29.44,0L90.07,81.17,30.61,86.32a16,16,0,0,0-9.11,28.06L66.61,153.8,53.09,212.34a16,16,0,0,0,23.84,17.34l51-31,51.11,31a16,16,0,0,0,23.84-17.34l-13.51-58.6,45.1-39.36A16,16,0,0,0,239.2,97.29Z"/></svg>
+                <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M239.2,97.29a16,16,0,0,0-13.81-11L166,81.17,142.72,25.81h0a15.95,15.95,0,0,0-29.44,0L90.07,81.17,30.61,86.32a16,16,0,0,0-9.11,28.06L66.61,153.8,53.09,212.34a16,16,0,0,0,23.84,17.34l51-31,51.11,31a16,16,0,0,0,23.84-17.34l-13.51-58.6,45.1-39.36A16,16,0,0,0,239.2,97.29Z"/></svg>
+                <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M239.2,97.29a16,16,0,0,0-13.81-11L166,81.17,142.72,25.81h0a15.95,15.95,0,0,0-29.44,0L90.07,81.17,30.61,86.32a16,16,0,0,0-9.11,28.06L66.61,153.8,53.09,212.34a16,16,0,0,0,23.84,17.34l51-31,51.11,31a16,16,0,0,0,23.84-17.34l-13.51-58.6,45.1-39.36A16,16,0,0,0,239.2,97.29Z"/></svg>
+                <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M239.2,97.29a16,16,0,0,0-13.81-11L166,81.17,142.72,25.81h0a15.95,15.95,0,0,0-29.44,0L90.07,81.17,30.61,86.32a16,16,0,0,0-9.11,28.06L66.61,153.8,53.09,212.34a16,16,0,0,0,23.84,17.34l51-31,51.11,31a16,16,0,0,0,23.84-17.34l-13.51-58.6,45.1-39.36A16,16,0,0,0,239.2,97.29Z"/></svg>
+              </span>
+            </div>
+
+            <div class="opinie">
+              <article class="opinia">
+                <div class="opinia__gora">
+                  <span class="opinia__autor">Tomasz Cichoński</span>
+                  <span class="opinia__data">16.03.2024</span>
+                </div>
+                <p>
+                  Biuro projektowe Andrzeja Jonika to prawdziwa perełka w świecie projektowania! Ich
+                  zespół nie tylko wykazuje się ogromną kreatywnością i profesjonalizmem, ale także
+                  dba o indywidualne potrzeby klientów. Gorąco polecam!
+                </p>
+              </article>
+
+              <article class="opinia">
+                <div class="opinia__gora">
+                  <span class="opinia__autor">Ireneusz Kot</span>
+                  <span class="opinia__data">09.03.2024</span>
+                </div>
+                <p>
+                  Rzeczowe i fachowe prowadzenie wszelkich spraw budowlanych. Polecamy osobom, które
+                  szukają miejsca, gdzie od A do Z zostaną poprowadzone we wszystkich formalnościach
+                  przy rozpoczęciu przygody z budowaniem pierwszego domu. Stały kontakt i
+                  informowanie o postępach.
+                </p>
+              </article>
+
+              <article class="opinia">
+                <div class="opinia__gora">
+                  <span class="opinia__autor">Ewa Chapska</span>
+                  <span class="opinia__data">08.03.2024</span>
+                </div>
+                <p>
+                  Serdecznie polecam. Szybko i z zaangażowaniem załatwiona sprawa związana z budową.
+                  Bardzo dziękuję za profesjonalną obsługę.
+                </p>
+              </article>
+
+              <article class="opinia">
+                <div class="opinia__gora">
+                  <span class="opinia__autor">Mateusz Olszowy</span>
+                  <span class="opinia__data">24.02.2024</span>
+                </div>
+                <p>Polecam! Indywidualne podejście do potrzeb klienta, wszystko czego mogliśmy oczekiwać.</p>
+              </article>
+
+              <article class="opinia">
+                <div class="opinia__gora">
+                  <span class="opinia__autor">Grzegorz Adamczuk</span>
+                  <span class="opinia__data">14.02.2024</span>
+                </div>
+                <p>
+                  Bardzo dziękuję za profesjonalną obsługę w biurze projektowym. Zespół był
+                  niezwykle pomocny i kompetentny, a efekty ich pracy przerosły moje oczekiwania.
+                </p>
+              </article>
+
+              <article class="opinia">
+                <div class="opinia__gora">
+                  <span class="opinia__autor">Dagmara Wróblewska</span>
+                  <span class="opinia__data">14.02.2024</span>
+                </div>
+                <p>
+                  Jestem zadowolona ze współpracy z biurem projektowym i z całą pewnością poleciłabym
+                  współpracę z tym biurem.
+                </p>
+              </article>
+
+              <article class="opinia">
+                <div class="opinia__gora">
+                  <span class="opinia__autor">Joanna Walęga</span>
+                  <span class="opinia__data">12.01.2024</span>
+                </div>
+                <p>
+                  Miła oraz profesjonalna obsługa. Wszystkie formalności związane z uzyskaniem
+                  pozwolenia na budowę zostały załatwione szybko i bezproblemowo. Polecamy w 100%.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================== REALIZACJE =================== -->
+      <section class="blok">
+        <div class="szerokosc">
+          <h2 class="tytul"><b>Nasze</b> realizacje:</h2>
+
+          <div class="galerie">
+            <article class="galeria odslon">
+              <img src="assets/obrazy/galeria-murowane.jpg" alt="Budowa domu w technologii murowanej" width="800" height="600" loading="lazy" />
+              <h3>Nadzór budowy, konstrukcje murowane</h3>
+              <a class="galeria__link" href="realizacje/nadzor-budowy-konstrukcje-murowane/index.html">Zobacz galerię</a>
+            </article>
+
+            <article class="galeria odslon">
+              <img src="assets/obrazy/galeria-szkieletowe.jpg" alt="Budowa domu w konstrukcji szkieletowej" width="800" height="600" loading="lazy" />
+              <h3>Nadzór budowy, konstrukcje szkieletowe</h3>
+              <a class="galeria__link" href="realizacje/nadzor-budowy-konstrukcje-szkieletowe/index.html">Zobacz galerię</a>
+            </article>
+
+            <article class="galeria odslon">
+              <img src="assets/obrazy/galeria-indywidualne.jpg" alt="Rysunek elewacji z projektu indywidualnego" width="800" height="600" loading="lazy" />
+              <h3>Projekty indywidualne</h3>
+              <a class="galeria__link" href="realizacje/projekty-indywidualne/index.html">Zobacz galerię</a>
+            </article>
+
+            <article class="galeria odslon">
+              <img src="assets/obrazy/galeria-adaptacje.jpg" alt="Przekrój z dokumentacji adaptacyjnej" width="800" height="600" loading="lazy" />
+              <h3>Adaptacje projektów powtarzalnych</h3>
+              <a class="galeria__link" href="realizacje/adaptacje-projektow-powtarzalnych/index.html">Zobacz galerię</a>
+            </article>
+
+            <article class="galeria odslon">
+              <img src="assets/obrazy/galeria-wnetrza.jpg" alt="Wizualizacja wnętrza domu jednorodzinnego" width="800" height="600" loading="lazy" />
+              <h3>Aranżacje wnętrz, wizualizacje</h3>
+              <a class="galeria__link" href="realizacje/aranzacje-wnetrz-wizualizacje/index.html">Zobacz galerię</a>
+            </article>
+          </div>
+
+          <p style="margin-top: 32px">
+            <a class="przycisk przycisk--obrys" href="realizacje/index.html">Zobacz więcej</a>
+          </p>
+        </div>
+      </section>
+
+      <!-- =================== KONTAKT =================== -->
+      <section class="blok" id="kontakt">
+        <div class="szerokosc blok__uklad">
+          <div class="blok__foto odslon">
+            <img
+              src="assets/obrazy/sekcja-kontakt.jpg"
+              alt="Uścisk dłoni po podpisaniu umowy na wykonanie projektu"
+              width="1800"
+              height="1202"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="blok__tresc">
+            <h2 class="tytul"><b>Zapraszamy</b> do kontaktu:</h2>
+
+            <div class="kontakt-dane">
+              <a href="tel:+48510211524">
+                <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46Z"/></svg>
+                Tel: +48 510 211 524
+              </a>
+              <a href="mailto:jonik.architektura@gmail.com">
+                <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></svg>
+                jonik.architektura@gmail.com
+              </a>
+            </div>
+
+            <form class="formularz" data-formularz novalidate>
+              <div class="formularz__para">
+                <div>
+                  <label for="pole-imie">Imię:</label>
+                  <input id="pole-imie" name="imie" type="text" autocomplete="given-name" required />
+                  <span class="formularz__blad" data-blad="imie" hidden></span>
+                </div>
+                <div>
+                  <label for="pole-nazwisko">Nazwisko:</label>
+                  <input id="pole-nazwisko" name="nazwisko" type="text" autocomplete="family-name" />
+                </div>
+              </div>
+
+              <div class="formularz__para">
+                <div>
+                  <label for="pole-telefon">Telefon:</label>
+                  <input id="pole-telefon" name="telefon" type="tel" autocomplete="tel" />
+                </div>
+                <div>
+                  <label for="pole-email">E-mail:</label>
+                  <input id="pole-email" name="email" type="email" autocomplete="email" required />
+                  <span class="formularz__blad" data-blad="email" hidden></span>
+                </div>
+              </div>
+
+              <div>
+                <label for="pole-wiadomosc">Wiadomość:</label>
+                <textarea id="pole-wiadomosc" name="wiadomosc" required></textarea>
+                <span class="formularz__blad" data-blad="wiadomosc" hidden></span>
+              </div>
+
+              <label class="formularz__zgoda">
+                <input type="checkbox" name="zgoda" required />
+                <span>
+                  Wyrażam zgodę na kontakt zgodny z
+                  <a href="polityka-prywatnosci/index.html">Polityką prywatności</a>.
+                </span>
+              </label>
+              <span class="formularz__blad" data-blad="zgoda" hidden></span>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+                <button class="przycisk" type="submit" data-wyslij>Wyślij wiadomość</button>
+                <p class="formularz__status" data-status role="status" aria-live="polite"></p>
+              </div>
+            </form>
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="stopka">
+    <footer class="stopka-klon">
       <div class="szerokosc">
-        <div class="stopka__uklad">
-          <div>
-            <h2>Jonik Architektura</h2>
-            <p style="margin: 0 0 10px">projektowanie | adaptacje | nadzór budowy</p>
-            <ul>
-              <li>Nowogrodziec, powiat bolesławiecki</li>
-              <li><a href="tel:+48510211524">+48 510 211 524</a></li>
-              <li><a href="mailto:jonik.architektura@gmail.com">jonik.architektura@gmail.com</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <h2>Wybrane miasta</h2>
-            <ul>
-              <li><a href="biuro-projektowe-boleslawiec/">Biuro projektowe Bolesławiec</a></li>
-              <li><a href="biuro-projektowe-zgorzelec/">Biuro projektowe Zgorzelec</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <h2>Serwis</h2>
-            <ul>
-              <li><a href="https://jonik-architektura.pl/">Strona główna</a></li>
-              <li><a href="https://jonik-architektura.pl/#obszar-dzialania">Obszar działania</a></li>
-              <li><a href="https://jonik-architektura.pl/realizacje/">Realizacje</a></li>
-              <li><a href="https://jonik-architektura.pl/polityka-prywatnosci/">Polityka prywatności</a></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="stopka__dol">
-          <p style="margin: 0">Copyright &copy; 2026r. Jonik Architektura</p>
-          <p style="margin: 0">Obsługujemy powiaty bolesławiecki, zgorzelecki, lubański, lwówecki i legnicki</p>
-        </div>
+        Copyright &copy; 2026r. Jonik Architektura |
+        <a href="polityka-prywatnosci/index.html">Polityka Prywatności</a>
       </div>
     </footer>
 
     <script src="assets/skrypt.js" defer></script>
+    <script src="assets/klon.js" defer></script>
   </body>
 </html>
