@@ -1,0 +1,998 @@
+@charset "UTF-8";
+
+/*
+  Jonik Architektura - podstrony miejskie.
+
+  Arkusz odtwarza język wizualny strony jonik-architektura.pl, odczytany
+  z jej rzeczywistych stylów obliczonych, a nie z domysłów:
+
+    akcent          #278DA6   (ten sam petrol co w logo)
+    nagłówki        Jost 25px waga 300, WERSALIKI, dwukropek na końcu,
+                    pierwsze słowo w petrolu wagi 500
+    treść           Poppins 300, 16px/24px, justowana, #54595F
+    menu            Jost 16px, #212121
+    tło strony      białe
+
+  Czcionki są hostowane lokalnie (katalog assets/fonts), więc strona nie
+  odpytuje serwerów Google i działa też bez połączenia z nimi.
+*/
+
+/* ---------------------------------------------------------------- */
+/* Czcionki                                                          */
+/* ---------------------------------------------------------------- */
+
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('fonts/jost-latin-300-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('fonts/jost-latin-ext-300-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/jost-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/jost-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('fonts/jost-latin-500-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('fonts/jost-latin-ext-500-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('fonts/jost-latin-600-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('fonts/jost-latin-ext-600-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('fonts/poppins-latin-300-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('fonts/poppins-latin-ext-300-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/poppins-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/poppins-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('fonts/poppins-latin-500-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('fonts/poppins-latin-ext-500-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ---------------------------------------------------------------- */
+/* Zmienne                                                           */
+/* ---------------------------------------------------------------- */
+
+:root {
+  /*
+    Akcent marki występuje w dwóch odcieniach i jest to celowe.
+
+    --petrol to oryginalny kolor ze strony źródłowej. Na bieli daje kontrast
+    3.86:1, co wystarcza dla dużego tekstu (próg 3:1), czyli dla nagłówków
+    25px i większych oraz dla elementów dekoracyjnych. Tam zostaje bez zmian,
+    bo to sygnatura wizualna firmy.
+
+    --petrol-ciemny (5.9:1 na bieli) obsługuje wszystko, co jest małym
+    tekstem: odnośniki, podpisy, wypełnienia przycisków i pasek kontaktu.
+    Bez tego rozróżnienia strona nie spełniałaby WCAG AA.
+  */
+  --petrol: #278da6;
+  --petrol-ciemny: #1d6d81;
+  --petrol-najciemniejszy: #155260;
+  --czern: #000000;
+  --czern-menu: #212121;
+  --tekst: #54595f;
+  --tekst-jasny: #7a7a7a;
+  --linia: #e3e5e6;
+  --tlo: #ffffff;
+  --tlo-szare: #f6f7f7;
+
+  --szerokosc: 1200px;
+  --naglowek-wys: 96px;
+}
+
+/* ---------------------------------------------------------------- */
+/* Podstawy                                                          */
+/* ---------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--tlo);
+  color: var(--tekst);
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--petrol-ciemny);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--czern);
+}
+
+:focus-visible {
+  outline: 2px solid var(--petrol);
+  outline-offset: 3px;
+}
+
+.szerokosc {
+  width: 100%;
+  max-width: var(--szerokosc);
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+@media (min-width: 768px) {
+  .szerokosc {
+    padding-inline: 32px;
+  }
+}
+
+.pomin {
+  position: absolute;
+  left: -9999px;
+}
+
+.pomin:focus {
+  left: 16px;
+  top: 16px;
+  z-index: 200;
+  background: var(--petrol);
+  color: #fff;
+  padding: 12px 18px;
+  font-family: 'Jost', sans-serif;
+}
+
+/* ---------------------------------------------------------------- */
+/* Nagłówek strony                                                   */
+/* ---------------------------------------------------------------- */
+
+.naglowek {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: #fff;
+  border-bottom: 1px solid var(--linia);
+}
+
+.naglowek__pas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: var(--naglowek-wys);
+}
+
+.marka {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+/* Sam znak graficzny. Pełne logo zawiera już napis, a obok stoi wersalikowy
+   wordmark, więc nazwa dublowałaby się i obie wersje byłyby nieczytelne. */
+.marka img {
+  height: 40px;
+  width: auto;
+}
+
+.marka__nazwa {
+  font-family: 'Jost', sans-serif;
+  font-size: 19px;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: var(--czern-menu);
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.marka__nazwa b {
+  font-weight: 600;
+}
+
+/* Menu: Jost 16, kolor #212121, podkreślenie petrolem przy najechaniu */
+.menu {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .menu {
+    display: block;
+  }
+}
+
+.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.menu a {
+  display: block;
+  padding: 10px 14px;
+  font-family: 'Jost', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--czern-menu);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+
+.menu a:hover {
+  color: var(--petrol-ciemny);
+  border-bottom-color: var(--petrol);
+}
+
+.menu a[aria-current='page'] {
+  color: var(--petrol-ciemny);
+  border-bottom-color: var(--petrol);
+}
+
+/* Przycisk menu na telefonie */
+.menu-przycisk {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 1px solid var(--linia);
+  padding: 10px 14px;
+  font-family: 'Jost', sans-serif;
+  font-size: 15px;
+  color: var(--czern-menu);
+  cursor: pointer;
+}
+
+@media (min-width: 1024px) {
+  .menu-przycisk {
+    display: none;
+  }
+}
+
+.menu-mobilne {
+  border-top: 1px solid var(--linia);
+  background: #fff;
+}
+
+.menu-mobilne[hidden] {
+  display: none;
+}
+
+.menu-mobilne ul {
+  list-style: none;
+  margin: 0;
+  padding: 8px 0 20px;
+}
+
+.menu-mobilne a {
+  display: block;
+  padding: 14px 0;
+  font-family: 'Jost', sans-serif;
+  font-size: 17px;
+  color: var(--czern-menu);
+  text-decoration: none;
+  border-bottom: 1px solid var(--linia);
+}
+
+/* ---------------------------------------------------------------- */
+/* Nagłówki sekcji: sygnatura wizualna marki                         */
+/* ---------------------------------------------------------------- */
+
+/*
+  Wzór przeniesiony ze strony źródłowej co do joty:
+  pierwsze słowo w petrolu wagi 500, reszta czarna wagi 300, wersaliki,
+  dwukropek na końcu. To jest znak rozpoznawczy tej marki i dlatego
+  na tych stronach nie ma żadnych dodatkowych etykietek nad nagłówkami.
+*/
+.tytul {
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  font-size: 25px;
+  line-height: 1.15;
+  color: var(--czern);
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.tytul b {
+  color: var(--petrol);
+  font-weight: 500;
+}
+
+.tytul--duzy {
+  font-size: 32px;
+}
+
+@media (min-width: 768px) {
+  .tytul--duzy {
+    font-size: 44px;
+  }
+}
+
+.tytul--jasny,
+.tytul--jasny b {
+  color: #fff;
+}
+
+.tytul--jasny b {
+  color: #7fd4e8;
+}
+
+h3.podtytul {
+  font-family: 'Jost', sans-serif;
+  font-weight: 400;
+  font-size: 20px;
+  color: var(--czern);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin: 0 0 12px;
+}
+
+/* ---------------------------------------------------------------- */
+/* Treść                                                             */
+/* ---------------------------------------------------------------- */
+
+.tresc p,
+.tresc li {
+  text-align: justify;
+  hyphens: auto;
+  color: var(--tekst);
+  font-weight: 300;
+  margin: 0 0 18px;
+}
+
+.tresc p:last-child {
+  margin-bottom: 0;
+}
+
+.tresc strong {
+  font-weight: 500;
+  color: var(--czern);
+}
+
+.tresc ul {
+  padding-left: 20px;
+  margin: 0 0 18px;
+}
+
+.tresc li {
+  margin-bottom: 8px;
+}
+
+.sekcja {
+  padding-block: 56px;
+}
+
+@media (min-width: 768px) {
+  .sekcja {
+    padding-block: 80px;
+  }
+}
+
+.sekcja--szara {
+  background: var(--tlo-szare);
+}
+
+.sekcja--waska .tresc {
+  max-width: 760px;
+}
+
+/* ---------------------------------------------------------------- */
+/* Baner z fotografią                                                */
+/* ---------------------------------------------------------------- */
+
+.baner {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 340px;
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+}
+
+@media (min-width: 768px) {
+  .baner {
+    min-height: 420px;
+  }
+}
+
+/* Przyciemnienie zdjęcia. Bez niego biały tekst na fotografii
+   nie spełniałby wymagań kontrastu. */
+.baner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.62) 45%, rgba(0, 0, 0, 0.3) 100%);
+}
+
+.baner__tresc {
+  position: relative;
+  padding-block: 40px 44px;
+  max-width: 720px;
+}
+
+.baner__wstep {
+  margin: 18px 0 0;
+  color: #e9ecec;
+  font-size: 17px;
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+.okruchy {
+  position: relative;
+  font-family: 'Jost', sans-serif;
+  font-size: 14px;
+  color: #c9d2d4;
+  margin-bottom: 14px;
+}
+
+.okruchy a {
+  color: #c9d2d4;
+  text-decoration: none;
+}
+
+.okruchy a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.okruchy span {
+  padding-inline: 6px;
+  opacity: 0.55;
+}
+
+/* ---------------------------------------------------------------- */
+/* Układ dwukolumnowy                                                */
+/* ---------------------------------------------------------------- */
+
+.kolumny {
+  display: grid;
+  gap: 40px;
+}
+
+@media (min-width: 900px) {
+  .kolumny {
+    grid-template-columns: 1fr 360px;
+    gap: 56px;
+    align-items: start;
+  }
+  .kolumny--odwrotnie {
+    grid-template-columns: 420px 1fr;
+  }
+
+  /* Mapa obszaru to najkonkretniejsza treść na stronie zbiorczej,
+     więc dostaje więcej miejsca niż towarzyszący jej tekst. */
+  .kolumny--mapa {
+    grid-template-columns: 1.25fr 1fr;
+    align-items: center;
+  }
+}
+
+.kolumny--mapa img {
+  width: 100%;
+}
+
+.panel {
+  border: 1px solid var(--linia);
+  padding: 28px 24px;
+  background: #fff;
+}
+
+.panel--akcent {
+  border-top: 3px solid var(--petrol);
+}
+
+@media (min-width: 900px) {
+  .panel--przyklejony {
+    position: sticky;
+    top: calc(var(--naglowek-wys) + 24px);
+  }
+}
+
+.lista-zalet {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lista-zalet li {
+  position: relative;
+  padding-left: 26px;
+  margin-bottom: 14px;
+  font-size: 15px;
+  line-height: 1.55;
+  text-align: left;
+}
+
+/* Znacznik listy rysowany jednym kreskowym „ptaszkiem", bez biblioteki ikon */
+.lista-zalet li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 6px;
+  width: 11px;
+  height: 6px;
+  border-left: 2px solid var(--petrol);
+  border-bottom: 2px solid var(--petrol);
+  transform: rotate(-45deg);
+}
+
+/* ---------------------------------------------------------------- */
+/* Przyciski                                                         */
+/* ---------------------------------------------------------------- */
+
+.przycisk {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: 'Jost', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  padding: 14px 26px;
+  border: 1px solid var(--petrol-ciemny);
+  background: var(--petrol-ciemny);
+  color: #fff;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+
+.przycisk:hover {
+  background: var(--petrol-najciemniejszy);
+  border-color: var(--petrol-najciemniejszy);
+  color: #fff;
+}
+
+.przycisk--obrys {
+  background: transparent;
+  color: var(--czern);
+  border-color: #b9c0c2;
+}
+
+.przycisk--obrys:hover {
+  background: transparent;
+  border-color: var(--czern);
+  color: var(--czern);
+}
+
+.przycisk--jasny {
+  background: #fff;
+  border-color: #fff;
+  color: var(--czern);
+}
+
+.przycisk--jasny:hover {
+  background: #e9ecec;
+  border-color: #e9ecec;
+  color: var(--czern);
+}
+
+.przycisk--pelny {
+  width: 100%;
+}
+
+.przyciski {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+/* ---------------------------------------------------------------- */
+/* Kafle miast                                                       */
+/* ---------------------------------------------------------------- */
+
+.miasta {
+  display: grid;
+  gap: 24px;
+  margin-top: 40px;
+}
+
+@media (min-width: 700px) {
+  .miasta {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.miasto {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--linia);
+  background: #fff;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.miasto:hover {
+  border-color: var(--petrol);
+  box-shadow: 0 12px 28px -18px rgba(0, 0, 0, 0.45);
+}
+
+.miasto__foto {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  width: 100%;
+}
+
+.miasto__tresc {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.miasto__nazwa {
+  font-family: 'Jost', sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--czern);
+  margin: 0 0 4px;
+  letter-spacing: 0.02em;
+}
+
+.miasto__powiat {
+  font-family: 'Jost', sans-serif;
+  font-size: 14px;
+  color: var(--petrol-ciemny);
+  margin: 0 0 14px;
+}
+
+.miasto__opis {
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0 0 20px;
+  text-align: left;
+}
+
+.miasto__link {
+  margin-top: auto;
+  font-family: 'Jost', sans-serif;
+  font-size: 15px;
+  color: var(--petrol-ciemny);
+  text-decoration: none;
+}
+
+.miasto__link::after {
+  content: ' \203A';
+  font-size: 18px;
+}
+
+.miasto a.miasto__link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* Miejscowości bez własnej podstrony: zwykła lista, nie martwe kafle */
+.gminy {
+  display: grid;
+  gap: 28px;
+  margin-top: 36px;
+}
+
+@media (min-width: 700px) {
+  .gminy {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1000px) {
+  .gminy {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.gmina h3 {
+  font-family: 'Jost', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--czern);
+  margin: 0 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--petrol);
+}
+
+.gmina p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+  text-align: left;
+}
+
+/* ---------------------------------------------------------------- */
+/* Pytania i odpowiedzi                                              */
+/* ---------------------------------------------------------------- */
+
+.pytania {
+  max-width: 820px;
+  margin-top: 36px;
+  border-top: 1px solid var(--linia);
+}
+
+.pytanie {
+  border-bottom: 1px solid var(--linia);
+}
+
+.pytanie summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 20px 44px 20px 0;
+  position: relative;
+  font-family: 'Jost', sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--czern);
+}
+
+.pytanie summary::-webkit-details-marker {
+  display: none;
+}
+
+.pytanie summary::after {
+  content: '';
+  position: absolute;
+  right: 10px;
+  top: 27px;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid var(--petrol);
+  border-bottom: 2px solid var(--petrol);
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.pytanie[open] summary::after {
+  transform: rotate(-135deg);
+  top: 31px;
+}
+
+.pytanie p {
+  margin: 0;
+  padding: 0 0 22px;
+  font-size: 15.5px;
+  line-height: 1.7;
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* ---------------------------------------------------------------- */
+/* Pasek kontaktu                                                    */
+/* ---------------------------------------------------------------- */
+
+.pasek-kontakt {
+  background: var(--petrol-ciemny);
+  color: #fff;
+  padding-block: 44px;
+}
+
+.pasek-kontakt__uklad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pasek-kontakt .tytul,
+.pasek-kontakt .tytul b {
+  color: #fff;
+}
+
+.pasek-kontakt p {
+  margin: 12px 0 0;
+  max-width: 56ch;
+  color: #f2fafc;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* ---------------------------------------------------------------- */
+/* Stopka                                                            */
+/* ---------------------------------------------------------------- */
+
+.stopka {
+  background: #1b1e1f;
+  color: #b9c0c2;
+  padding-block: 48px 32px;
+  font-size: 15px;
+}
+
+.stopka a {
+  color: #e3e5e6;
+  text-decoration: none;
+}
+
+.stopka a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.stopka__uklad {
+  display: grid;
+  gap: 32px;
+}
+
+@media (min-width: 760px) {
+  .stopka__uklad {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+}
+
+.stopka h2 {
+  font-family: 'Jost', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #fff;
+  margin: 0 0 14px;
+}
+
+.stopka ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.stopka li {
+  margin-bottom: 9px;
+}
+
+.stopka__dol {
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid #333839;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #8f9698;
+}
+
+/* Odsłanianie przy przewijaniu. Delikatne, bo strona źródłowa
+   jest statyczna i mocny ruch byłby tu obcym ciałem. */
+.odslon {
+  opacity: 1;
+}
+
+html.js .odslon {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+html.js .odslon.widoczny {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .odslon {
+    opacity: 1;
+    transform: none;
+  }
+}

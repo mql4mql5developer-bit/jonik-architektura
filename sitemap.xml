@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Adresy zakładają docelowe umieszczenie podstron pod jonik-architektura.pl.
+  Jeśli strony będą stać pod adresem github.io, trzeba podmienić domenę
+  w tym pliku oraz w znacznikach canonical wewnątrz plików HTML.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://jonik-architektura.pl/wybrane-miasta/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jonik-architektura.pl/wybrane-miasta/biuro-projektowe-boleslawiec/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://jonik-architektura.pl/wybrane-miasta/biuro-projektowe-zgorzelec/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+</urlset>

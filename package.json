@@ -1,0 +1,13 @@
+{
+  "name": "jonik-wybrane-miasta",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "node serwer.mjs 4400"
+  },
+  "type": "module",
+  "dependencies": {
+    "@fontsource/jost": "^5.3.0",
+    "@fontsource/poppins": "^5.3.0"
+  },
+  "private": true
+}
