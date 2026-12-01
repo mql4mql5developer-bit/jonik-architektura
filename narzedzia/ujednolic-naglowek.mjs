@@ -37,6 +37,6 @@ for await (const plik of strony('.')) {
     console.log(`${plik.padEnd(60)} POMINIĘTO: brak nagłówka`);
     continue;
   }
-  await fs.writeFile(sciezka, html.replace(wzor, () => naglowek(g, aktywna)));
+  await fs.writeFile(sciezka, html.replace(wzor, () => naglowek(g, aktywna, plik.split(path.sep).join('/'))));
   console.log(`${plik.padEnd(60)} OK (${aktywna ?? 'brak podświetlenia'})`);
 }

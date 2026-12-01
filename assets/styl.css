@@ -482,6 +482,7 @@ a:hover {
 .menu-mobilne__rozwin:hover,
 .menu-mobilne__rozwin:focus-visible,
 .menu-mobilne a[aria-current='page'],
+.menu-mobilne__rozwin[aria-current='page'],
 .menu-mobilne__rozwin[aria-expanded='true'] {
   background: var(--petrol);
   color: #fff;

@@ -155,11 +155,12 @@
 }
 
 /* Wymiary z oryginału: Jost 16px wersalikami, 13px góra i dół, 20px po bokach.
-   Poniżej 1440px odstępy i czcionka są mniejsze, bo mamy o jedną pozycję
-   więcej (Wybrane miasta) i inaczej menu nie zmieściłoby się w jednym wierszu. */
+   Odstępy i czcionka są nieco mniejsze, bo mamy o jedną pozycję więcej
+   (Wybrane miasta, z własną listą) i inaczej menu nie zmieściłoby się
+   w jednym wierszu. */
 .menu-klon a {
   display: block;
-  padding: 13px 8px;
+  padding: 13px 7px;
   font-family: 'Jost', sans-serif;
   font-size: 14px;
   font-weight: 400;
@@ -181,7 +182,7 @@
 
 @media (min-width: 1440px) {
   .menu-klon a {
-    padding-inline: 20px;
+    padding-inline: 18px;
   }
 }
 
@@ -247,7 +248,7 @@
 .rozwijacz::after {
   content: '';
   display: inline-block;
-  margin-left: 12px;
+  margin-left: 8px;
   vertical-align: 3px;
   border-left: 5px solid transparent;
   border-right: 5px solid transparent;
