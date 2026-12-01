@@ -388,3 +388,54 @@
   font-size: 14px;
   color: var(--tekst);
 }
+
+/* ----------------------- dane galerii ---------------------------- */
+
+.wybor-galerii {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.wybor-galerii .pole--wybor {
+  margin-bottom: 0;
+  flex: 1 1 260px;
+}
+
+.nowa-galeria,
+.dane-galerii {
+  border: 1px solid var(--linia);
+  background: #fff;
+  padding: 18px 20px;
+  margin-bottom: 22px;
+}
+
+.nowa-galeria[hidden] {
+  display: none;
+}
+
+.nowa-galeria .panel-akcje {
+  margin-top: 12px;
+}
+
+.dane-galerii {
+  display: grid;
+  gap: 16px;
+}
+
+.pole--opis {
+  resize: vertical;
+  min-height: 74px;
+  line-height: 1.55;
+}
+
+.podglad-naglowka b {
+  color: var(--petrol);
+  font-weight: 500;
+}
+
+.dane-galerii[hidden] {
+  display: none;
+}

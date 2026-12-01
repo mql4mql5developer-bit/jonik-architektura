@@ -137,12 +137,46 @@
             <section data-sekcja="galerie">
               <h2 class="tytul"><b>Galerie</b> realizacji:</h2>
               <p class="panel-wstep">
-                Zdjęcia w kolejności, w jakiej pojawiają się na stronie galerii. Okładka trafia na
-                kafel w Realizacjach i na stronę główną.
+                Każda galeria ma własną stronę w Realizacjach i kafel na stronie głównej. Zdjęcia
+                są w kolejności, w jakiej pojawiają się na stronie galerii, a okładka trafia na kafle.
               </p>
 
-              <label class="etykieta" for="kategoria">Kategoria</label>
-              <select class="pole pole--wybor" id="kategoria" data-wybor-kategorii></select>
+              <label class="etykieta" for="kategoria">Galeria</label>
+              <div class="wybor-galerii">
+                <select class="pole pole--wybor" id="kategoria" data-wybor-kategorii></select>
+                <button type="button" class="mini" data-nowa-galeria aria-expanded="false" aria-controls="nowa-galeria">+ Nowa galeria</button>
+                <button type="button" class="mini mini--groźna" data-usun-galerie>Usuń galerię</button>
+              </div>
+
+              <form class="nowa-galeria" id="nowa-galeria" data-formularz-nowej hidden>
+                <label class="etykieta" for="nowa-nazwa">Nazwa nowej galerii</label>
+                <input class="pole" id="nowa-nazwa" name="nazwa" maxlength="80" required
+                  placeholder="np. Domy szkieletowe, wykończenia" />
+                <p class="podpowiedz">
+                  Część do przecinka (albo pierwsze słowo) będzie w nagłówku na niebiesko.
+                  Z nazwy powstaje też adres strony.
+                </p>
+                <div class="panel-akcje">
+                  <button type="submit" class="mini">Utwórz galerię</button>
+                  <button type="button" class="mini" data-anuluj-nowa>Anuluj</button>
+                </div>
+                <p class="blad" data-blad-nowej hidden></p>
+              </form>
+
+              <div class="dane-galerii" data-dane-galerii>
+                <div>
+                  <label class="etykieta" for="galeria-nazwa">Nazwa galerii</label>
+                  <input class="pole" id="galeria-nazwa" data-galeria-nazwa maxlength="80" />
+                  <p class="podpowiedz" data-podglad-naglowka></p>
+                </div>
+                <div>
+                  <label class="etykieta" for="galeria-opis">Opis galerii</label>
+                  <textarea class="pole pole--opis" id="galeria-opis" data-galeria-opis rows="3" maxlength="300"
+                    placeholder="Jedno, dwa zdania pod nazwą galerii"></textarea>
+                  <p class="podpowiedz">Widoczny na kaflu w Realizacjach i na stronie galerii, trafia też do opisu dla Google.</p>
+                </div>
+                <p class="podpowiedz" data-adres-galerii></p>
+              </div>
 
               <div class="panel-lista" data-edytor-galerii></div>
 

@@ -1,13 +1,15 @@
 /*
-  Panel administratora: zarządzanie zdjęciami w galeriach realizacji
-  oraz w nazwanych miejscach na stronie głównej i podstronach miejskich.
+  Panel administratora: galerie realizacji (zakładanie, usuwanie, nazwy,
+  opisy, zdjęcia) oraz zdjęcia w nazwanych miejscach na stronie głównej
+  i podstronach miejskich.
 
   Zasada działania: źródłem prawdy są pliki w katalogu dane/. Po każdej
-  zmianie panel dodatkowo podmienia odpowiedni fragment gotowego HTML,
-  dzięki czemu strona pozostaje statyczna i widoczna dla wyszukiwarek,
-  a serwer nie musi niczego generować. Treść pisana ręcznie nie jest
-  ruszana: panel wchodzi tylko między znaczniki i w atrybuty oznaczonych
-  zdjęć.
+  zmianie panel dodatkowo aktualizuje gotowy HTML, dzięki czemu strona
+  pozostaje statyczna i widoczna dla wyszukiwarek, a serwer nie musi
+  niczego generować. Strony w realizacje/ panel buduje w całości z szablonów
+  (assets/szablony/realizacje.js, wspólnych z generatorem). W pozostałych
+  plikach treść pisana ręcznie nie jest ruszana: panel wchodzi tylko między
+  znaczniki i w atrybuty oznaczonych zdjęć.
 */
 import {
   utworzPolaczenie,
@@ -15,6 +17,15 @@ import {
   odczytajZapamietane,
   zapomnij,
 } from './admin-zapis.js';
+import {
+  stronaGalerii,
+  stronaRealizacji,
+  kartyStronyGlownej,
+  wpisyMapyStrony,
+  podmienBlok,
+  podzielTytul,
+  slugZNazwy,
+} from './szablony/realizacje.js';
 
 /* Dłuższy bok zdjęcia po przeskalowaniu w przeglądarce. Telefony robią
    zdjęcia po kilkanaście megabajtów, a strona nie jest magazynem plików. */
@@ -155,16 +166,6 @@ async function przygotujZdjecie(plik) {
   for (const b of bajty) binarnie += String.fromCharCode(b);
 
   return { base64: btoa(binarnie), podglad: URL.createObjectURL(blob) };
-}
-
-/** Podmiana fragmentu HTML między znacznikami. Treść poza nimi zostaje. */
-function podmienBlok(html, znacznik, nowaTresc) {
-  const start = `<!-- ${znacznik}:START -->`;
-  const koniec = `<!-- ${znacznik}:KONIEC -->`;
-  const a = html.indexOf(start);
-  const b = html.indexOf(koniec);
-  if (a === -1 || b === -1) throw new Error(`Nie znaleziono znaczników ${znacznik} w pliku.`);
-  return html.slice(0, a + start.length) + '\n' + nowaTresc + '\n            ' + html.slice(b);
 }
 
 /** Podmiana src i alt elementu oznaczonego data-slot. */
@@ -322,24 +323,155 @@ export function panel() {
   const edytorGalerii = $('[data-edytor-galerii]');
   const statusGalerii = $('[data-status-galerii]');
 
+  const daneGalerii = $('[data-dane-galerii]');
+  const poleNazwy = $('[data-galeria-nazwa]');
+  const poleOpisu = $('[data-galeria-opis]');
+  const podgladNaglowka = $('[data-podglad-naglowka]');
+  const adresGalerii = $('[data-adres-galerii]');
+  const przyciskNowej = $('[data-nowa-galeria]');
+  const formularzNowej = $('[data-formularz-nowej]');
+  const bladNowej = $('[data-blad-nowej]');
+  const przyciskUsunGalerie = $('[data-usun-galerie]');
+
+  /* Galerie usunięte w tej sesji (ich strony trzeba skasować przy zapisie)
+     i założone w tej sesji (jeszcze nie ma ich na serwerze). */
+  const usunieteGalerie = new Set();
+  const noweGalerie = new Set();
+
   async function wczytajGalerie() {
     const { tresc, wersja } = await polaczenie.czytaj(PLIK_GALERIE);
     galerie = JSON.parse(tresc);
     wersjaGalerii = wersja;
-
-    wyborKategorii.innerHTML = galerie.kategorie
-      .map((k) => `<option value="${k.slug}">${bezpieczny(k.tytul)} (${k.zdjecia.length})</option>`)
-      .join('');
-    rysujGalerie();
+    rysujListeGalerii();
   }
 
   function biezacaKategoria() {
     return galerie.kategorie.find((k) => k.slug === wyborKategorii.value);
   }
 
-  function rysujGalerie() {
+  /** Lista wyboru galerii, z zachowaniem bieżącego wyboru. */
+  function rysujListeGalerii(wybierz = wyborKategorii.value) {
+    wyborKategorii.innerHTML = galerie.kategorie
+      .map((k) => `<option value="${k.slug}">${bezpieczny(k.tytul)} (${k.zdjecia.length})</option>`)
+      .join('');
+    if (galerie.kategorie.some((k) => k.slug === wybierz)) wyborKategorii.value = wybierz;
+    rysujDaneGalerii();
+    rysujGalerie();
+  }
+
+  function odswiezOpcje() {
+    const k = biezacaKategoria();
+    const opcja = wyborKategorii.selectedOptions[0];
+    if (k && opcja) opcja.textContent = `${k.tytul} (${k.zdjecia.length})`;
+  }
+
+  function rysujPodgladNaglowka(k) {
+    podgladNaglowka.innerHTML = k.tytul.trim()
+      ? `Nagłówek na stronie galerii: <span class="podglad-naglowka"><b>${bezpieczny(k.akcent)}</b> ${bezpieczny(k.reszta)}</span>`
+      : 'Nazwa nie może być pusta.';
+  }
+
+  /** Pola z nazwą i opisem wybranej galerii. */
+  function rysujDaneGalerii() {
+    const k = biezacaKategoria();
+    daneGalerii.hidden = !k;
+    przyciskUsunGalerie.disabled = !k;
+    if (!k) return;
+    poleNazwy.value = k.tytul;
+    poleOpisu.value = k.opis ?? '';
+    rysujPodgladNaglowka(k);
+    adresGalerii.textContent = noweGalerie.has(k.slug)
+      ? `Nowa galeria. Po zapisaniu powstanie strona realizacje/${k.slug}/ i kafel na stronie głównej.`
+      : `Adres strony: realizacje/${k.slug}/ (nie zmienia się po zmianie nazwy, żeby nie psuć linków).`;
+  }
+
+  poleNazwy.addEventListener('input', () => {
     const k = biezacaKategoria();
     if (!k) return;
+    k.tytul = poleNazwy.value;
+    Object.assign(k, podzielTytul(k.tytul));
+    rysujPodgladNaglowka(k);
+    odswiezOpcje();
+  });
+
+  poleOpisu.addEventListener('input', () => {
+    const k = biezacaKategoria();
+    if (k) k.opis = poleOpisu.value;
+  });
+
+  /* ---- nowa galeria ---- */
+
+  function pokazFormularzNowej(widoczny) {
+    formularzNowej.hidden = !widoczny;
+    przyciskNowej.setAttribute('aria-expanded', String(widoczny));
+    bladNowej.hidden = true;
+    if (widoczny) {
+      formularzNowej.reset();
+      formularzNowej.elements.nazwa.focus();
+    }
+  }
+
+  przyciskNowej.addEventListener('click', () => pokazFormularzNowej(formularzNowej.hidden));
+  $('[data-anuluj-nowa]').addEventListener('click', () => pokazFormularzNowej(false));
+
+  formularzNowej.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nazwa = String(formularzNowej.elements.nazwa.value).trim().replace(/:+$/, '');
+    const rdzen = slugZNazwy(nazwa);
+    if (!nazwa || !rdzen) {
+      bladNowej.textContent = 'Podaj nazwę galerii, z przynajmniej jedną literą lub cyfrą.';
+      bladNowej.hidden = false;
+      return;
+    }
+
+    // Adres musi być unikalny; przy powtórzeniu dokładamy numer
+    let slug = rdzen;
+    for (let n = 2; galerie.kategorie.some((k) => k.slug === slug); n++) slug = `${rdzen}-${n}`;
+
+    galerie.kategorie.push({ slug, tytul: nazwa, ...podzielTytul(nazwa), opis: '', okladka: '', zdjecia: [] });
+    // Galeria usunięta i założona ponownie w tej samej sesji: strona zostanie nadpisana
+    usunieteGalerie.delete(slug);
+    noweGalerie.add(slug);
+
+    pokazFormularzNowej(false);
+    rysujListeGalerii(slug);
+    statusGalerii.textContent = 'Galeria dodana. Uzupełnij opis, dodaj zdjęcia i kliknij „Zapisz galerie”.';
+    poleOpisu.focus();
+  });
+
+  /* ---- usuwanie galerii ---- */
+
+  przyciskUsunGalerie.addEventListener('click', () => {
+    const k = biezacaKategoria();
+    if (!k) return;
+    const ile = k.zdjecia.length;
+    const pytanie =
+      `Usunąć galerię „${k.tytul}”` +
+      (ile ? ` razem z ${ile} ${ile === 1 ? 'zdjęciem' : 'zdjęciami'}` : '') +
+      '?\n\nPo zapisaniu zniknie jej strona i kafle w Realizacjach oraz na stronie głównej.';
+    if (!confirm(pytanie)) return;
+
+    for (const z of k.zdjecia) {
+      const sciezka = `${KATALOG_GALERII}/${k.slug}/${z.plik}`;
+      if (doWyslania.has(sciezka)) doWyslania.delete(sciezka);
+      else doUsuniecia.add(sciezka);
+    }
+    if (noweGalerie.has(k.slug)) noweGalerie.delete(k.slug);
+    else usunieteGalerie.add(k.slug);
+
+    galerie.kategorie = galerie.kategorie.filter((x) => x !== k);
+    rysujListeGalerii(galerie.kategorie[0]?.slug);
+    statusGalerii.textContent = 'Galeria usunięta. Kliknij „Zapisz galerie”, żeby opublikować zmianę.';
+  });
+
+  /* ---- zdjęcia w galerii ---- */
+
+  function rysujGalerie() {
+    const k = biezacaKategoria();
+    if (!k) {
+      edytorGalerii.innerHTML = '<p class="pusto">Nie ma żadnej galerii. Utwórz ją przyciskiem „+ Nowa galeria”.</p>';
+      return;
+    }
 
     if (!k.zdjecia.length) {
       edytorGalerii.innerHTML =
@@ -407,11 +539,15 @@ export function panel() {
         k.zdjecia.splice(i, 1);
         if (k.okladka === z.plik) k.okladka = k.zdjecia[0]?.plik ?? '';
         rysujGalerie();
+        odswiezOpcje();
       })
     );
   }
 
-  wyborKategorii.addEventListener('change', rysujGalerie);
+  wyborKategorii.addEventListener('change', () => {
+    rysujDaneGalerii();
+    rysujGalerie();
+  });
 
   $('[data-dodaj-zdjecia]').addEventListener('change', async (e) => {
     const pole = e.target;
@@ -426,20 +562,45 @@ export function panel() {
       const sciezka = `${KATALOG_GALERII}/${k.slug}/${nazwa}`;
       doWyslania.set(sciezka, base64);
       podgladyLokalne.set(sciezka, url);
-      k.zdjecia.push({ plik: nazwa, alt: '' });
+      // Opis zdjęcia domyślnie z nazwy galerii, żeby nie trafiło na stronę bez tekstu alternatywnego
+      k.zdjecia.push({ plik: nazwa, alt: `${k.tytul.trim()}, zdjęcie ${k.zdjecia.length + 1}` });
     }
     if (!k.okladka) k.okladka = k.zdjecia[0].plik;
 
     rysujGalerie();
+    odswiezOpcje();
     statusGalerii.textContent = 'Zdjęcia dodane. Kliknij „Zapisz galerie”, żeby je opublikować.';
     pole.value = '';
   });
 
+  /** Sprawdzenie przed zapisem: każda galeria musi mieć nazwę i zdjęcia. */
+  function bledyGalerii() {
+    for (const k of galerie.kategorie) {
+      if (!k.tytul.trim()) return 'Jedna z galerii nie ma nazwy. Uzupełnij ją przed zapisaniem.';
+      if (!k.zdjecia.length) {
+        return `Galeria „${k.tytul}” nie ma zdjęć. Dodaj co najmniej jedno albo usuń galerię.`;
+      }
+    }
+    return '';
+  }
+
   $('[data-zapisz-galerie]').addEventListener('click', async () => {
+    const blad = bledyGalerii();
+    if (blad) {
+      statusGalerii.textContent = blad;
+      return;
+    }
+
     const przycisk = $('[data-zapisz-galerie]');
     przycisk.disabled = true;
 
     try {
+      for (const k of galerie.kategorie) {
+        k.tytul = k.tytul.trim();
+        k.opis = (k.opis ?? '').trim();
+        Object.assign(k, podzielTytul(k.tytul));
+      }
+
       await wyslijOczekujace(statusGalerii);
 
       statusGalerii.textContent = 'Zapisywanie danych…';
@@ -451,9 +612,10 @@ export function panel() {
       );
       wersjaGalerii = wynik.wersja;
 
-      statusGalerii.textContent = 'Odświeżanie stron…';
       await odswiezStronyGalerii();
 
+      noweGalerie.clear();
+      rysujListeGalerii();
       statusGalerii.textContent = '';
       pokazInfo(`Galerie zapisane. ${polaczenie.informacjaOPublikacji}`);
     } catch (blad) {
@@ -463,59 +625,60 @@ export function panel() {
     }
   });
 
-  /** Przepisanie bloków zdjęć w gotowym HTML galerii i strony zbiorczej. */
-  async function odswiezStronyGalerii() {
-    // pojedyncze galerie
-    for (const k of galerie.kategorie) {
-      const plik = `realizacje/${k.slug}/index.html`;
-      const { tresc, wersja } = await polaczenie.czytaj(plik);
-
-      const kafle = k.zdjecia
-        .map(
-          (z, i) => `            <li>
-              <button type="button" class="kafel" data-podglad="${i}" aria-label="Powiększ zdjęcie ${i + 1} z ${k.zdjecia.length}">
-                <img src="../../assets/realizacje/${k.slug}/${z.plik}" alt="${bezpieczny(z.alt)}" loading="${i < 6 ? 'eager' : 'lazy'}" />
-              </button>
-            </li>`
-        )
-        .join('\n');
-
-      await polaczenie.zapiszTekst(plik, podmienBlok(tresc, 'ZDJECIA', kafle), `Aktualizuje galerie ${k.slug}`, wersja);
+  /**
+    Zapis pliku tylko wtedy, gdy jego treść się zmieniła. Każdy zapis
+    w trybie GitHub to osobny commit i przebudowa strony, więc niezmienione
+    pliki pomijamy. Brak pliku (nowa galeria) oznacza zapis bez wersji.
+  */
+  async function zapiszJesliZmieniony(sciezka, tresc, komunikat) {
+    let obecny = null;
+    try {
+      obecny = await polaczenie.czytaj(sciezka);
+    } catch {
+      obecny = null;
     }
+    if (obecny && obecny.tresc === tresc) return false;
+    await polaczenie.zapiszTekst(sciezka, tresc, komunikat, obecny?.wersja);
+    return true;
+  }
 
-    // strona zbiorcza Realizacje
-    const plikIndeks = 'realizacje/index.html';
-    const { tresc, wersja } = await polaczenie.czytaj(plikIndeks);
-    const karty = galerie.kategorie
-      .map((k) => {
-        const o = k.zdjecia.find((z) => z.plik === k.okladka) ?? k.zdjecia[0];
-        if (!o) return '';
-        return `            <article class="galeria odslon" data-kategoria="${k.slug}">
-              <img src="../assets/realizacje/${k.slug}/${o.plik}" alt="${bezpieczny(o.alt)}" loading="lazy" />
-              <h3>${bezpieczny(k.tytul)}</h3>
-              <p class="galeria__opis">${bezpieczny(k.opis)}</p>
-              <a class="galeria__link" href="${k.slug}/index.html">Zobacz galerię</a>
-            </article>`;
-      })
-      .filter(Boolean)
-      .join('\n');
-    await polaczenie.zapiszTekst(plikIndeks, podmienBlok(tresc, 'KARTY', karty), 'Aktualizuje strone Realizacje', wersja);
+  async function podmienBlokWPliku(sciezka, znacznik, tresc, wciecie, komunikat) {
+    const { tresc: stara, wersja } = await polaczenie.czytaj(sciezka);
+    const nowa = podmienBlok(stara, znacznik, tresc, wciecie);
+    if (nowa !== stara) await polaczenie.zapiszTekst(sciezka, nowa, komunikat, wersja);
+  }
 
-    // okładki na stronie głównej
-    const plikGlowna = 'index.html';
-    const glowna = await polaczenie.czytaj(plikGlowna);
-    let html = glowna.tresc;
-    for (const k of galerie.kategorie) {
-      const o = k.zdjecia.find((z) => z.plik === k.okladka) ?? k.zdjecia[0];
-      if (!o) continue;
-      const wzorzec = new RegExp(`(<img[^>]*data-okladka="${k.slug}"[^>]*>)`, 'g');
-      html = html.replace(wzorzec, (znacznik) =>
-        znacznik
-          .replace(/src="[^"]*"/, `src="assets/realizacje/${k.slug}/${o.plik}"`)
-          .replace(/alt="[^"]*"/, `alt="${bezpieczny(o.alt)}"`)
+  /**
+    Przebudowa stron z danych galerii, tymi samymi szablonami co generator:
+    strona każdej galerii, strona zbiorcza Realizacje, kafle na stronie
+    głównej i mapa strony. Strony usuniętych galerii są kasowane.
+  */
+  async function odswiezStronyGalerii() {
+    const wszystkie = galerie.kategorie;
+
+    for (const [i, k] of wszystkie.entries()) {
+      statusGalerii.textContent = `Odświeżanie stron galerii (${i + 1} z ${wszystkie.length})…`;
+      await zapiszJesliZmieniony(
+        `realizacje/${k.slug}/index.html`,
+        stronaGalerii(k, wszystkie),
+        `Aktualizuje strone galerii ${k.slug}`
       );
     }
-    await polaczenie.zapiszTekst(plikGlowna, html, 'Aktualizuje okladki galerii', glowna.wersja);
+
+    statusGalerii.textContent = 'Odświeżanie strony Realizacje…';
+    await zapiszJesliZmieniony('realizacje/index.html', stronaRealizacji(wszystkie), 'Aktualizuje strone Realizacje');
+
+    statusGalerii.textContent = 'Odświeżanie strony głównej…';
+    await podmienBlokWPliku('index.html', 'KARTY', kartyStronyGlownej(wszystkie), '            ', 'Aktualizuje kafle galerii na stronie glownej');
+
+    statusGalerii.textContent = 'Odświeżanie mapy strony…';
+    await podmienBlokWPliku('sitemap.xml', 'REALIZACJE', wpisyMapyStrony(wszystkie), '  ', 'Aktualizuje mape strony');
+
+    for (const slug of [...usunieteGalerie]) {
+      statusGalerii.textContent = 'Usuwanie stron usuniętych galerii…';
+      await polaczenie.usun(`realizacje/${slug}/index.html`, `Usuwa strone galerii ${slug}`);
+      usunieteGalerie.delete(slug);
+    }
   }
 
   /* ------------------------ zdjęcia na stronach --------------------- */

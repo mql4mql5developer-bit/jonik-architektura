@@ -7,7 +7,7 @@
 */
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { naglowek } from '../narzedzia/naglowek.mjs';
+import { naglowek } from '../assets/szablony/naglowek.js';
 
 const KORZEN = path.resolve(process.argv[2] || '.');
 const zrodlo = await fs.readFile(path.join(KORZEN, '_zrodlo', 'html', 'polityka.html'), 'utf8');

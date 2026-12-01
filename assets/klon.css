@@ -471,7 +471,8 @@
 }
 
 .blok__tresc h2 {
-  margin-bottom: 22px;
+  /* 20px pod kreską nagłówka, jak w oryginale */
+  margin-bottom: 20px;
 }
 
 .blok__tresc p {

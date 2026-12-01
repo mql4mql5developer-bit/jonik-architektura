@@ -531,6 +531,23 @@ a:hover {
   font-weight: 500;
 }
 
+/* Kreska pod nagłówkiem, jak w oryginale: 2px w kolorze akcentu,
+   20px pod tekstem, szerokość 25% kolumny (156px na desktopie,
+   ok. 90px na telefonie). */
+.tytul::after {
+  content: '';
+  display: block;
+  width: clamp(90px, 25%, 156px);
+  margin-top: 20px;
+  border-top: 2px solid var(--petrol);
+}
+
+@media (min-width: 1024px) {
+  .tytul::after {
+    width: 156px;
+  }
+}
+
 .tytul--duzy {
   font-size: 32px;
 }
@@ -548,6 +565,10 @@ a:hover {
 
 .tytul--jasny b {
   color: #7fd4e8;
+}
+
+.tytul--jasny::after {
+  border-top-color: #7fd4e8;
 }
 
 h3.podtytul {
@@ -1014,6 +1035,10 @@ h3.podtytul {
 .pasek-kontakt .tytul,
 .pasek-kontakt .tytul b {
   color: #fff;
+}
+
+.pasek-kontakt .tytul::after {
+  border-top-color: #fff;
 }
 
 .pasek-kontakt p {

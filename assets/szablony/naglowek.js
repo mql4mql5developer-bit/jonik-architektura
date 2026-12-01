@@ -2,7 +2,8 @@
   Wspólny nagłówek wszystkich stron serwisu.
 
   Jedno źródło dla strony głównej, podstron Realizacji, podstron miejskich
-  i polityki prywatności. Używają go generatory oraz skrypt
+  i polityki prywatności. Leży w assets/, bo korzysta z niego także panel
+  administratora w przeglądarce. Używają go generatory, panel oraz skrypt
   narzedzia/ujednolic-naglowek.mjs, który podmienia nagłówek w gotowych
   plikach HTML. Zmiany w menu wprowadza się tutaj, a potem uruchamia:
 

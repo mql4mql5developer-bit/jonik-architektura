@@ -45,7 +45,7 @@ Adres: **`/admin/`**. Nie jest indeksowany przez wyszukiwarki.
 
 Panel pozwala zarządzać zdjęciami:
 
-- **Galerie realizacji** – dodawanie, usuwanie, kolejność, opisy, wybór okładki. Okładka trafia automatycznie na kafel w Realizacjach i na stronę główną.
+- **Galerie realizacji** – zakładanie nowych galerii i usuwanie całych galerii, zmiana nazwy i opisu galerii, a w każdej galerii dodawanie i usuwanie zdjęć, kolejność, opisy zdjęć i wybór okładki. Każda galeria ma własną stronę w Realizacjach oraz kafel w Realizacjach i na stronie głównej; panel tworzy je i aktualizuje sam. Adres strony galerii powstaje z nazwy przy zakładaniu i nie zmienia się przy późniejszej zmianie nazwy, żeby nie psuć linków.
 - **Zdjęcia na stronach** – slajdy w nagłówku strony głównej, zdjęcia przy każdej sekcji, mapa obszaru, bannery i zdjęcia na podstronach miejskich.
 
 Zdjęcia są zmniejszane w przeglądarce do 1800 pikseli, więc można wrzucać pliki prosto z telefonu.
@@ -95,14 +95,17 @@ Token zostaje w przeglądarce na tym urządzeniu. Na cudzym komputerze użyj prz
 
 ### Jak panel zmienia strony
 
-W plikach HTML są dwa rodzaje oznaczeń, których **nie wolno usuwać**:
+W plikach są oznaczenia, których **nie wolno usuwać**:
 
-- `<!-- ZDJECIA:START -->` i `<!-- ZDJECIA:KONIEC -->` oraz `<!-- KARTY:START -->` i `<!-- KARTY:KONIEC -->` – panel podmienia wyłącznie to, co jest między nimi
-- `data-slot="nazwa"` i `data-okladka="kategoria"` – panel podmienia w tych elementach adres zdjęcia i opis
+- `<!-- KARTY:START -->` i `<!-- KARTY:KONIEC -->` w `index.html` – kafle galerii na stronie głównej
+- `<!-- REALIZACJE:START -->` i `<!-- REALIZACJE:KONIEC -->` w `sitemap.xml` – adresy galerii w mapie strony
+- `data-slot="nazwa"` – panel podmienia w tych elementach adres zdjęcia i opis
 
-Wszystko poza tymi miejscami, w tym cała treść pisana ręcznie, pozostaje nietknięte.
+W tych plikach panel zmienia wyłącznie to, co jest między znacznikami albo w oznaczonych elementach. Cała reszta, w tym treść pisana ręcznie, pozostaje nietknięta.
 
-> Mapa Google nad stopką nie jest zdjęciem i **nie da się jej zmienić z panelu**. To zwykła ramka `iframe` wpisana w każdą stronę (klasa `stopka-mapa`). Żeby zmienić adres pinezki albo przybliżenie, trzeba poprawić parametry `q=` i `z=` w kodzie HTML. Ten sam blok jest w szablonie `narzedzia/generuj-realizacje.mjs`, więc przy zmianie trzeba poprawić oba miejsca.
+Wyjątek stanowią strony w katalogu `realizacje/`: panel buduje je w całości z szablonu `assets/szablony/realizacje.js` przy każdym zapisie galerii. **Ręczne zmiany w tych plikach zostaną nadpisane** – zmiany wyglądu tych stron wprowadza się w szablonie.
+
+> Mapa Google nad stopką nie jest zdjęciem i **nie da się jej zmienić z panelu**. To zwykła ramka `iframe` wpisana w każdą stronę (klasa `stopka-mapa`). Żeby zmienić adres pinezki albo przybliżenie, trzeba poprawić parametry `q=` i `z=` w kodzie HTML. Ten sam blok jest w szablonie `assets/szablony/realizacje.js`, więc przy zmianie trzeba poprawić oba miejsca.
 
 ---
 
@@ -158,10 +161,10 @@ Skrypty w `narzedzia/` uruchamia się ręcznie, tylko przy większych zmianach:
 node narzedzia/generuj-realizacje.mjs .
 ```
 
-Odtwarza wszystkie strony Realizacji od zera na podstawie `dane/galerie.json`. Przydaje się po dodaniu nowej kategorii galerii. Przy codziennej pracy nie jest potrzebny, bo panel podmienia same bloki zdjęć.
+Odtwarza wszystkie strony Realizacji na podstawie `dane/galerie.json`, a także kafle galerii na stronie głównej i adresy galerii w `sitemap.xml`. Korzysta z tych samych szablonów co panel (`assets/szablony/realizacje.js`), więc daje identyczny wynik. Przy codziennej pracy nie jest potrzebny: panel przebudowuje te strony sam. Przydaje się po ręcznej zmianie `dane/galerie.json` albo szablonu.
 
 ```bash
 node narzedzia/ujednolic-naglowek.mjs .
 ```
 
-Nagłówek z menu jest jeden dla całego serwisu i powstaje z szablonu `narzedzia/naglowek.mjs`. Żeby zmienić pozycje menu albo listę usług w „Naszej Ofercie”, popraw szablon i uruchom ten skrypt: podmieni nagłówek na wszystkich stronach naraz. Generator Realizacji korzysta z tego samego szablonu.
+Nagłówek z menu jest jeden dla całego serwisu i powstaje z szablonu `assets/szablony/naglowek.js`. Żeby zmienić pozycje menu albo listę usług w „Naszej Ofercie”, popraw szablon i uruchom ten skrypt: podmieni nagłówek na wszystkich stronach naraz. Generator Realizacji korzysta z tego samego szablonu.

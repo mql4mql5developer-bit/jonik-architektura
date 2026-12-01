@@ -160,6 +160,13 @@ switch ($polecenie) {
         if (is_file($sciezka) && !unlink($sciezka)) {
             blad('Nie udało się usunąć pliku.', 500);
         }
+        // Po usunięciu ostatniego pliku (np. całej galerii) sprzątamy pusty
+        // katalog, żeby nie został po nim adres bez strony. rmdir() i tak
+        // odmówi usunięcia katalogu, w którym coś jest; korzenia nie ruszamy.
+        $katalog = dirname($sciezka);
+        if ($katalog !== $KORZEN && str_starts_with($katalog, $KORZEN . '/')) {
+            @rmdir($katalog);
+        }
         odpowiedz(['ok' => true]);
         // no break
 

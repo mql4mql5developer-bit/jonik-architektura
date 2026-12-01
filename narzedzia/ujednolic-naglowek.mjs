@@ -1,12 +1,12 @@
 /*
   Podmienia nagłówek we wszystkich gotowych stronach na wspólny szablon
-  z narzedzia/naglowek.mjs. Uruchamiać po każdej zmianie menu:
+  z assets/szablony/naglowek.js. Uruchamiać po każdej zmianie menu:
 
     node narzedzia/ujednolic-naglowek.mjs
 */
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { naglowek } from './naglowek.mjs';
+import { naglowek } from '../assets/szablony/naglowek.js';
 
 const KORZEN = path.resolve(process.argv[2] || '.');
 
