@@ -439,3 +439,92 @@
 .dane-galerii[hidden] {
   display: none;
 }
+
+/* ----------------------- teksty na stronach --------------------- */
+
+.grupa-tekstow {
+  border: 1px solid var(--linia);
+  background: #fff;
+  padding: 18px 20px 6px;
+  margin-bottom: 18px;
+}
+
+.pole-tekstu {
+  margin-bottom: 16px;
+}
+
+.pole-tekstu__rodzaj {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.pole-tekstu--zmienione .etykieta::after {
+  content: ' (zmienione)';
+  color: var(--petrol-ciemny);
+  font-weight: 500;
+}
+
+.naglowek-pola {
+  display: grid;
+  gap: 8px;
+}
+
+@media (min-width: 640px) {
+  .naglowek-pola {
+    grid-template-columns: 2fr 3fr;
+  }
+}
+
+.naglowek-pola .pole:first-child {
+  color: var(--petrol-ciemny);
+  font-weight: 500;
+}
+
+.narzedzia-edytora {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.narzedzia-edytora .mini {
+  padding: 4px 9px;
+  font-size: 13px;
+}
+
+.edytor {
+  min-height: 70px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.edytor:focus {
+  outline: none;
+  border-color: var(--petrol);
+  box-shadow: 0 0 0 3px rgba(39, 141, 166, 0.16);
+}
+
+.edytor strong,
+.edytor b {
+  font-weight: 600;
+}
+
+.edytor a {
+  color: var(--petrol-ciemny);
+  text-decoration: underline;
+}
+
+.edytor--krotki {
+  min-height: 0;
+}
+
+/* Przyciski zapisu zostają w zasięgu wzroku przy długiej liście tekstów */
+.panel-akcje--przyklejone {
+  position: sticky;
+  bottom: 0;
+  background: var(--tlo-szare, #f4f6f6);
+  padding-bottom: 14px;
+  z-index: 5;
+}

@@ -26,6 +26,14 @@ import {
   podzielTytul,
   slugZNazwy,
 } from './szablony/realizacje.js';
+import {
+  STRONY_Z_TEKSTAMI,
+  podmienTekst,
+  zbudujNaglowek,
+  aktualizujFaq,
+  escTekst,
+  escAtrybut,
+} from './szablony/teksty.js';
 
 /* Dłuższy bok zdjęcia po przeskalowaniu w przeglądarce. Telefony robią
    zdjęcia po kilkanaście megabajtów, a strona nie jest magazynem plików. */
@@ -792,6 +800,333 @@ export function panel() {
     } finally {
       przycisk.disabled = false;
     }
+  });
+
+  /* ------------------------ teksty na stronach --------------------- */
+
+  const wyborStrony = $('[data-wybor-strony]');
+  const listaTekstow = $('[data-lista-tekstow]');
+  const statusTekstow = $('[data-status-tekstow]');
+
+  /** Wczytana strona: { plik, html, wersja, pola } */
+  let strona = null;
+
+  wyborStrony.innerHTML = STRONY_Z_TEKSTAMI.map(
+    ([plik, nazwa]) => `<option value="${plik}">${bezpieczny(nazwa)}</option>`
+  ).join('');
+
+  const zwin = (t) => String(t ?? '').replace(/\s+/g, ' ').trim();
+
+  const niezapisane = () => Boolean(strona?.pola.some((p) => p.zmienione()));
+
+  /* Adresy dozwolone w linkach: strony serwisu, www, telefon, e-mail */
+  function bezpiecznyAdres(adres) {
+    const a = String(adres ?? '').trim();
+    return /^(https?:\/\/|mailto:|tel:|#|\.{1,2}\/|[a-z0-9][a-z0-9._/-]*(\.html|\/)?(#[\w-]*)?$)/i.test(a) &&
+      !/^javascript:/i.test(a)
+      ? a
+      : '';
+  }
+
+  /**
+    Treść akapitu jako czysty HTML: tylko pogrubienie, kursywa, linki
+    i złamania wiersza. Wszystko inne, co mogło trafić do edytora
+    (np. przy wklejaniu), zostaje zamienione na zwykły tekst.
+  */
+  function czystyHtml(wezel) {
+    let wynik = '';
+    for (const n of wezel.childNodes) {
+      if (n.nodeType === Node.TEXT_NODE) {
+        wynik += escTekst(n.nodeValue.replace(/\s+/g, ' '));
+      } else if (n.nodeType === Node.ELEMENT_NODE) {
+        const znacznik = n.tagName;
+        const srodek = czystyHtml(n);
+        if (znacznik === 'BR') wynik += '<br />';
+        else if (znacznik === 'B' || znacznik === 'STRONG') wynik += srodek.trim() ? `<strong>${srodek}</strong>` : srodek;
+        else if (znacznik === 'I' || znacznik === 'EM') wynik += srodek.trim() ? `<em>${srodek}</em>` : srodek;
+        else if (znacznik === 'A') {
+          const adres = bezpiecznyAdres(n.getAttribute('href'));
+          const nowaKarta = n.getAttribute('target') === '_blank' ? ' target="_blank" rel="noopener noreferrer"' : '';
+          wynik += adres ? `<a href="${escAtrybut(adres)}"${nowaKarta}>${srodek}</a>` : srodek;
+        } else if (znacznik === 'DIV' || znacznik === 'P') {
+          // Enter w niektórych przeglądarkach tworzy nowy blok zamiast <br>
+          wynik += (wynik ? '<br />' : '') + srodek;
+        } else wynik += srodek;
+      }
+    }
+    return wynik;
+  }
+
+  const przytnij = (html) =>
+    html
+      .replace(/^(\s|<br \/>)+|(\s|<br \/>)+$/g, '')
+      .replace(/\s*<br \/>\s*/g, '<br />')
+      .replace(/ {2,}/g, ' ');
+
+  const ETYKIETY = {
+    h1: 'Nagłówek strony',
+    h2: 'Nagłówek sekcji',
+    h3: 'Podtytuł',
+    summary: 'Pytanie',
+    li: 'Punkt listy',
+    p: 'Akapit',
+  };
+
+  /** Pola edycji dla wszystkich oznaczonych tekstów strony. */
+  function zbudujPola(html) {
+    const dok = new DOMParser().parseFromString(html, 'text/html');
+    const pola = [];
+    let grupa = null;
+    const grupy = [];
+
+    for (const el of dok.querySelectorAll('main [data-tekst]')) {
+      const klucz = el.dataset.tekst;
+      const znacznik = el.tagName.toLowerCase();
+      const pierwszy = [...el.childNodes].find((n) => n.nodeType !== Node.TEXT_NODE || n.nodeValue.trim());
+      const nagl = ['h1', 'h2', 'h3'].includes(znacznik);
+
+      let etykieta = ETYKIETY[znacznik] ?? 'Tekst';
+      if (znacznik === 'p' && el.closest('details')) etykieta = 'Odpowiedź';
+
+      let pole;
+      if (nagl && pierwszy?.nodeName === 'B') {
+        const akcent = zwin(pierwszy.textContent);
+        const reszta = zwin(el.textContent.slice(el.textContent.indexOf(pierwszy.textContent) + pierwszy.textContent.length));
+        pole = { rodzaj: 'naglowek', klucz, etykieta, akcent, reszta, oryginal: zbudujNaglowek(akcent, reszta) };
+      } else if (nagl || znacznik === 'summary') {
+        const tekst = zwin(el.textContent);
+        pole = { rodzaj: 'linia', klucz, etykieta, tekst, oryginal: escTekst(tekst) };
+      } else {
+        const tresc = przytnij(czystyHtml(el));
+        pole = { rodzaj: 'akapit', klucz, etykieta, tresc, oryginal: tresc };
+      }
+      pola.push(pole);
+
+      // Nowa grupa przy każdym nagłówku, żeby teksty stały pod swoim tytułem
+      if (nagl || !grupa) {
+        grupa = { tytul: nagl ? zwin(el.textContent) : 'Początek strony', pola: [] };
+        grupy.push(grupa);
+      }
+      grupa.pola.push(pole);
+    }
+    return { pola, grupy };
+  }
+
+  function rysujTeksty() {
+    const { grupy } = strona;
+    if (!grupy.length) {
+      listaTekstow.innerHTML = '<p class="pusto">Na tej stronie nie ma oznaczonych tekstów.</p>';
+      return;
+    }
+
+    listaTekstow.innerHTML = grupy
+      .map(
+        (g) => `
+      <section class="grupa-tekstow">
+        <h3 class="grupa__tytul">${bezpieczny(g.tytul)}</h3>
+        ${g.pola
+          .map((p) => {
+            const id = `tekst-${p.klucz}`;
+            if (p.rodzaj === 'naglowek') {
+              return `<div class="pole-tekstu" data-pole="${p.klucz}">
+                <span class="etykieta">${p.etykieta}: część wyróżniona i dalsza</span>
+                <div class="naglowek-pola">
+                  <input class="pole" id="${id}" data-akcent value="${escAtrybut(p.akcent)}" aria-label="${p.etykieta}, część wyróżniona na niebiesko" />
+                  <input class="pole" data-reszta value="${escAtrybut(p.reszta)}" aria-label="${p.etykieta}, dalsza część" />
+                </div>
+              </div>`;
+            }
+            if (p.rodzaj === 'linia') {
+              return `<div class="pole-tekstu" data-pole="${p.klucz}">
+                <label class="etykieta" for="${id}">${p.etykieta}</label>
+                <input class="pole" id="${id}" data-linia value="${escAtrybut(p.tekst)}" />
+              </div>`;
+            }
+            return `<div class="pole-tekstu" data-pole="${p.klucz}">
+              <div class="pole-tekstu__rodzaj">
+                <span class="etykieta" id="${id}-etykieta">${p.etykieta}</span>
+                <div class="narzedzia-edytora" role="toolbar" aria-label="Formatowanie">
+                  <button type="button" class="mini" data-polecenie="bold" title="Pogrubienie (Ctrl+B)"><b>B</b></button>
+                  <button type="button" class="mini" data-polecenie="link">Link</button>
+                  <button type="button" class="mini" data-polecenie="unlink">Usuń link</button>
+                </div>
+              </div>
+              <div class="pole edytor${p.etykieta === 'Punkt listy' ? ' edytor--krotki' : ''}" id="${id}" data-akapit
+                contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="${id}-etykieta">${p.tresc}</div>
+            </div>`;
+          })
+          .join('')}
+      </section>`
+      )
+      .join('');
+
+    // Powiązanie pól z danymi
+    for (const p of strona.pola) {
+      const kontener = $(`[data-pole="${p.klucz}"]`, listaTekstow);
+      if (p.rodzaj === 'naglowek') {
+        const a = $('[data-akcent]', kontener);
+        const r = $('[data-reszta]', kontener);
+        p.wynik = () => zbudujNaglowek(a.value, r.value);
+        p.pusty = () => !zwin(a.value) && !zwin(r.value);
+        p.fokus = () => a.focus();
+      } else if (p.rodzaj === 'linia') {
+        const w = $('[data-linia]', kontener);
+        p.wynik = () => escTekst(zwin(w.value));
+        p.pusty = () => !zwin(w.value);
+        p.fokus = () => w.focus();
+      } else {
+        const ed = $('[data-akapit]', kontener);
+        p.wynik = () => przytnij(czystyHtml(ed));
+        p.pusty = () => !zwin(ed.textContent);
+        p.fokus = () => ed.focus();
+        p.edytor = ed;
+      }
+      p.zmienione = () => p.wynik() !== p.oryginal;
+      p.kontener = kontener;
+    }
+  }
+
+  function oznaczZmiany() {
+    for (const p of strona?.pola ?? []) p.kontener.classList.toggle('pole-tekstu--zmienione', p.zmienione());
+  }
+
+  listaTekstow.addEventListener('input', () => {
+    oznaczZmiany();
+    statusTekstow.textContent = '';
+  });
+
+  // Enter w akapicie wstawia złamanie wiersza, a nie nowy blok
+  listaTekstow.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.target.matches('[data-akapit]')) {
+      e.preventDefault();
+      document.execCommand('insertLineBreak');
+    }
+  });
+
+  // Wklejanie zawsze jako zwykły tekst, bez stylów z Worda czy innych stron
+  listaTekstow.addEventListener('paste', (e) => {
+    if (!e.target.closest('[data-akapit]')) return;
+    e.preventDefault();
+    const tekst = e.clipboardData?.getData('text/plain') ?? '';
+    document.execCommand('insertText', false, tekst.replace(/\s*\n\s*/g, ' '));
+  });
+
+  listaTekstow.addEventListener('mousedown', (e) => {
+    // Przycisk formatowania nie może zabierać zaznaczenia z edytora
+    if (e.target.closest('[data-polecenie]')) e.preventDefault();
+  });
+
+  listaTekstow.addEventListener('click', (e) => {
+    const przycisk = e.target.closest('[data-polecenie]');
+    if (!przycisk) return;
+    const edytor = $('[data-akapit]', przycisk.closest('.pole-tekstu'));
+    const zaznaczenie = window.getSelection();
+    if (!zaznaczenie.rangeCount || !edytor.contains(zaznaczenie.anchorNode)) {
+      statusTekstow.textContent = 'Najpierw zaznacz fragment tekstu w akapicie.';
+      edytor.focus();
+      return;
+    }
+    const polecenie = przycisk.dataset.polecenie;
+    if (polecenie === 'link') {
+      if (zaznaczenie.isCollapsed) {
+        statusTekstow.textContent = 'Zaznacz słowa, które mają być linkiem.';
+        return;
+      }
+      const adres = bezpiecznyAdres(prompt('Adres linku, np. https://…, tel:+48…, mailto:… albo ../realizacje/index.html'));
+      if (!adres) return;
+      document.execCommand('createLink', false, adres);
+    } else {
+      document.execCommand(polecenie);
+    }
+    oznaczZmiany();
+  });
+
+  async function wczytajStrone(plik) {
+    statusTekstow.textContent = 'Wczytywanie strony…';
+    listaTekstow.innerHTML = '';
+    const { tresc, wersja } = await polaczenie.czytaj(plik);
+    strona = { plik, html: tresc, wersja, ...zbudujPola(tresc) };
+    rysujTeksty();
+    statusTekstow.textContent = '';
+  }
+
+  let poprzedniaStrona = wyborStrony.value;
+  wyborStrony.addEventListener('change', async () => {
+    if (niezapisane() && !confirm('Na tej stronie są niezapisane zmiany. Przejść dalej i je porzucić?')) {
+      wyborStrony.value = poprzedniaStrona;
+      return;
+    }
+    poprzedniaStrona = wyborStrony.value;
+    try {
+      await wczytajStrone(wyborStrony.value);
+    } catch (blad) {
+      statusTekstow.textContent = blad instanceof Error ? blad.message : 'Nie udało się wczytać strony.';
+    }
+  });
+
+  // Strona z tekstami wczytuje się dopiero przy pierwszym otwarciu zakładki
+  $('[data-zakladka="teksty"]').addEventListener('click', async () => {
+    if (strona) return;
+    try {
+      await wczytajStrone(wyborStrony.value);
+    } catch (blad) {
+      statusTekstow.textContent = blad instanceof Error ? blad.message : 'Nie udało się wczytać strony.';
+    }
+  });
+
+  $('[data-cofnij-teksty]').addEventListener('click', () => {
+    if (!strona || !niezapisane()) return;
+    if (!confirm('Przywrócić teksty sprzed zmian?')) return;
+    strona = { ...strona, ...zbudujPola(strona.html) };
+    rysujTeksty();
+    statusTekstow.textContent = 'Przywrócono zapisane teksty.';
+  });
+
+  $('[data-zapisz-teksty]').addEventListener('click', async () => {
+    if (!strona) return;
+    const zmienione = strona.pola.filter((p) => p.zmienione());
+    if (!zmienione.length) {
+      statusTekstow.textContent = 'Nie ma zmian do zapisania.';
+      return;
+    }
+    const pusty = zmienione.find((p) => p.pusty());
+    if (pusty) {
+      statusTekstow.textContent = `Pole „${pusty.etykieta}” jest puste. Wpisz tekst albo cofnij zmiany.`;
+      pusty.fokus();
+      return;
+    }
+
+    const przycisk = $('[data-zapisz-teksty]');
+    przycisk.disabled = true;
+    try {
+      let html = strona.html;
+      for (const p of zmienione) html = podmienTekst(html, p.klucz, p.wynik());
+
+      // Dane FAQ dla Google muszą powtarzać pytania i odpowiedzi ze strony
+      const dok = new DOMParser().parseFromString(html, 'text/html');
+      const pytania = [...dok.querySelectorAll('main details')].map((d) => ({
+        pytanie: zwin(d.querySelector('summary')?.textContent),
+        odpowiedz: zwin(d.querySelector('p')?.textContent),
+      }));
+      if (pytania.length) html = aktualizujFaq(html, pytania);
+
+      statusTekstow.textContent = 'Zapisywanie…';
+      const wynik = await polaczenie.zapiszTekst(strona.plik, html, `Aktualizuje teksty: ${strona.plik}`, strona.wersja);
+      strona = { plik: strona.plik, html, wersja: wynik.wersja, ...zbudujPola(html) };
+      rysujTeksty();
+      statusTekstow.textContent = '';
+      pokazInfo(
+        `Zapisano ${zmienione.length} ${zmienione.length === 1 ? 'tekst' : zmienione.length < 5 ? 'teksty' : 'tekstów'}. ${polaczenie.informacjaOPublikacji}`
+      );
+    } catch (blad) {
+      statusTekstow.textContent = blad instanceof Error ? blad.message : 'Nie udało się zapisać.';
+    } finally {
+      przycisk.disabled = false;
+    }
+  });
+
+  window.addEventListener('beforeunload', (e) => {
+    if (niezapisane()) e.preventDefault();
   });
 
   /* ---------------------- wysyłka plików graficznych ---------------- */

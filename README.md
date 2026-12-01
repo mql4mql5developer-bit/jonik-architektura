@@ -47,6 +47,7 @@ Panel pozwala zarządzać zdjęciami:
 
 - **Galerie realizacji** – zakładanie nowych galerii i usuwanie całych galerii, zmiana nazwy i opisu galerii, a w każdej galerii dodawanie i usuwanie zdjęć, kolejność, opisy zdjęć i wybór okładki. Każda galeria ma własną stronę w Realizacjach oraz kafel w Realizacjach i na stronie głównej; panel tworzy je i aktualizuje sam. Adres strony galerii powstaje z nazwy przy zakładaniu i nie zmienia się przy późniejszej zmianie nazwy, żeby nie psuć linków.
 - **Zdjęcia na stronach** – slajdy w nagłówku strony głównej, zdjęcia przy każdej sekcji, mapa obszaru, bannery i zdjęcia na podstronach miejskich.
+- **Teksty na stronach** – nagłówki, akapity, punkty list oraz pytania i odpowiedzi na stronie głównej, stronie Wybrane miasta i czterech podstronach miejskich. W akapitach można pogrubić fragment i wstawić link. Zapis zmienia tylko poprawione teksty. Na podstronach miejskich panel aktualizuje przy okazji dane FAQ dla Google, żeby powtarzały pytania i odpowiedzi ze strony.
 
 Zdjęcia są zmniejszane w przeglądarce do 1800 pikseli, więc można wrzucać pliki prosto z telefonu.
 
@@ -100,6 +101,7 @@ W plikach są oznaczenia, których **nie wolno usuwać**:
 - `<!-- KARTY:START -->` i `<!-- KARTY:KONIEC -->` w `index.html` – kafle galerii na stronie głównej
 - `<!-- REALIZACJE:START -->` i `<!-- REALIZACJE:KONIEC -->` w `sitemap.xml` – adresy galerii w mapie strony
 - `data-slot="nazwa"` – panel podmienia w tych elementach adres zdjęcia i opis
+- `data-tekst="t…"` – teksty edytowane w zakładce „Teksty na stronach”. Nowy akapit dopisany ręcznie w HTML pojawi się w panelu po uruchomieniu `node narzedzia/oznacz-teksty.mjs`, który nada mu kolejny numer
 
 W tych plikach panel zmienia wyłącznie to, co jest między znacznikami albo w oznaczonych elementach. Cała reszta, w tym treść pisana ręcznie, pozostaje nietknięta.
 

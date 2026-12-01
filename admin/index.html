@@ -125,6 +125,9 @@
             <button type="button" class="panel-zakladka" data-zakladka="miejsca" aria-selected="false">
               Zdjęcia na stronach
             </button>
+            <button type="button" class="panel-zakladka" data-zakladka="teksty" aria-selected="false">
+              Teksty na stronach
+            </button>
 
             <p class="panel-polaczenie">
               <span data-opis-polaczenia></span><br />
@@ -187,6 +190,27 @@
                   <input type="file" accept="image/*" multiple data-dodaj-zdjecia hidden />
                 </label>
                 <p class="panel-status" data-status-galerii role="status" aria-live="polite"></p>
+              </div>
+            </section>
+
+            <!-- ---------------- teksty stron ---------------- -->
+            <section data-sekcja="teksty" hidden>
+              <h2 class="tytul"><b>Teksty</b> na stronach:</h2>
+              <p class="panel-wstep">
+                Nagłówki, akapity, punkty list i pytania z odpowiedziami, pogrupowane tak, jak
+                stoją na stronie. W akapitach można pogrubić fragment i wstawić link. Zapis zmienia
+                tylko poprawione teksty, reszta strony zostaje bez zmian.
+              </p>
+
+              <label class="etykieta" for="strona-tekstow">Strona</label>
+              <select class="pole pole--wybor" id="strona-tekstow" data-wybor-strony></select>
+
+              <div class="panel-lista" data-lista-tekstow></div>
+
+              <div class="panel-akcje panel-akcje--dolne panel-akcje--przyklejone">
+                <button class="przycisk" type="button" data-zapisz-teksty>Zapisz teksty</button>
+                <button class="przycisk przycisk--obrys" type="button" data-cofnij-teksty>Cofnij niezapisane zmiany</button>
+                <p class="panel-status" data-status-tekstow role="status" aria-live="polite"></p>
               </div>
             </section>
 
