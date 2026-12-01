@@ -15,6 +15,7 @@ Każda wersja to nazwany, trwały punkt w historii repozytorium. Nazwy i odpowia
 | v1.8 | Animacja przy Pozostałej ofercie: ołówek pisze w nagłówkach kolejnych kartek (Wniosek, Podanie, Pozwolenie, Ekspertyza, Badanie), a zapisane kartki odlatują. Kolumny monet przy świadectwie w różnych miejscach, zasłaniające to, co za nimi. We wszystkich animacjach 1 s gotowego rysunku przed zdjęciem. |
 | v1.9 | Zdjęcie (i animacja) przy Pozostałej ofercie tej samej wysokości co pozostałe zdjęcia sekcji, proporcjonalnie węższe, mieści się na jednym ekranie. |
 | v1.10 | Animacja mapy przy Obszarze działania: spadające powiaty mają podpisane główne miasta (Zgorzelec, Lubań, Lwówek Śląski, Legnica, Bolesławiec, Nowogrodziec). |
+| v1.11 | Wyższy pasek menu u samej góry strony (większe logo, płynnie rosnące), po przewinięciu wymiary bez zmian; pełne menu mieści się w jednym wierszu na każdej szerokości. |
 | *najnowsza* | To, co jest teraz w gałęzi main (puste pole wersji przy publikacji). |
 
 ## Jak opublikować starszą wersję
