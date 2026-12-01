@@ -37,6 +37,7 @@ MIASTA = [
     ('Chojnów', 599, 238, False), ('Miłkowice', 657, 251, False), ('Legnica', 700, 286, True),
     ('Krotoszyce', 645, 323, False), ('Prochowice', 786, 239, False), ('Ruja', 808, 308, False),
 ]
+TYLKO_GLOWNE = True
 ODSTEP = 0.55   # s między kolejnymi powiatami
 SPADEK = 1.0    # s trwania spadku jednego powiatu
 
@@ -80,6 +81,10 @@ def main():
 
         punkty = []
         for x, y, siedziba in miasta:
+            # Na rysunku tylko główne miasta (siedziby powiatów); pozostałe
+            # zostają na liście, żeby łatwo je przywrócić (TYLKO_GLOWNE = False)
+            if TYLKO_GLOWNE and not siedziba:
+                continue
             if maska[int(round(y)), int(round(x))]:
                 rr = 6 if siedziba else 3.5   # siedziby powiatów większe
                 punkty.append(f'M{x - rr:.1f} {y:.1f} a{rr} {rr} 0 1 0 {2 * rr} 0 a{rr} {rr} 0 1 0 {-2 * rr} 0')
