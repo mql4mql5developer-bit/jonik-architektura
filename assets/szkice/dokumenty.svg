@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 490" class="kreski" fill="none" stroke="#2b2b2b" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="--e: linear">
+<!-- Pozostała oferta: stos kartek; ołówek pisze w nagłówku górnej kartki
+     słowo i je podkreśla, kartka odlatuje i zaczyna się kolejna:
+     Wniosek, Podanie, Pozwolenie, Ekspertyza, Badanie. Rysunek generuje narzedzia/rysuj-dokumenty.py. -->
+<style>
+  .olowek-dokumenty { transform-box: view-box; transform-origin: 0 0; transform: translate(76.0px, 74.0px); opacity: 0; }
+  .szkic-nakladka.rysuj .olowek-dokumenty { opacity: 1; animation: olowek-dokumenty 9.23s linear forwards; }
+  @keyframes olowek-dokumenty {
+    6.50% { transform: translate(76.0px, 74.0px); }
+    9.75% { transform: translate(76.0px, 73.0px); }
+    10.94% { transform: translate(103.0px, 73.0px); }
+    11.16% { transform: translate(107.3px, 83.8px); }
+    12.35% { transform: translate(90.5px, 100.0px); }
+    12.57% { transform: translate(125.1px, 83.8px); }
+    13.76% { transform: translate(76.2px, 77.0px); }
+    13.98% { transform: translate(138.2px, 83.8px); }
+    15.17% { transform: translate(138.2px, 83.8px); }
+    15.38% { transform: translate(162.4px, 86.0px); }
+    16.58% { transform: translate(150.0px, 97.6px); }
+    16.79% { transform: translate(167.8px, 91.9px); }
+    17.98% { transform: translate(181.3px, 97.3px); }
+    18.20% { transform: translate(185.6px, 73.0px); }
+    19.39% { transform: translate(199.1px, 100.0px); }
+    19.61% { transform: translate(74.0px, 114.0px); }
+    21.56% { transform: translate(203.1px, 114.0px); }
+    25.89% { transform: translate(80.0px, 104.0px); }
+    27.09% { transform: translate(91.6px, 80.0px); }
+    27.30% { transform: translate(109.6px, 87.8px); }
+    28.49% { transform: translate(109.6px, 87.8px); }
+    28.71% { transform: translate(134.8px, 77.0px); }
+    29.90% { transform: translate(134.8px, 95.9px); }
+    30.12% { transform: translate(152.6px, 87.8px); }
+    31.31% { transform: translate(152.6px, 95.9px); }
+    31.53% { transform: translate(156.9px, 87.8px); }
+    32.72% { transform: translate(94.5px, 104.0px); }
+    32.94% { transform: translate(174.8px, 87.8px); }
+    34.13% { transform: translate(80.2px, 81.0px); }
+    34.34% { transform: translate(181.0px, 95.9px); }
+    35.54% { transform: translate(194.5px, 101.3px); }
+    35.75% { transform: translate(78.0px, 118.0px); }
+    37.70% { transform: translate(198.5px, 118.0px); }
+    42.04% { transform: translate(84.0px, 108.0px); }
+    43.23% { transform: translate(95.6px, 84.0px); }
+    43.45% { transform: translate(113.6px, 91.8px); }
+    44.64% { transform: translate(113.6px, 91.8px); }
+    44.85% { transform: translate(126.1px, 91.8px); }
+    46.05% { transform: translate(108.0px, 138.8px); }
+    46.26% { transform: translate(143.1px, 91.8px); }
+    47.45% { transform: translate(162.6px, 91.8px); }
+    47.67% { transform: translate(174.3px, 91.8px); }
+    48.86% { transform: translate(174.3px, 91.8px); }
+    49.08% { transform: translate(186.1px, 81.0px); }
+    50.27% { transform: translate(81.0px, 108.0px); }
+    50.49% { transform: translate(192.3px, 99.9px); }
+    51.68% { transform: translate(205.8px, 105.3px); }
+    51.90% { transform: translate(210.1px, 91.8px); }
+    53.09% { transform: translate(98.5px, 108.0px); }
+    53.30% { transform: translate(227.9px, 91.8px); }
+    54.50% { transform: translate(84.2px, 85.0px); }
+    54.71% { transform: translate(234.1px, 99.9px); }
+    55.90% { transform: translate(247.6px, 105.3px); }
+    56.12% { transform: translate(82.0px, 122.0px); }
+    58.07% { transform: translate(251.6px, 122.0px); }
+    62.41% { transform: translate(103.1px, 85.0px); }
+    63.60% { transform: translate(98.5px, 100.4px); }
+    63.81% { transform: translate(108.0px, 85.0px); }
+    65.01% { transform: translate(121.5px, 112.0px); }
+    65.22% { transform: translate(138.2px, 98.0px); }
+    66.41% { transform: translate(125.8px, 109.6px); }
+    66.63% { transform: translate(143.1px, 95.8px); }
+    67.82% { transform: translate(143.1px, 103.9px); }
+    68.04% { transform: translate(161.4px, 103.9px); }
+    69.23% { transform: translate(174.9px, 109.3px); }
+    69.45% { transform: translate(179.3px, 95.8px); }
+    70.64% { transform: translate(189.0px, 95.8px); }
+    70.86% { transform: translate(197.1px, 87.7px); }
+    72.05% { transform: translate(95.8px, 202.5px); }
+    72.26% { transform: translate(206.8px, 95.8px); }
+    73.46% { transform: translate(206.8px, 122.8px); }
+    73.67% { transform: translate(226.0px, 95.8px); }
+    74.86% { transform: translate(112.0px, 238.7px); }
+    75.08% { transform: translate(256.5px, 95.8px); }
+    76.27% { transform: translate(256.5px, 103.9px); }
+    76.49% { transform: translate(86.0px, 126.0px); }
+    78.44% { transform: translate(260.5px, 126.0px); }
+    82.77% { transform: translate(92.0px, 116.0px); }
+    83.97% { transform: translate(116.0px, 92.0px); }
+    84.18% { transform: translate(128.2px, 99.8px); }
+    85.37% { transform: translate(128.2px, 107.9px); }
+    85.59% { transform: translate(146.0px, 89.0px); }
+    86.78% { transform: translate(146.0px, 107.9px); }
+    87.00% { transform: translate(163.8px, 99.8px); }
+    88.19% { transform: translate(163.8px, 107.9px); }
+    88.41% { transform: translate(168.1px, 99.8px); }
+    89.60% { transform: translate(106.5px, 116.0px); }
+    89.82% { transform: translate(186.0px, 99.8px); }
+    91.01% { transform: translate(92.2px, 93.0px); }
+    91.22% { transform: translate(192.2px, 107.9px); }
+    92.42% { transform: translate(205.7px, 113.3px); }
+    92.63% { transform: translate(90.0px, 130.0px); }
+    94.58% { transform: translate(209.7px, 130.0px); }
+    100.00% { transform: translate(360.0px, 470.0px); }
+  }
+</style>
+  <!-- kartka 5: Badanie -->
+  <g>
+    <path style="--d:0s; --t:0.3s" fill="#fff" stroke="none" pathLength="1" d="M62 50 H360 V460 H62 Z"/>
+    <path style="--d:0s; --t:0.5s" stroke-width="1.6" pathLength="1" d="M62 50 H360 V460 H62 Z"/>
+    <path style="--d:0.3s; --t:0.5s" stroke="#b9c0c3" stroke-width="1.4" pathLength="1" d="M92 178 H311 M92 200 H297 M92 222 H318 M92 244 H259 M92 266 H306 M92 288 H287 M92 310 H313 M92 332 H235 M92 354 H301 M92 376 H306 M92 398 H270 M92 420 H211 M240 426 H330"/>
+    <path style="--d:7.64s; --t:0.11s" stroke-width="2" pathLength="1" d="M92.0 116.0 V89.0 H101.7 Q108.2 89.0 108.2 95.5 Q108.2 102.0 101.7 102.0 H92.0 M101.7 102.0 Q109.8 102.0 109.8 109.0 Q109.8 116.0 102.3 116.0 H92.0"/>
+    <path style="--d:7.77s; --t:0.11s" stroke-width="2" pathLength="1" d="M128.2 99.8 V116.0 M128.2 107.9 Q128.2 99.8 121.7 99.8 Q114.7 99.8 114.7 107.9 Q114.7 116.0 121.7 116.0 Q128.2 116.0 128.2 107.9"/>
+    <path style="--d:7.90s; --t:0.11s" stroke-width="2" pathLength="1" d="M146.0 89.0 V116.0 M146.0 107.9 Q146.0 99.8 139.5 99.8 Q132.5 99.8 132.5 107.9 Q132.5 116.0 139.5 116.0 Q146.0 116.0 146.0 107.9"/>
+    <path style="--d:8.03s; --t:0.11s" stroke-width="2" pathLength="1" d="M163.8 99.8 V116.0 M163.8 107.9 Q163.8 99.8 157.3 99.8 Q150.3 99.8 150.3 107.9 Q150.3 116.0 157.3 116.0 Q163.8 116.0 163.8 107.9"/>
+    <path style="--d:8.16s; --t:0.11s" stroke-width="2" pathLength="1" d="M168.1 99.8 V116.0 M168.1 106.5 Q168.1 99.8 174.9 99.8 Q181.6 99.8 181.6 106.5 V116.0"/>
+    <path style="--d:8.29s; --t:0.11s" stroke-width="2" pathLength="1" d="M186.0 99.8 V116.0 M186.0 92.2 V93.0"/>
+    <path style="--d:8.42s; --t:0.11s" stroke-width="2" pathLength="1" d="M192.2 107.9 H205.7 Q205.7 99.8 198.9 99.8 Q191.6 99.8 191.6 107.9 Q191.6 116.0 199.2 116.0 Q203.5 116.0 205.7 113.3"/>
+    <path style="--d:8.55s; --t:0.18s" stroke-width="1.6" pathLength="1" d="M90 130 H209.7"/>
+  </g>
+  <!-- kartka 4: Ekspertyza, po napisaniu odlatuje -->
+  <g class="odlot" style="--d-ruch:7.34s; --czas-ruchu:0.8s">
+    <path style="--d:0s; --t:0.3s" fill="#fff" stroke="none" pathLength="1" d="M58 46 H356 V456 H58 Z"/>
+    <path style="--d:0s; --t:0.5s" stroke-width="1.6" pathLength="1" d="M58 46 H356 V456 H58 Z"/>
+    <path style="--d:0.3s; --t:0.5s" stroke="#b9c0c3" stroke-width="1.4" pathLength="1" d="M88 174 H307 M88 196 H293 M88 218 H314 M88 240 H255 M88 262 H302 M88 284 H283 M88 306 H309 M88 328 H231 M88 350 H297 M88 372 H302 M88 394 H266 M88 416 H207 M236 422 H326"/>
+    <path style="--d:5.76s; --t:0.11s" stroke-width="2" pathLength="1" d="M103.1 85.0 H88.0 V112.0 H103.1 M88.0 98.5 H100.4"/>
+    <path style="--d:5.89s; --t:0.11s" stroke-width="2" pathLength="1" d="M108.0 85.0 V112.0 M120.4 95.8 L108.0 106.1 M112.3 102.8 L121.5 112.0"/>
+    <path style="--d:6.02s; --t:0.11s" stroke-width="2" pathLength="1" d="M138.2 98.0 Q136.1 95.8 132.3 95.8 Q126.9 95.8 126.9 100.1 Q126.9 103.9 132.6 104.4 Q138.8 105.0 138.8 108.5 Q138.8 112.0 132.8 112.0 Q128.5 112.0 125.8 109.6"/>
+    <path style="--d:6.15s; --t:0.11s" stroke-width="2" pathLength="1" d="M143.1 95.8 V121.2 M143.1 103.9 Q143.1 95.8 150.1 95.8 Q156.6 95.8 156.6 103.9 Q156.6 112.0 150.1 112.0 Q143.1 112.0 143.1 103.9"/>
+    <path style="--d:6.28s; --t:0.11s" stroke-width="2" pathLength="1" d="M161.4 103.9 H174.9 Q174.9 95.8 168.2 95.8 Q160.9 95.8 160.9 103.9 Q160.9 112.0 168.5 112.0 Q172.8 112.0 174.9 109.3"/>
+    <path style="--d:6.41s; --t:0.11s" stroke-width="2" pathLength="1" d="M179.3 95.8 V112.0 M179.3 102.5 Q180.6 95.8 189.0 95.8"/>
+    <path style="--d:6.54s; --t:0.11s" stroke-width="2" pathLength="1" d="M197.1 87.7 V109.3 Q197.1 112.0 201.4 112.0 M193.3 95.8 H202.5"/>
+    <path style="--d:6.67s; --t:0.11s" stroke-width="2" pathLength="1" d="M206.8 95.8 L213.8 112.0 M220.8 95.8 L211.1 120.6 Q209.8 123.3 206.8 122.8"/>
+    <path style="--d:6.80s; --t:0.11s" stroke-width="2" pathLength="1" d="M226.0 95.8 H238.7 L225.2 112.0 H238.7"/>
+    <path style="--d:6.93s; --t:0.11s" stroke-width="2" pathLength="1" d="M256.5 95.8 V112.0 M256.5 103.9 Q256.5 95.8 250.0 95.8 Q243.0 95.8 243.0 103.9 Q243.0 112.0 250.0 112.0 Q256.5 112.0 256.5 103.9"/>
+    <path style="--d:7.06s; --t:0.18s" stroke-width="1.6" pathLength="1" d="M86 126 H260.5"/>
+  </g>
+  <!-- kartka 3: Pozwolenie, po napisaniu odlatuje -->
+  <g class="odlot" style="--d-ruch:5.46s; --czas-ruchu:0.8s">
+    <path style="--d:0s; --t:0.3s" fill="#fff" stroke="none" pathLength="1" d="M54 42 H352 V452 H54 Z"/>
+    <path style="--d:0s; --t:0.5s" stroke-width="1.6" pathLength="1" d="M54 42 H352 V452 H54 Z"/>
+    <path style="--d:0.3s; --t:0.5s" stroke="#b9c0c3" stroke-width="1.4" pathLength="1" d="M84 170 H303 M84 192 H289 M84 214 H310 M84 236 H251 M84 258 H298 M84 280 H279 M84 302 H305 M84 324 H227 M84 346 H293 M84 368 H298 M84 390 H262 M84 412 H203 M232 418 H322"/>
+    <path style="--d:3.88s; --t:0.11s" stroke-width="2" pathLength="1" d="M84.0 108.0 V81.0 H94.3 Q101.3 81.0 101.3 88.3 Q101.3 95.6 94.3 95.6 H84.0"/>
+    <path style="--d:4.01s; --t:0.11s" stroke-width="2" pathLength="1" d="M113.6 91.8 Q106.1 91.8 106.1 99.9 Q106.1 108.0 113.6 108.0 Q121.0 108.0 121.0 99.9 Q121.0 91.8 113.6 91.8 Z"/>
+    <path style="--d:4.14s; --t:0.11s" stroke-width="2" pathLength="1" d="M126.1 91.8 H138.8 L125.3 108.0 H138.8"/>
+    <path style="--d:4.27s; --t:0.11s" stroke-width="2" pathLength="1" d="M143.1 91.8 L148.0 108.0 L152.8 95.8 L157.7 108.0 L162.6 91.8"/>
+    <path style="--d:4.40s; --t:0.11s" stroke-width="2" pathLength="1" d="M174.3 91.8 Q166.9 91.8 166.9 99.9 Q166.9 108.0 174.3 108.0 Q181.7 108.0 181.7 99.9 Q181.7 91.8 174.3 91.8 Z"/>
+    <path style="--d:4.53s; --t:0.11s" stroke-width="2" pathLength="1" d="M186.1 81.0 V108.0"/>
+    <path style="--d:4.66s; --t:0.11s" stroke-width="2" pathLength="1" d="M192.3 99.9 H205.8 Q205.8 91.8 199.0 91.8 Q191.7 91.8 191.7 99.9 Q191.7 108.0 199.3 108.0 Q203.6 108.0 205.8 105.3"/>
+    <path style="--d:4.79s; --t:0.11s" stroke-width="2" pathLength="1" d="M210.1 91.8 V108.0 M210.1 98.5 Q210.1 91.8 216.8 91.8 Q223.6 91.8 223.6 98.5 V108.0"/>
+    <path style="--d:4.92s; --t:0.11s" stroke-width="2" pathLength="1" d="M227.9 91.8 V108.0 M227.9 84.2 V85.0"/>
+    <path style="--d:5.05s; --t:0.11s" stroke-width="2" pathLength="1" d="M234.1 99.9 H247.6 Q247.6 91.8 240.9 91.8 Q233.6 91.8 233.6 99.9 Q233.6 108.0 241.1 108.0 Q245.5 108.0 247.6 105.3"/>
+    <path style="--d:5.18s; --t:0.18s" stroke-width="1.6" pathLength="1" d="M82 122 H251.6"/>
+  </g>
+  <!-- kartka 2: Podanie, po napisaniu odlatuje -->
+  <g class="odlot" style="--d-ruch:3.58s; --czas-ruchu:0.8s">
+    <path style="--d:0s; --t:0.3s" fill="#fff" stroke="none" pathLength="1" d="M50 38 H348 V448 H50 Z"/>
+    <path style="--d:0s; --t:0.5s" stroke-width="1.6" pathLength="1" d="M50 38 H348 V448 H50 Z"/>
+    <path style="--d:0.3s; --t:0.5s" stroke="#b9c0c3" stroke-width="1.4" pathLength="1" d="M80 166 H299 M80 188 H285 M80 210 H306 M80 232 H247 M80 254 H294 M80 276 H275 M80 298 H301 M80 320 H223 M80 342 H289 M80 364 H294 M80 386 H258 M80 408 H199 M228 414 H318"/>
+    <path style="--d:2.39s; --t:0.11s" stroke-width="2" pathLength="1" d="M80.0 104.0 V77.0 H90.3 Q97.3 77.0 97.3 84.3 Q97.3 91.6 90.3 91.6 H80.0"/>
+    <path style="--d:2.52s; --t:0.11s" stroke-width="2" pathLength="1" d="M109.6 87.8 Q102.1 87.8 102.1 95.9 Q102.1 104.0 109.6 104.0 Q117.0 104.0 117.0 95.9 Q117.0 87.8 109.6 87.8 Z"/>
+    <path style="--d:2.65s; --t:0.11s" stroke-width="2" pathLength="1" d="M134.8 77.0 V104.0 M134.8 95.9 Q134.8 87.8 128.3 87.8 Q121.3 87.8 121.3 95.9 Q121.3 104.0 128.3 104.0 Q134.8 104.0 134.8 95.9"/>
+    <path style="--d:2.78s; --t:0.11s" stroke-width="2" pathLength="1" d="M152.6 87.8 V104.0 M152.6 95.9 Q152.6 87.8 146.2 87.8 Q139.1 87.8 139.1 95.9 Q139.1 104.0 146.2 104.0 Q152.6 104.0 152.6 95.9"/>
+    <path style="--d:2.91s; --t:0.11s" stroke-width="2" pathLength="1" d="M156.9 87.8 V104.0 M156.9 94.5 Q156.9 87.8 163.7 87.8 Q170.4 87.8 170.4 94.5 V104.0"/>
+    <path style="--d:3.04s; --t:0.11s" stroke-width="2" pathLength="1" d="M174.8 87.8 V104.0 M174.8 80.2 V81.0"/>
+    <path style="--d:3.17s; --t:0.11s" stroke-width="2" pathLength="1" d="M181.0 95.9 H194.5 Q194.5 87.8 187.7 87.8 Q180.4 87.8 180.4 95.9 Q180.4 104.0 188.0 104.0 Q192.3 104.0 194.5 101.3"/>
+    <path style="--d:3.30s; --t:0.18s" stroke-width="1.6" pathLength="1" d="M78 118 H198.5"/>
+  </g>
+  <!-- kartka 1: Wniosek, po napisaniu odlatuje -->
+  <g class="odlot" style="--d-ruch:2.09s; --czas-ruchu:0.8s">
+    <path style="--d:0s; --t:0.3s" fill="#fff" stroke="none" pathLength="1" d="M46 34 H344 V444 H46 Z"/>
+    <path style="--d:0s; --t:0.5s" stroke-width="1.6" pathLength="1" d="M46 34 H344 V444 H46 Z"/>
+    <path style="--d:0.3s; --t:0.5s" stroke="#b9c0c3" stroke-width="1.4" pathLength="1" d="M76 162 H295 M76 184 H281 M76 206 H302 M76 228 H243 M76 250 H290 M76 272 H271 M76 294 H297 M76 316 H219 M76 338 H285 M76 360 H290 M76 382 H254 M76 404 H195 M224 410 H314"/>
+    <path style="--d:0.90s; --t:0.11s" stroke-width="2" pathLength="1" d="M76.0 73.0 L82.8 100.0 L89.5 81.1 L96.2 100.0 L103.0 73.0"/>
+    <path style="--d:1.03s; --t:0.11s" stroke-width="2" pathLength="1" d="M107.3 83.8 V100.0 M107.3 90.5 Q107.3 83.8 114.1 83.8 Q120.8 83.8 120.8 90.5 V100.0"/>
+    <path style="--d:1.16s; --t:0.11s" stroke-width="2" pathLength="1" d="M125.1 83.8 V100.0 M125.1 76.2 V77.0"/>
+    <path style="--d:1.29s; --t:0.11s" stroke-width="2" pathLength="1" d="M138.2 83.8 Q130.8 83.8 130.8 91.9 Q130.8 100.0 138.2 100.0 Q145.7 100.0 145.7 91.9 Q145.7 83.8 138.2 83.8 Z"/>
+    <path style="--d:1.42s; --t:0.11s" stroke-width="2" pathLength="1" d="M162.4 86.0 Q160.2 83.8 156.5 83.8 Q151.1 83.8 151.1 88.1 Q151.1 91.9 156.7 92.4 Q162.9 93.0 162.9 96.5 Q162.9 100.0 157.0 100.0 Q152.7 100.0 150.0 97.6"/>
+    <path style="--d:1.55s; --t:0.11s" stroke-width="2" pathLength="1" d="M167.8 91.9 H181.3 Q181.3 83.8 174.5 83.8 Q167.3 83.8 167.3 91.9 Q167.3 100.0 174.8 100.0 Q179.1 100.0 181.3 97.3"/>
+    <path style="--d:1.68s; --t:0.11s" stroke-width="2" pathLength="1" d="M185.6 73.0 V100.0 M198.0 83.8 L185.6 94.1 M189.9 90.8 L199.1 100.0"/>
+    <path style="--d:1.81s; --t:0.18s" stroke-width="1.6" pathLength="1" d="M74 114 H203.1"/>
+  </g>
+<!-- ołówek: grot w punkcie (0, 0), korpus ku górze w prawo -->
+<g class="olowek-dokumenty">
+  <g class="bez-rysowania" transform="rotate(-50)" stroke-width="1.3">
+    <path fill="#fff" d="M0 0 L16 -5 H70 Q78 -5 78 0 Q78 5 70 5 H16 Z"/>
+    <path d="M16 -5 V5 M62 -5 V5 M66 -5 V5 M16 -1.7 H62 M16 1.7 H62"/>
+    <path fill="#2b2b2b" d="M0 0 L5 -1.6 V1.6 Z"/>
+  </g>
+</g>
+</svg>

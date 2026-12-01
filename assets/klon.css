@@ -725,6 +725,25 @@
   }
 }
 
+/* Odlot (kartki przy Pozostałej ofercie): po --d-ruch grupa odlatuje
+   w górę w prawo, obracając się, i znika */
+.szkic-nakladka .odlot {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.szkic-nakladka.rysuj .odlot {
+  animation: odlot var(--czas-ruchu, 0.8s) ease-in forwards;
+  animation-delay: var(--d-ruch, 0s);
+}
+
+@keyframes odlot {
+  to {
+    transform: translate(340px, -580px) rotate(28deg);
+    opacity: 0;
+  }
+}
+
 @keyframes kreska {
   from {
     opacity: 1;

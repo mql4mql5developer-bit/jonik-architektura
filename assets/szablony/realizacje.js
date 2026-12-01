@@ -10,8 +10,8 @@
   Dane wejściowe to tablica kategorii z dane/galerie.json:
     { slug, tytul, akcent, reszta, opis, okladka, zdjecia: [{ plik, alt }] }
 */
-import { naglowek } from './naglowek.js?v=9eaa9278';
-import { WERSJA } from './wersja.js?v=9eaa9278';
+import { naglowek } from './naglowek.js?v=a724dd13';
+import { WERSJA } from './wersja.js?v=a724dd13';
 
 export const ADRES_SERWISU = 'https://jonik-architektura.pl';
 
