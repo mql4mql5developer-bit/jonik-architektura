@@ -7,3 +7,4 @@ v1.2 696105b407cb22a597add48cd6e6847136d561ca Animowane rysunki z dokumentacji o
 v1.3 9f4c104c2bd8888c3ec999bdeed7826f2d767cea Animacje na zdjęciach sekcji, kask z koparką, bez ścieżek na stronach galerii
 v1.4 48f090ed45d9f85985346b8d147e655fa8920d32 Wyraźniejszy przekrój, kask z ukosa, 2 s gotowego rysunku przed zdjęciem
 v1.5 3278560ebafc87fc0b1c1f9e7ea0802b883b658d Animacja przy Świadectwach charakterystyki energetycznej
+v1.6 f255aa18e820ba1dabe4b8ee376adb4bef4ad118 Świadectwo: słońce i księżyc z prawej na lewą, pionowo, gwiazdy, paski mieszczą się w domu

@@ -10,6 +10,7 @@ Każda wersja to nazwany, trwały punkt w historii repozytorium. Nazwy i odpowia
 | v1.3 | Animacje przeniesione na duże zdjęcia sekcji (rysunek, potem zdjęcie), kask z koparką przy Nadzorze budowy, bez ścieżek „Strona główna / …” na stronach galerii. |
 | v1.4 | Wyraźniejszy przekrój bez kresek wymiarowych wokół domu, kask z ukosa, 2 s gotowego rysunku przed pojawieniem się zdjęcia. |
 | v1.5 | Animacja przy Świadectwach charakterystyki energetycznej (dom, klasy G–A, monety, słońce i księżyc). |
+| v1.6 | Poprawiona animacja świadectwa: słońce i księżyc wschodzą z prawej i zachodzą po lewej, stoją pionowo, z księżycem pojawiają się gwiazdy, paski klas mieszczą się w domu. |
 | *najnowsza* | To, co jest teraz w gałęzi main (puste pole wersji przy publikacji). |
 
 ## Jak opublikować starszą wersję
