@@ -139,10 +139,6 @@ ${naglowek('../', 'realizacje')}
       <section class="blok">
         <div class="szerokosc">
           <h1 class="tytul"><b>Nasze</b> realizacje:</h1>
-          <p class="wstep">
-            ${suma} zdjęć z placów budowy i plansz z dokumentacji, pogrupowanych według rodzaju
-            zlecenia.
-          </p>
 
           <div class="galerie" data-karty-galerii>
             <!-- KARTY:START -->
