@@ -181,7 +181,7 @@ html {
   scroll-behavior: smooth;
   /* Kotwice liczone od zwiniętego nagłówka (logo 60% + 20px odstępu + 1px linii),
      bo po przejściu do sekcji nagłówek jest już zwinięty */
-  scroll-padding-top: calc(var(--logo-w, 0px) * 0.4365 + 21px);
+  scroll-padding-top: calc(var(--logo-zw, 0px) * 0.7275 + 21px);
 }
 
 @media (prefers-reduced-motion: reduce) {

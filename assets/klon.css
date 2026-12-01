@@ -28,10 +28,31 @@
    przewijaniu, na każdej szerokości. Cień pojawia się dopiero po
    zjechaniu ze szczytu strony (klasa dodawana w skrypt.js). */
 :root {
-  /* Szerokość logo rośnie płynnie z szerokością okna, bez skoków:
-     118px na telefonie (390px), 203px od 1440px, liniowo pomiędzy.
+  /* Szerokość logo w pozycji startowej (strona na samej górze) rośnie
+     płynnie z szerokością okna, bez skoków: 135px na telefonie (390px),
+     230px od ok. 1450px, liniowo pomiędzy.
      Wysokość logo to 0.7275 szerokości (proporcje pliku 800 x 582). */
-  --logo-w: clamp(118px, calc(88px + 8vw), 203px);
+  --logo-w: clamp(132px, calc(100px + 9vw), 230px);
+  /* Po zwinięciu nagłówka (przewinięcie strony) logo ma stałe, mniejsze
+     wymiary, niezależne od wielkości w pozycji startowej */
+  --logo-zw: calc(clamp(118px, calc(88px + 8vw), 203px) * 0.6);
+}
+
+/* Między 1024 a 1279 px obok logo stoi pełne menu; logo nie może być na
+   tyle szerokie, żeby menu nie zmieściło się w jednym wierszu */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  :root {
+    /* granica rośnie liniowo od 172px (1024) do 198px (1279), żeby przy
+       1280px nie było skoku */
+    --logo-w: min(clamp(132px, calc(100px + 9vw), 230px), calc(10.2vw + 67.6px));
+  }
+}
+
+/* Od 1280 px menu ma większą czcionkę i odstępy, stąd osobny limit */
+@media (min-width: 1280px) and (max-width: 1439px) {
+  :root {
+    --logo-w: min(clamp(132px, calc(100px + 9vw), 230px), calc(100vw - 1082px));
+  }
 }
 
 .naglowek-klon {
@@ -72,11 +93,11 @@
    treść strony nie podskakuje w chwili zwinięcia. Klasę dodaje skrypt.js
    dopiero, gdy ten margines jest już schowany pod nagłówkiem. */
 .naglowek-klon.zwiniety {
-  margin-bottom: calc(var(--logo-w) * 0.7275 * 0.4);
+  margin-bottom: calc((var(--logo-w) - var(--logo-zw)) * 0.7275);
 }
 
 .naglowek-klon.zwiniety .naglowek-klon__logo img {
-  width: calc(var(--logo-w) * 0.6);
+  width: var(--logo-zw);
 }
 
 /* Na desktopie zwija się też prawa kolumna: mniejsze napisy menu, ikony
