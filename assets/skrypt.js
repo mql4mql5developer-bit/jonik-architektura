@@ -50,3 +50,48 @@ document.documentElement.classList.add('js');
 
   elementy.forEach((el) => obserwator.observe(el));
 })();
+
+/* Informacja o ciasteczkach, ta sama treść co na oryginale.
+   Pasek pokazuje się przy pierwszej wizycie. Po kliknięciu ZGODA albo
+   krzyżyka znika i nie wraca, a wybór zapamiętuje przeglądarka. */
+(() => {
+  const KLUCZ = 'jonik-ciasteczka';
+  try {
+    if (localStorage.getItem(KLUCZ)) return;
+  } catch (e) {
+    /* Bez dostępu do pamięci przeglądarki pasek pokaże się przy każdej wizycie */
+  }
+
+  // Ścieżka do polityki liczona od adresu tego pliku, więc działa z każdej podstrony
+  const skrypt = document.currentScript;
+  const polityka = skrypt
+    ? new URL('../polityka-prywatnosci/', skrypt.src).href
+    : '/polityka-prywatnosci/';
+
+  const pasek = document.createElement('div');
+  pasek.className = 'ciasteczka';
+  pasek.setAttribute('role', 'region');
+  pasek.setAttribute('aria-label', 'Informacja o plikach cookie');
+  pasek.innerHTML = `
+    <div class="ciasteczka__tresc">
+      <p class="ciasteczka__tekst">Ta strona korzysta z ciasteczek aby świadczyć usługi na najwyższym poziomie. Dalsze korzystanie ze strony oznacza, że zgadzasz się na ich użycie.</p>
+      <div class="ciasteczka__przyciski">
+        <button type="button" class="ciasteczka__przycisk" data-zgoda>Zgoda</button>
+        <a class="ciasteczka__przycisk" href="${polityka}">Polityka prywatności</a>
+      </div>
+    </div>
+    <button type="button" class="ciasteczka__zamknij" data-zamknij aria-label="Zamknij informację o ciasteczkach">&times;</button>`;
+
+  const zamknij = () => {
+    try {
+      localStorage.setItem(KLUCZ, String(Date.now()));
+    } catch (e) {
+      /* nic: pasek i tak znika do końca tej wizyty */
+    }
+    pasek.remove();
+  };
+
+  pasek.querySelector('[data-zgoda]').addEventListener('click', zamknij);
+  pasek.querySelector('[data-zamknij]').addEventListener('click', zamknij);
+  document.body.appendChild(pasek);
+})();
