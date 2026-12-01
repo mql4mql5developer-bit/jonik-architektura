@@ -224,15 +224,44 @@
     n.classList.add('rysuj');
   }
 
-  const widocznosc = new IntersectionObserver(
-    (wpisy) => {
-      for (const wpis of wpisy) {
-        if (wpis.isIntersecting) start(wpis.target);
-        else wpis.target.classList.remove('rysuj');
+  const naglowek = document.querySelector('.naglowek-klon');
+  const gotowe = new Set();
+
+  /* Animacja rusza dopiero wtedy, gdy całe pole jest widoczne (pod
+     przyklejonym nagłówkiem, w granicach ekranu), a zeruje się, gdy pole
+     całkiem zniknie z ekranu. Pole wyższe niż widoczny obszar startuje,
+     gdy go wypełnia. Dzięki temu kawałek pola widoczny od razu po wejściu
+     na stronę (np. na telefonie) nie uruchamia animacji. */
+  function sprawdz() {
+    const gora = naglowek ? Math.max(0, naglowek.getBoundingClientRect().bottom) : 0;
+    const dol = window.innerHeight;
+    for (const n of gotowe) {
+      const r = n.getBoundingClientRect();
+      const cala =
+        (r.top >= gora - 2 && r.bottom <= dol + 2) ||
+        (r.height > dol - gora && r.top <= gora + 2 && r.bottom >= dol - 2);
+      const poza = r.bottom <= gora || r.top >= dol;
+      if (cala && n.dataset.stan !== 'gra') {
+        n.dataset.stan = 'gra';
+        start(n);
+      } else if (poza && n.dataset.stan === 'gra') {
+        n.dataset.stan = '';
+        n.classList.remove('rysuj');
       }
-    },
-    { threshold: 0.35 }
-  );
+    }
+  }
+
+  let zaplanowane = false;
+  const planuj = () => {
+    if (zaplanowane) return;
+    zaplanowane = true;
+    requestAnimationFrame(() => {
+      zaplanowane = false;
+      sprawdz();
+    });
+  };
+  window.addEventListener('scroll', planuj, { passive: true });
+  window.addEventListener('resize', planuj);
 
   const ladowanie = new IntersectionObserver(
     (wpisy) => {
@@ -241,8 +270,8 @@
         ladowanie.unobserve(wpis.target);
         wczytaj(wpis.target).then((ok) => {
           if (ok) {
-            wpis.target.dataset.gotowa = '';
-            widocznosc.observe(wpis.target);
+            gotowe.add(wpis.target);
+            sprawdz();
           }
         });
       }
@@ -251,11 +280,16 @@
   );
   nakladki.forEach((n) => ladowanie.observe(n));
 
-  // Wybór sekcji w menu: animacja od nowa, także gdy sekcja już jest na ekranie
+  /* Wybór sekcji w menu: animacja od nowa. Pole jest zerowane od razu,
+     a rusza, gdy po przewinięciu znajdzie się w całości na ekranie (albo
+     natychmiast, jeśli już tam jest). */
   document.addEventListener('click', (e) => {
     const link = e.target.closest('a[href*="#"]');
     if (!link || link.pathname.replace(/index\.html$/, '') !== location.pathname.replace(/index\.html$/, '')) return;
     const n = document.getElementById(decodeURIComponent(link.hash.slice(1)))?.querySelector('.szkic-nakladka');
-    if (n && 'gotowa' in n.dataset) start(n);
+    if (!n || !gotowe.has(n)) return;
+    n.dataset.stan = '';
+    n.classList.remove('rysuj');
+    planuj();
   });
 })();
