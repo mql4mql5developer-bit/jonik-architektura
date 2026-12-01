@@ -521,8 +521,8 @@
 }
 
 /* ---------------------------------------------------------------- */
-/* Animowane szkice: rzut przy Adaptacjach, elewacja domu przy       */
-/* Projektach indywidualnych                                         */
+/* Animowane rysunki z dokumentacji: rzut przy Adaptacjach,          */
+/* przekrój przy Projektach indywidualnych                           */
 /* ---------------------------------------------------------------- */
 
 /* Po prawej stronie pierwszego akapitu, tekst opływa go z lewej.
@@ -540,64 +540,56 @@
   }
 }
 
-.szkic-planu svg {
+.szkic-planu svg,
+.szkic-planu img {
   display: block;
   width: 100%;
   height: auto;
-  overflow: visible;
 }
 
-.szkic-planu path {
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* Grubości kresek w jednostkach rysunku; na wąskim ekranie rysunek jest
-   mniejszy, więc kreski są względnie grubsze, żeby nie znikały */
-.szkic-planu .sciana { stroke: var(--czern); stroke-width: 6; stroke-linecap: square; }
-.szkic-planu .scianka { stroke: var(--czern); stroke-width: 3.4; }
-.szkic-planu .okno { stroke: var(--petrol); stroke-width: 1.8; }
-.szkic-planu .drzwi { stroke: var(--petrol); stroke-width: 1.8; }
-.szkic-planu .detal { stroke: var(--petrol); stroke-width: 1.6; }
-.szkic-planu .wymiar { stroke: #9aa3a7; stroke-width: 1.4; }
-
-@media (min-width: 1024px) {
-  .szkic-planu .sciana { stroke-width: 4; }
-  .szkic-planu .scianka { stroke-width: 2.2; }
-  .szkic-planu .okno,
-  .szkic-planu .drzwi { stroke-width: 1.2; }
-  .szkic-planu .detal { stroke-width: 1; }
-  .szkic-planu .wymiar { stroke-width: 0.9; }
-}
-
-/* Rysowanie: każda kreska ma długość 1 (pathLength), więc przesunięcie
-   kreskowania z 1 do 0 rysuje ją od początku do końca. Etap (--o) ustala
-   opóźnienie: obrys, ściany, okna, drzwi, detale, wymiary. Bez JavaScriptu
-   i przy ograniczeniu ruchu rysunek jest od razu kompletny. */
+/* Rysowanie: każda ścieżka ma długość 1 (pathLength), więc przesunięcie
+   kreskowania z 1 do 0 obrysowuje jej elementy od początku do końca, po
+   czym wypełnienie się pojawia, a obrys znika. Opóźnienie --d zapisał
+   skrypt narzedzia/szkic-z-rysunku.py: najpierw ściany, potem linie,
+   czerwone zmiany adaptacji, na końcu napisy; w każdej warstwie od
+   największych elementów. Bez JavaScriptu i przy ograniczeniu ruchu
+   widać od razu gotowy rysunek. */
 @media (prefers-reduced-motion: no-preference) {
-  /* Kreska czekająca na swoją kolej jest niewidoczna: inaczej zaokrąglone
-     końcówki zostawiałyby kropki w miejscach jeszcze nienarysowanych linii */
-  .js .szkic-planu path {
+  .js .szkic-rysunek svg path {
+    fill-opacity: 0;
+    stroke-opacity: 0;
+    stroke-width: 9;
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
-    opacity: 0;
   }
 
-  .js .szkic-planu.rysuj path {
-    animation: kreslenie 1.1s ease-in-out forwards;
-    animation-delay: calc(var(--o) * 0.85s);
+  .js .szkic-rysunek.rysuj svg path {
+    animation: rysunek 1.4s ease-in-out forwards;
+    animation-delay: var(--d);
   }
 }
 
-@keyframes kreslenie {
-  from {
-    stroke-dashoffset: 1;
-    opacity: 1;
+@media (min-width: 1024px) {
+  .js .szkic-rysunek svg path {
+    stroke-width: 5;
   }
-  to {
+}
+
+@keyframes rysunek {
+  0% {
+    stroke-opacity: 1;
+    stroke-dashoffset: 1;
+    fill-opacity: 0;
+  }
+  55% {
+    stroke-opacity: 1;
     stroke-dashoffset: 0;
-    opacity: 1;
+    fill-opacity: 0;
+  }
+  100% {
+    stroke-opacity: 0;
+    stroke-dashoffset: 0;
+    fill-opacity: 1;
   }
 }
 

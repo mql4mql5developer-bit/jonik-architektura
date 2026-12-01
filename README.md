@@ -176,3 +176,9 @@ node narzedzia/wersja-zasobow.mjs .
 ```
 
 Dopisuje numer wersji do adresów stylów i skryptów (`styl.css?v=…`), żeby po zmianie wyglądu przeglądarki nie brały starych plików z pamięci podręcznej. Publikacja na GitHub Pages robi to sama przed każdym wdrożeniem; ręcznie warto go uruchomić po zmianie plików w `assets/`, zwłaszcza przed wgraniem strony na zwykły hosting.
+
+```bash
+python3 narzedzia/szkic-z-rysunku.py <obraz.jpg> assets/szkice/<nazwa>.svg --wycinek x1,y1,x2,y2
+```
+
+Zamienia zeskanowany rysunek z dokumentacji na animowany SVG: najpierw grube ściany, potem cienkie linie, czerwone zmiany adaptacji i napisy, w każdej warstwie od największych elementów. Tak powstały rysunki przy Adaptacjach (`rzut.svg`, wycinek `290,320,1540,1225`, `--prog 175`) i przy Projektach indywidualnych (`przekroj.svg`, wycinek `90,300,1990,1145`, `--prog 200 --grubosc 5`), oba z galerii Adaptacji. Wymaga `pip install opencv-python-headless numpy`. Na stronie rysunek wstawia się elementem `<figure class="szkic-planu szkic-rysunek" data-szkic="…">`, a doczytanie i animację obsługuje `assets/klon.js`.

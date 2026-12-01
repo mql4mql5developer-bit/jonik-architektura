@@ -11,8 +11,8 @@
     <link rel="canonical" href="https://jonik-architektura.pl/" />
     <link rel="preload" href="assets/fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/poppins-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/styl.css?v=24da7c92" />
-    <link rel="stylesheet" href="assets/klon.css?v=24da7c92" />
+    <link rel="stylesheet" href="assets/styl.css?v=118cd102" />
+    <link rel="stylesheet" href="assets/klon.css?v=118cd102" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pl_PL" />
@@ -202,35 +202,11 @@
 
           <div class="blok__tresc">
             <h2 data-tekst="t1" class="tytul"><b>Adaptacje</b> projektów:</h2>
-            <!-- Rysunek rzutu domu rysowany kreska po kresce: obrys, ściany działowe,
-                 okna, drzwi, detale, wymiary. Style i uruchamianie: klon.css, klon.js -->
-            <figure class="szkic-planu" aria-hidden="true">
-              <svg viewBox="0 0 196 240" focusable="false">
-                <path class="sciana" style="--o: 0" pathLength="1" d="M90 230 H20 V20 H180 V230 H110" />
-                <path class="scianka" style="--o: 1" pathLength="1" d="M120 20 V40 M120 56 V112 M120 126 V170 M120 186 V230" />
-                <path class="scianka" style="--o: 1" pathLength="1" d="M120 80 H180 M120 130 H180" />
-                <path class="scianka" style="--o: 1" pathLength="1" d="M20 110 H86 M104 110 H120" />
-                <path class="scianka" style="--o: 1" pathLength="1" d="M70 110 V140 M70 156 V230" />
-                <path class="okno" style="--o: 2" pathLength="1" d="M38 17 H92 M38 23 H92 M134 17 H166 M134 23 H166" />
-                <path class="okno" style="--o: 2" pathLength="1" d="M17 40 V92 M23 40 V92 M17 160 V206 M23 160 V206" />
-                <path class="okno" style="--o: 2" pathLength="1" d="M177 96 V116 M183 96 V116 M177 168 V212 M183 168 V212" />
-                <path class="drzwi" style="--o: 3" pathLength="1" d="M120 56 H136 A16 16 0 0 0 120 40" />
-                <path class="drzwi" style="--o: 3" pathLength="1" d="M120 126 H134 A14 14 0 0 0 120 112" />
-                <path class="drzwi" style="--o: 3" pathLength="1" d="M120 186 H136 A16 16 0 0 0 120 170" />
-                <path class="drzwi" style="--o: 3" pathLength="1" d="M86 110 V92 A18 18 0 0 1 104 110" />
-                <path class="drzwi" style="--o: 3" pathLength="1" d="M70 156 H54 A16 16 0 0 1 70 140" />
-                <path class="drzwi" style="--o: 3" pathLength="1" d="M90 230 V210 A20 20 0 0 1 110 230" />
-                <path class="detal" style="--o: 4" pathLength="1" d="M124 30 H168 V76" />
-                <path class="detal" style="--o: 4" pathLength="1" d="M146 25 m-4 0 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0" />
-                <path class="detal" style="--o: 4" pathLength="1" d="M154 84 H176 V110 H154 Z M158 88 H172 V106 H158 Z" />
-                <path class="detal" style="--o: 4" pathLength="1" d="M126 118 m0 0 a5 4 0 1 0 10 0 a5 4 0 1 0 -10 0" />
-                <path class="detal" style="--o: 4" pathLength="1" d="M134 192 H174 V226 H134 Z M134 200 H174" />
-                <path class="detal" style="--o: 4" pathLength="1" d="M26 192 H60 V226 H26 Z M26 200 H60" />
-                <path class="detal" style="--o: 4" pathLength="1" d="M28 50 H38 V96 H28 Z" />
-                <path class="detal" style="--o: 4" pathLength="1" d="M72 64 m-11 0 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0" />
-                <path class="wymiar" style="--o: 5" pathLength="1" d="M20 8 H180 M20 4 V12 M120 4 V12 M180 4 V12" />
-                <path class="wymiar" style="--o: 5" pathLength="1" d="M8 20 V230 M4 20 H12 M4 110 H12 M4 230 H12" />
-              </svg>
+            <!-- Rzut budynku z dokumentacji adaptacji rysowany kreska po kresce: ściany, linie, zmiany adaptacji
+                 (na czerwono), napisy. Plik SVG powstał z rysunku w galerii skryptem
+                 narzedzia/szkic-z-rysunku.py; doczytuje go i animuje klon.js. -->
+            <figure class="szkic-planu szkic-rysunek" data-szkic="assets/szkice/rzut.svg?v=118cd102" aria-hidden="true">
+              <img src="assets/szkice/rzut.svg?v=118cd102" alt="" width="1250" height="905" loading="lazy" />
             </figure>
             <p data-tekst="t2">
               Adaptacja projektu jest niezbędnym etapem w procesie uzyskania pozwolenia na budowę
@@ -270,28 +246,11 @@
 
           <div class="blok__tresc">
             <h2 data-tekst="t5" class="tytul"><b>Projekty</b> indywidualne:</h2>
-            <!-- Rysunek elewacji domu rysowany kreska po kresce: obrys, dach i komin,
-                 okna i drzwi, podziały, pokrycie dachu, wymiary. Style: klon.css -->
-            <figure class="szkic-planu szkic-planu--dom" aria-hidden="true">
-              <svg viewBox="0 0 220 200" focusable="false">
-                <path class="sciana" style="--o: 0" pathLength="1" d="M30 180 V95 M190 95 V180 M30 180 H190" />
-                <path class="sciana" style="--o: 0" pathLength="1" d="M16 104 L110 38 L204 104" />
-                <path class="scianka" style="--o: 1" pathLength="1" d="M22 100 L110 44 L198 100" />
-                <path class="scianka" style="--o: 1" pathLength="1" d="M146 63 V46 H160 V73 M143 46 H163" />
-                <path class="scianka" style="--o: 1" pathLength="1" d="M6 180 H214" />
-                <path class="okno" style="--o: 2" pathLength="1" d="M46 124 H76 V156 H46 Z M144 124 H174 V156 H144 Z" />
-                <path class="okno" style="--o: 2" pathLength="1" d="M98 180 V128 H122 V180" />
-                <path class="okno" style="--o: 2" pathLength="1" d="M99 68 H121 V88 H99 Z" />
-                <path class="detal" style="--o: 3" pathLength="1" d="M61 124 V156 M46 140 H76 M159 124 V156 M144 140 H174 M110 68 V88" />
-                <path class="detal" style="--o: 3" pathLength="1" d="M43 159 H79 M141 159 H177 M96 91 H124" />
-                <path class="detal" style="--o: 3" pathLength="1" d="M102 134 H118 V158 H102 Z M115 166 H118" />
-                <path class="detal" style="--o: 3" pathLength="1" d="M90 124 H130 M92 124 V120 H128 V124" />
-                <path class="detal" style="--o: 4" pathLength="1" d="M85 60 H135 M66 72 H99 M121 72 H146 M47 84 H99 M121 84 H173" />
-                <path class="detal" style="--o: 4" pathLength="1" d="M30 172 H98 M122 172 H190" />
-                <path class="detal" style="--o: 4" pathLength="1" d="M92 180 V176 H128 V180" />
-                <path class="wymiar" style="--o: 5" pathLength="1" d="M30 192 H190 M30 188 V196 M110 188 V196 M190 188 V196" />
-                <path class="wymiar" style="--o: 5" pathLength="1" d="M210 38 V180 M206 38 H214 M206 102 H214 M206 180 H214" />
-              </svg>
+            <!-- Przekrój domu z dokumentacji rysowany kreska po kresce: ściany, linie, zmiany adaptacji
+                 (na czerwono), napisy. Plik SVG powstał z rysunku w galerii skryptem
+                 narzedzia/szkic-z-rysunku.py; doczytuje go i animuje klon.js. -->
+            <figure class="szkic-planu szkic-rysunek" data-szkic="assets/szkice/przekroj.svg?v=118cd102" aria-hidden="true">
+              <img src="assets/szkice/przekroj.svg?v=118cd102" alt="" width="1900" height="845" loading="lazy" />
             </figure>
             <p data-tekst="t6">
               Indywidualny projekt domu uwzględnia szczegółowe potrzeby mieszkańców, często trudną
@@ -733,7 +692,7 @@
       </div>
     </footer>
 
-    <script src="assets/skrypt.js?v=24da7c92" defer></script>
-    <script src="assets/klon.js?v=24da7c92" defer></script>
+    <script src="assets/skrypt.js?v=118cd102" defer></script>
+    <script src="assets/klon.js?v=118cd102" defer></script>
   </body>
 </html>

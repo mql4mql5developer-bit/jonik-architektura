@@ -40,7 +40,7 @@ const bezWersji = (tekst) =>
 // Skrót z zawartości wszystkich stylów i skryptów (bez samych numerów wersji)
 const zasoby = [];
 for await (const p of pliki(path.join(KORZEN, 'assets'))) {
-  if (/\.(css|js)$/.test(p) && !p.endsWith(`szablony${path.sep}wersja.js`)) zasoby.push(p);
+  if (/\.(css|js|svg)$/.test(p) && !p.endsWith(`szablony${path.sep}wersja.js`)) zasoby.push(p);
 }
 zasoby.sort();
 const skrot = createHash('sha1');
@@ -71,6 +71,7 @@ for await (const p of pliki(KORZEN)) {
       t
         .replace(/((?:href|src)="(?:\.\.\/)*assets\/[a-z-]+\.(?:css|js))(?:\?v=[0-9a-f]+)?"/g, `$1?v=${WERSJA}"`)
         .replace(/(from '(?:\.\.\/)*assets\/admin\.js)(?:\?v=[0-9a-f]+)?'/g, `$1?v=${WERSJA}'`)
+        .replace(/((?:src|data-szkic)="(?:\.\.\/)*assets\/szkice\/[a-z-]+\.svg)(?:\?v=[0-9a-f]+)?"/g, `$1?v=${WERSJA}"`)
     );
   }
 }

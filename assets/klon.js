@@ -188,27 +188,61 @@
 })();
 
 /* ------------------------------------------------------------------ */
-/* Szkic rzutu: rysowanie po wejściu w pole widzenia                   */
+/* Rysunki z dokumentacji: doczytanie i rysowanie w polu widzenia      */
 /* ------------------------------------------------------------------ */
 (() => {
-  const szkice = document.querySelectorAll('.szkic-planu');
+  const szkice = [...document.querySelectorAll('.szkic-planu')];
   if (!szkice.length) return;
 
-  const rysuj = (el) => el.classList.add('rysuj');
+  /* Rysunek (kilkaset KB) doczytuje się dopiero przy zbliżaniu do sekcji
+     i trafia do strony jako SVG, żeby dało się animować jego elementy.
+     Do tego czasu, a także przy błędzie, widać zwykły obrazek. */
+  async function wczytaj(el) {
+    const adres = el.dataset.szkic;
+    if (!adres) return true;
+    try {
+      const odpowiedz = await fetch(adres);
+      if (!odpowiedz.ok) return false;
+      const dok = new DOMParser().parseFromString(await odpowiedz.text(), 'image/svg+xml');
+      const svg = dok.documentElement;
+      if (svg.nodeName.toLowerCase() !== 'svg') return false;
+      el.replaceChildren(document.importNode(svg, true));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   if (!('IntersectionObserver' in window)) {
-    szkice.forEach(rysuj);
+    szkice.forEach(async (el) => {
+      if (await wczytaj(el)) el.classList.add('rysuj');
+    });
     return;
   }
 
-  const obserwator = new IntersectionObserver(
+  const rysowanie = new IntersectionObserver(
     (wpisy) => {
       for (const wpis of wpisy) {
         if (!wpis.isIntersecting) continue;
-        rysuj(wpis.target);
-        obserwator.unobserve(wpis.target);
+        wpis.target.classList.add('rysuj');
+        rysowanie.unobserve(wpis.target);
       }
     },
     { threshold: 0.5 }
   );
-  szkice.forEach((el) => obserwator.observe(el));
+
+  const ladowanie = new IntersectionObserver(
+    (wpisy) => {
+      for (const wpis of wpisy) {
+        if (!wpis.isIntersecting) continue;
+        ladowanie.unobserve(wpis.target);
+        wczytaj(wpis.target).then((ok) => {
+          if (ok) rysowanie.observe(wpis.target);
+        });
+      }
+    },
+    { rootMargin: '600px 0px' }
+  );
+
+  szkice.forEach((el) => ladowanie.observe(el));
 })();
