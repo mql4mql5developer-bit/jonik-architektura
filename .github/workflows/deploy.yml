@@ -35,15 +35,25 @@ jobs:
       name: github-pages
       url: ${{ steps.wdrozenie.outputs.page_url }}
     steps:
+      # Pełna historia, żeby dało się przełączyć na starszą wersję
       - uses: actions/checkout@v5
         with:
-          ref: ${{ inputs.wersja || github.sha }}
+          fetch-depth: 0
 
-      - name: Publikowana wersja
+      # Nazwa wersji (np. v1.0) zamieniana na zapis w historii według pliku
+      # wersje.txt; można też podać bezpośrednio skrót zapisu (commit)
+      - name: Wybór wersji
         env:
-          WERSJA: ${{ inputs.wersja || 'najnowsza z main' }}
+          WERSJA: ${{ inputs.wersja }}
         run: |
-          echo "Publikowana wersja: $WERSJA ($(git rev-parse --short HEAD))"
+          if [ -n "$WERSJA" ]; then
+            ZAPIS=$(awk -v w="$WERSJA" '$1 == w { print $2 }' wersje.txt)
+            ZAPIS=${ZAPIS:-$WERSJA}
+            git checkout --detach "$ZAPIS"
+            echo "Publikowana wersja: $WERSJA ($(git rev-parse --short HEAD))"
+          else
+            echo "Publikowana wersja: najnowsza z main ($(git rev-parse --short HEAD))"
+          fi
 
       - uses: actions/configure-pages@v5
 

@@ -1,6 +1,6 @@
 # Wersje strony
 
-Każda wersja to nazwany punkt w historii repozytorium (tag git). Można do niej wrócić w dowolnej chwili.
+Każda wersja to nazwany, trwały punkt w historii repozytorium. Nazwy i odpowiadające im zapisy są w pliku `wersje.txt`. Do każdej wersji można wrócić w dowolnej chwili.
 
 | Wersja | Co zawiera |
 |---|---|
@@ -10,7 +10,7 @@ Każda wersja to nazwany punkt w historii repozytorium (tag git). Można do niej
 | v1.3 | Animacje przeniesione na duże zdjęcia sekcji (rysunek, potem zdjęcie), kask z koparką przy Nadzorze budowy, bez ścieżek „Strona główna / …” na stronach galerii. |
 | v1.4 | Wyraźniejszy przekrój bez kresek wymiarowych wokół domu, kask z ukosa, 2 s gotowego rysunku przed pojawieniem się zdjęcia. |
 | v1.5 | Animacja przy Świadectwach charakterystyki energetycznej (dom, klasy G–A, monety, słońce i księżyc). |
-| v1.6 | Wersjonowanie: ta lista i publikowanie wybranej wersji z GitHuba. |
+| *najnowsza* | To, co jest teraz w gałęzi main (puste pole wersji przy publikacji). |
 
 ## Jak opublikować starszą wersję
 
@@ -24,11 +24,4 @@ Każda wersja to nazwany punkt w historii repozytorium (tag git). Można do niej
 
 ## Jak dodać nową wersję
 
-Po większej zmianie (programista):
-
-```bash
-git tag -a v1.7 -m "Krótki opis zmian"
-git push origin v1.7
-```
-
-i dopisz wiersz do tabeli powyżej.
+Po większej zmianie dopisz wiersz do pliku `wersje.txt`: nazwę (np. `v1.6`), pełny skrót zapisu z historii (`git rev-parse HEAD`) i krótki opis, oraz wiersz do tabeli powyżej. Najprościej poprosić o to programistę („zapisz obecny stan jako nową wersję”).

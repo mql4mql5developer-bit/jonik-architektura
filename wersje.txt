@@ -1,0 +1,9 @@
+# Nazwane wersje strony: nazwa, zapis w historii repozytorium (commit), opis.
+# Publikacja na GitHub Pages (uruchomienie ręczne) zamienia nazwę na zapis.
+# Opis dla ludzi jest w WERSJE.md.
+v1.0 bf31b5743f6fe84dab6dbc6e673a202046aca729 Wersja bazowa, sprzed animacji
+v1.1 27102cc33f7e2710ebd16c9ef672ad1bb44ab400 Pierwszy prosty rysunek rzutu przy Adaptacjach
+v1.2 696105b407cb22a597add48cd6e6847136d561ca Animowane rysunki z dokumentacji obok tekstu, bez napisów
+v1.3 9f4c104c2bd8888c3ec999bdeed7826f2d767cea Animacje na zdjęciach sekcji, kask z koparką, bez ścieżek na stronach galerii
+v1.4 48f090ed45d9f85985346b8d147e655fa8920d32 Wyraźniejszy przekrój, kask z ukosa, 2 s gotowego rysunku przed zdjęciem
+v1.5 3278560ebafc87fc0b1c1f9e7ea0802b883b658d Animacja przy Świadectwach charakterystyki energetycznej
