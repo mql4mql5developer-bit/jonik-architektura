@@ -11,3 +11,4 @@ v1.6 f255aa18e820ba1dabe4b8ee376adb4bef4ad118 Świadectwo: słońce i księżyc 
 v1.7 02289cb8617c83c5c0e56ac749b7dca0b7b86657 Animacja mapy przy Obszarze działania (powiaty jak puzzle), animacje startują przy w pełni widocznym polu
 v1.8 20a2e293c970af0c9e870cff7cdffe66eb0466e6 Pozostała oferta: ołówek pisze nagłówki odlatujących kartek; monety przy świadectwie w różnych miejscach; 1 s przerwy przed zdjęciem
 v1.9 3a9feffdbf91dee93bbd4a8df1d2e45b1eca03b4 Zdjęcie przy Pozostałej ofercie tej samej wysokości co pozostałe
+v1.10 f04cf6de2060be308763a963a139f017fb45cc41 Mapa w animacji: podpisy głównych miast na spadających powiatach
