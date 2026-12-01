@@ -13,6 +13,7 @@ Każda wersja to nazwany, trwały punkt w historii repozytorium. Nazwy i odpowia
 | v1.6 | Poprawiona animacja świadectwa: słońce i księżyc wschodzą z prawej i zachodzą po lewej, stoją pionowo, z księżycem pojawiają się gwiazdy, paski klas mieszczą się w domu. |
 | v1.7 | Animacja przy Obszarze działania: ołówkowe obrysy powiatów z głównymi miastami spadają i układają się jak puzzle, potem mapa. Wszystkie animacje startują dopiero, gdy pole jest w całości widoczne (także po wyborze z menu). |
 | v1.8 | Animacja przy Pozostałej ofercie: ołówek pisze w nagłówkach kolejnych kartek (Wniosek, Podanie, Pozwolenie, Ekspertyza, Badanie), a zapisane kartki odlatują. Kolumny monet przy świadectwie w różnych miejscach, zasłaniające to, co za nimi. We wszystkich animacjach 1 s gotowego rysunku przed zdjęciem. |
+| v1.9 | Zdjęcie (i animacja) przy Pozostałej ofercie tej samej wysokości co pozostałe zdjęcia sekcji, proporcjonalnie węższe, mieści się na jednym ekranie. |
 | *najnowsza* | To, co jest teraz w gałęzi main (puste pole wersji przy publikacji). |
 
 ## Jak opublikować starszą wersję
