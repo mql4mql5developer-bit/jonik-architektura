@@ -136,6 +136,8 @@ def main():
     a.add_argument('--paczki', type=int, default=22, help='liczba ścieżek na warstwę')
     a.add_argument('--odcinek', type=int, default=25, help='min. długość kreski uznanej za linię (dłuższa niż kreski liter)')
     a.add_argument('--ksztalt', type=int, default=40, help='min. rozmiar kształtu innego niż odcinek (łuk, mebel)')
+    a.add_argument('--pogrubienie', type=int, default=0, help='poszerzenie czarnych linii w pikselach skanu')
+    a.add_argument('--kolor-linii', default='', help='kolor ścian i linii zamiast domyślnych, np. #111111')
     a.add_argument('--z-tekstem', action='store_true', help='dołącz napisy i liczby jako ostatnią warstwę')
     a.add_argument('--eps', type=float, default=0.8, help='dokładność upraszczania konturów')
     arg = a.parse_args()
@@ -145,6 +147,7 @@ def main():
     szer, wys = x2 - x1, y2 - y1
 
     grube, cienkie, czerwien = maski(obraz, arg.grubosc, arg.prog)
+
     if arg.z_tekstem:
         linie, tekst_c = rozdziel_drobne(cienkie, arg.tekst)
         czerwone, tekst_r = rozdziel_drobne(czerwien, arg.tekst)
@@ -152,6 +155,13 @@ def main():
         linie = same_linie(cienkie, arg.odcinek, arg.ksztalt)
         czerwone = same_linie(czerwien, arg.odcinek, arg.ksztalt)
         tekst_c = tekst_r = np.zeros_like(cienkie)
+
+    if arg.pogrubienie:
+        # Cieńsze skany: czarne linie poszerzone (już po odsianiu napisów),
+        # żeby były wyraźne po zmniejszeniu rysunku na stronie
+        jadro = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * arg.pogrubienie + 1,) * 2)
+        grube = cv2.dilate(grube, jadro)
+        linie = cv2.bitwise_and(cv2.dilate(linie, jadro), cv2.bitwise_not(grube))
     tekst = cv2.bitwise_or(tekst_c, tekst_r)
 
     warstwy = {
@@ -168,6 +178,8 @@ def main():
     for nazwa, grupy in warstwy.items():
         etap = 'tekst' if nazwa.startswith('tekst') else nazwa
         kolor = KOLORY['czerwone'] if nazwa == 'tekst_r' else KOLORY[etap]
+        if arg.kolor_linii and etap in ('sciany', 'linie'):
+            kolor = arg.kolor_linii
         if not grupy:
             continue
         start, czas = ETAPY[etap]
