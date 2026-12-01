@@ -186,3 +186,29 @@
   pokaz(0);
   zrestartuj();
 })();
+
+/* ------------------------------------------------------------------ */
+/* Szkic rzutu: rysowanie po wejściu w pole widzenia                   */
+/* ------------------------------------------------------------------ */
+(() => {
+  const szkice = document.querySelectorAll('.szkic-planu');
+  if (!szkice.length) return;
+
+  const rysuj = (el) => el.classList.add('rysuj');
+  if (!('IntersectionObserver' in window)) {
+    szkice.forEach(rysuj);
+    return;
+  }
+
+  const obserwator = new IntersectionObserver(
+    (wpisy) => {
+      for (const wpis of wpisy) {
+        if (!wpis.isIntersecting) continue;
+        rysuj(wpis.target);
+        obserwator.unobserve(wpis.target);
+      }
+    },
+    { threshold: 0.5 }
+  );
+  szkice.forEach((el) => obserwator.observe(el));
+})();
