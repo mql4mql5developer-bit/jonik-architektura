@@ -5,7 +5,7 @@
 
   Wszystkie wartości pochodzą z pomiaru oryginału, nie z oszacowania:
 
-    nagłówek strony    156px, biały, logo z lewej, menu z prawej
+    nagłówek strony    logo + 10px góra i dół, biały, logo z lewej, menu z prawej
     hero               89vh, pokaz slajdów (3 zdjęcia), czarna nakładka 20%,
                        H1 100px i H2 35px, oba białe z cieniem 0 0 10px
     sekcja treści      kontener 1272px: zdjęcie 576px i tekst 540px,
@@ -36,37 +36,25 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  min-height: 120px;
+  /* Jak w oryginale: wysokość paska wyznacza logo plus 10px góra i dół */
+  padding-block: 10px;
 }
 
-@media (min-width: 1024px) {
-  .naglowek-klon__pas {
-    min-height: 156px;
-  }
+/* Logo skaluje się z szerokością ekranu, wartości zmierzone na oryginale:
+   ok. 30% szerokości na telefonie (118px przy 390px),
+   ok. 14.7% od 768px (139px przy 945px), najwyżej 203px (147px wysokości). */
+.naglowek-klon__logo {
+  flex-shrink: 0;
 }
 
-/* Wysokość znaku dobrana tak, żeby zostawał zapas w pasku menu:
-   118px w pasku 156px daje po 19px góra i dół, więc logo go nie rozpycha.
-   Na węższych ekranach oryginał trzyma logo około 100px wysokości,
-   żeby napis pod znakiem był czytelny; 58px było zdecydowanie za mało. */
 .naglowek-klon__logo img {
-  height: 100px;
-  width: auto;
+  width: 30.5vw;
+  height: auto;
 }
 
-@media (max-width: 479px) {
-  .naglowek-klon__pas {
-    min-height: 104px;
-  }
-
+@media (min-width: 768px) {
   .naglowek-klon__logo img {
-    height: 86px;
-  }
-}
-
-@media (min-width: 1024px) {
-  .naglowek-klon__logo img {
-    height: 118px;
+    width: min(14.7vw, 203px);
   }
 }
 
@@ -210,13 +198,21 @@
 
 .hero {
   position: relative;
-  min-height: 89vh;
+  /* Oryginał: 50vh na telefonie, 89vh od 768px */
+  min-height: 50vh;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 5em 1.25rem;
+  padding: 3em 1em;
   text-align: center;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    min-height: 89vh;
+    padding: 5em 1.25rem;
+  }
 }
 
 .hero__slajdy {
