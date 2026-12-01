@@ -126,20 +126,49 @@
   padding: 0;
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 1px;
 }
 
+/* Wymiary z oryginału: Jost 16px wersalikami, 13px góra i dół, 20px po bokach.
+   Poniżej 1440px odstępy i czcionka są mniejsze, bo mamy o jedną pozycję
+   więcej (Wybrane miasta) i inaczej menu nie zmieściłoby się w jednym wierszu. */
 .menu-klon a {
   display: block;
-  padding: 10px 13px;
+  padding: 13px 8px;
   font-family: 'Jost', sans-serif;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 400;
-  color: var(--czern-menu);
+  line-height: 20px;
+  text-transform: uppercase;
+  color: #212121;
   text-decoration: none;
   white-space: nowrap;
   border-bottom: 2px solid transparent;
   transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+@media (min-width: 1280px) {
+  .menu-klon a {
+    padding-inline: 14px;
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .menu-klon a {
+    padding-inline: 20px;
+  }
+}
+
+/* Pionowa kreska między pozycjami, jak w oryginale */
+.menu-klon > ul > li + li::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 50%;
+  height: 14px;
+  margin-top: -7px;
+  border-left: 1px solid #7a7a7a;
 }
 
 .menu-klon a:hover,
@@ -159,11 +188,10 @@
   left: 0;
   min-width: 310px;
   background: #fff;
-  border: 1px solid var(--linia);
-  box-shadow: 0 14px 34px -18px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.25);
   list-style: none;
   margin: 0;
-  padding: 6px 0;
+  padding: 0;
   opacity: 0;
   visibility: hidden;
   transform: translateY(-6px);
@@ -178,8 +206,9 @@
 }
 
 .menu-klon .podmenu a {
-  padding: 9px 18px;
+  padding: 11px 20px;
   font-size: 15px;
+  text-transform: none;
   border-bottom: 0;
   white-space: normal;
 }
@@ -189,16 +218,15 @@
   color: var(--petrol-ciemny);
 }
 
+/* Pełny trójkąt jak w oryginale */
 .rozwijacz::after {
   content: '';
   display: inline-block;
-  width: 6px;
-  height: 6px;
-  margin-left: 7px;
-  vertical-align: 2px;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
-  transform: rotate(45deg);
+  margin-left: 12px;
+  vertical-align: 3px;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid currentColor;
 }
 
 /* ---------------------------------------------------------------- */

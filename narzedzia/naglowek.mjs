@@ -98,11 +98,11 @@ ${ofertaDesktop}
       </div>
 
       <div class="menu-mobilne" id="menu-mobilne" hidden>
-        <nav class="szerokosc" aria-label="Menu mobilne">
+        <nav aria-label="Menu mobilne">
           <ul>
             <li><a href="${g}index.html"${biezaca('glowna')}>Jonik Architektura</a></li>
             <li>
-              <button type="button" class="menu-mobilne__rozwin" data-rozwin aria-expanded="false" aria-controls="menu-mobilne-oferta">Nasza Oferta</button>
+              <button type="button" class="menu-mobilne__rozwin" data-rozwin aria-expanded="false" aria-controls="menu-mobilne-oferta">Nasza Oferta<svg viewBox="0 0 320 512" aria-hidden="true"><path d="M31.3 192h257.3c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8c-7.8 7.8-20.5 7.8-28.3 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z"/></svg></button>
               <ul class="menu-mobilne__podmenu" id="menu-mobilne-oferta" hidden>
 ${ofertaMobilna}
               </ul>

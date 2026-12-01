@@ -413,12 +413,21 @@ a:hover {
   }
 }
 
-/* Panel menu na telefonie. Nagłówek jest przyklejony, więc panel nie może
-   być wyższy niż ekran pod nim; przy długiej liście przewija się w środku.
-   Wysokość nagłówka ustawia skrypt.js w zmiennej --wys-naglowka. */
+/* Rozwinięte menu na telefonie, wymiary z oryginału: lista nakłada się
+   na stronę pod nagłówkiem, na całą szerokość ekranu, z cieniem.
+   Każde pole ma 40px wysokości (Jost 15px wersalikami, 10px góra i dół),
+   między polami linia 1px. Bieżąca strona i rozwinięta Nasza Oferta
+   mają petrolowe tło i biały napis.
+   Panel nie może być wyższy niż ekran pod nagłówkiem, przy długiej liście
+   przewija się w środku. Wysokość nagłówka ustawia skrypt.js
+   w zmiennej --wys-naglowka. */
 .menu-mobilne {
-  border-top: 1px solid var(--linia);
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
   background: #fff;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.25);
   max-height: calc(100vh - var(--wys-naglowka, 110px));
   max-height: calc(100dvh - var(--wys-naglowka, 110px));
   overflow-y: auto;
@@ -438,60 +447,61 @@ a:hover {
 .menu-mobilne ul {
   list-style: none;
   margin: 0;
-  padding: 8px 0 20px;
+  padding: 0;
+}
+
+.menu-mobilne li + li,
+.menu-mobilne__podmenu li {
+  border-top: 1px solid #e3e5e6;
 }
 
 .menu-mobilne a,
 .menu-mobilne__rozwin {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 12px;
   width: 100%;
-  padding: 14px 0;
+  padding: 10px 20px;
   font-family: 'Jost', sans-serif;
-  font-size: 17px;
-  color: var(--czern-menu);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 20px;
+  text-transform: uppercase;
+  color: #212121;
   text-decoration: none;
   text-align: left;
   border: 0;
-  border-bottom: 1px solid var(--linia);
   background: none;
   cursor: pointer;
 }
 
-.menu-mobilne a[aria-current='page'] {
-  color: var(--petrol-ciemny);
-}
-
-/* Ząbek przy Naszej Ofercie, obraca się po rozwinięciu */
-.menu-mobilne__rozwin::after {
-  content: '';
-  display: inline-block;
-  margin-left: 10px;
-  vertical-align: 3px;
-  border-left: 5px solid transparent;
-  border-right: 5px solid transparent;
-  border-top: 6px solid currentColor;
-  transition: transform 0.2s ease;
-}
-
+.menu-mobilne a:hover,
+.menu-mobilne a:focus-visible,
+.menu-mobilne__rozwin:hover,
+.menu-mobilne__rozwin:focus-visible,
+.menu-mobilne a[aria-current='page'],
 .menu-mobilne__rozwin[aria-expanded='true'] {
-  color: var(--petrol-ciemny);
+  background: var(--petrol);
+  color: #fff;
+  outline: none;
 }
 
-.menu-mobilne__rozwin[aria-expanded='true']::after {
-  transform: rotate(180deg);
+/* Ząbek przy Naszej Ofercie, ten sam kształt co w oryginale */
+.menu-mobilne__rozwin svg {
+  width: 10px;
+  height: 16px;
+  fill: currentColor;
+  flex-shrink: 0;
 }
 
-.menu-mobilne ul.menu-mobilne__podmenu {
-  padding: 0 0 0 16px;
+/* Pozycje oferty: jak w oryginale zwykłą pisownią, z wcięciem 8px */
+.menu-mobilne__podmenu a {
+  text-transform: none;
+  padding-left: 28px;
 }
 
 .menu-mobilne__podmenu[hidden] {
   display: none;
-}
-
-.menu-mobilne__podmenu a {
-  font-size: 16px;
-  padding: 12px 0;
 }
 
 /* ---------------------------------------------------------------- */
