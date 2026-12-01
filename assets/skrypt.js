@@ -10,19 +10,59 @@ document.documentElement.classList.add('js');
   const panel = document.getElementById('menu-mobilne');
   if (!przycisk || !panel) return;
 
-  przycisk.addEventListener('click', () => {
-    const otwarte = !panel.hidden;
-    panel.hidden = otwarte;
-    przycisk.setAttribute('aria-expanded', String(!otwarte));
+  const ustaw = (otwarte) => {
+    panel.hidden = !otwarte;
+    przycisk.setAttribute('aria-expanded', String(otwarte));
+    przycisk.setAttribute('aria-label', otwarte ? 'Zamknij menu' : 'Otwórz menu');
+  };
+
+  przycisk.addEventListener('click', () => ustaw(panel.hidden));
+
+  // Rozwijana Nasza Oferta
+  panel.querySelectorAll('[data-rozwin]').forEach((rozwin) => {
+    const lista = document.getElementById(rozwin.getAttribute('aria-controls'));
+    if (!lista) return;
+    rozwin.addEventListener('click', () => {
+      const otwarta = rozwin.getAttribute('aria-expanded') === 'true';
+      rozwin.setAttribute('aria-expanded', String(!otwarta));
+      lista.hidden = otwarta;
+    });
+  });
+
+  // Po wyborze pozycji menu chowa się, żeby nie zasłaniać sekcji
+  panel.addEventListener('click', (e) => {
+    if (e.target.closest('a')) ustaw(false);
   });
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !panel.hidden) {
-      panel.hidden = true;
-      przycisk.setAttribute('aria-expanded', 'false');
+      ustaw(false);
       przycisk.focus();
     }
   });
+
+  // Po poszerzeniu okna do wersji desktopowej panel nie może zostać otwarty
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
+    if (e.matches) ustaw(false);
+  });
+})();
+
+/* Przyklejony nagłówek: wysokość do kotwic i panelu menu, cień po przewinięciu */
+(() => {
+  const naglowek = document.querySelector('.naglowek-klon');
+  const pas = naglowek?.querySelector('.naglowek-klon__pas');
+  if (!naglowek || !pas) return;
+
+  const zmierz = () => {
+    document.documentElement.style.setProperty('--wys-naglowka', `${Math.ceil(pas.getBoundingClientRect().height)}px`);
+  };
+  zmierz();
+  if ('ResizeObserver' in window) new ResizeObserver(zmierz).observe(pas);
+  else window.addEventListener('resize', zmierz);
+
+  const cien = () => naglowek.classList.toggle('przewiniety', window.scrollY > 4);
+  cien();
+  window.addEventListener('scroll', cien, { passive: true });
 })();
 
 /* Odsłanianie sekcji. IntersectionObserver zamiast nasłuchu na zdarzeniu

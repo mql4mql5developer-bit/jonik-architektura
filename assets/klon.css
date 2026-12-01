@@ -24,11 +24,20 @@
 /* Nagłówek strony                                                   */
 /* ---------------------------------------------------------------- */
 
+/* Jak w oryginale: nagłówek zostaje przyklejony u góry ekranu przy
+   przewijaniu, na każdej szerokości. Cień pojawia się dopiero po
+   zjechaniu ze szczytu strony (klasa dodawana w skrypt.js). */
 .naglowek-klon {
   background: #fff;
   border-bottom: 1px solid var(--linia);
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 60;
+  transition: box-shadow 0.2s ease;
+}
+
+.naglowek-klon.przewiniety {
+  box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.25);
 }
 
 .naglowek-klon__pas {

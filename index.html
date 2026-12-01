@@ -120,15 +120,29 @@
           </nav>
         </div>
 
-        <button class="menu-przycisk" type="button" data-menu aria-expanded="false" aria-controls="menu-mobilne">
-          Menu
+        <button class="menu-przycisk" type="button" data-menu aria-expanded="false" aria-controls="menu-mobilne" aria-label="Otwórz menu">
+          <span class="menu-przycisk__kreski" aria-hidden="true"><span></span><span></span><span></span></span>
         </button>
       </div>
 
       <div class="menu-mobilne" id="menu-mobilne" hidden>
         <nav class="szerokosc" aria-label="Menu mobilne">
           <ul>
-            <li><a href="#adaptacje-projektow-powtarzalnych">Nasza Oferta</a></li>
+            <li><a href="index.html" aria-current="page">Jonik Architektura</a></li>
+            <li>
+              <button type="button" class="menu-mobilne__rozwin" data-rozwin aria-expanded="false" aria-controls="menu-mobilne-oferta">Nasza Oferta</button>
+              <ul class="menu-mobilne__podmenu" id="menu-mobilne-oferta" hidden>
+                <li><a href="#adaptacje-projektow-powtarzalnych">Adaptacje projektów powtarzalnych</a></li>
+                <li><a href="#projekty-indywidualne">Projekty indywidualne</a></li>
+                <li><a href="#nadzory-inwestorskie">Nadzór budowy, kierownik budowy</a></li>
+                <li><a href="#swiadectwa-charakterystyki-energetycznej">Świadectwa Charakterystyki Energetycznej</a></li>
+                <li><a href="#pozostala-oferta">Inwentaryzacje</a></li>
+                <li><a href="#pozostala-oferta">Kosztorysowanie</a></li>
+                <li><a href="#pozostala-oferta">Przeglądy techniczne</a></li>
+                <li><a href="#pozostala-oferta">Projekty rozbiórki</a></li>
+                <li><a href="#pozostala-oferta">Zmiany sposobu użytkowania</a></li>
+              </ul>
+            </li>
             <li><a href="#obszar-dzialania">Obszar działania</a></li>
             <li><a href="wybrane-miasta/index.html">Wybrane miasta</a></li>
             <li><a href="#opinie">Opinie</a></li>

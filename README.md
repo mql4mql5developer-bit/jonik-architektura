@@ -159,3 +159,9 @@ node narzedzia/generuj-realizacje.mjs .
 ```
 
 Odtwarza wszystkie strony Realizacji od zera na podstawie `dane/galerie.json`. Przydaje się po dodaniu nowej kategorii galerii. Przy codziennej pracy nie jest potrzebny, bo panel podmienia same bloki zdjęć.
+
+```bash
+node narzedzia/ujednolic-naglowek.mjs .
+```
+
+Nagłówek z menu jest jeden dla całego serwisu i powstaje z szablonu `narzedzia/naglowek.mjs`. Żeby zmienić pozycje menu albo listę usług w „Naszej Ofercie”, popraw szablon i uruchom ten skrypt: podmieni nagłówek na wszystkich stronach naraz. Generator Realizacji korzysta z tego samego szablonu.

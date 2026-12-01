@@ -11,6 +11,7 @@
 */
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { naglowek } from './naglowek.mjs';
 
 const KORZEN = path.resolve(process.argv[2] || '.');
 
@@ -19,52 +20,8 @@ const dane = JSON.parse(
 );
 const GALERIE = dane.kategorie;
 
-/* Nagłówek i stopka są wspólne dla wszystkich stron klonu.
+/* Nagłówek jest wspólny dla całego serwisu, patrz narzedzia/naglowek.mjs.
    `g` to przedrostek prowadzący do korzenia serwisu. */
-const naglowek = (g, tytulStrony) => `    <header class="naglowek-klon">
-      <div class="szerokosc naglowek-klon__pas">
-        <a class="naglowek-klon__logo" href="${g}index.html" aria-label="Jonik Architektura, strona główna">
-          <img src="${g}assets/obrazy/logo.png" alt="Jonik Architektura" width="800" height="582" />
-        </a>
-
-        <div class="naglowek-klon__prawa">
-          <div class="pasek-ikon">
-            <a href="tel:+48510211524">+48 510 211 524</a>
-            <a href="mailto:jonik.architektura@gmail.com">jonik.architektura@gmail.com</a>
-          </div>
-
-          <nav class="menu-klon" aria-label="Menu główne">
-            <ul>
-              <li><a href="${g}index.html">Jonik Architektura</a></li>
-              <li><a href="${g}index.html#adaptacje-projektow-powtarzalnych">Nasza Oferta</a></li>
-              <li><a href="${g}index.html#obszar-dzialania">Obszar działania</a></li>
-              <li><a href="${g}wybrane-miasta/index.html">Wybrane miasta</a></li>
-              <li><a href="${g}index.html#opinie">Opinie</a></li>
-              <li><a href="${g}realizacje/index.html"${tytulStrony === 'realizacje' ? ' aria-current="page"' : ''}>Realizacje</a></li>
-              <li><a href="${g}index.html#kontakt">Kontakt</a></li>
-            </ul>
-          </nav>
-        </div>
-
-        <button class="menu-przycisk" type="button" data-menu aria-expanded="false" aria-controls="menu-mobilne">
-          Menu
-        </button>
-      </div>
-
-      <div class="menu-mobilne" id="menu-mobilne" hidden>
-        <nav class="szerokosc" aria-label="Menu mobilne">
-          <ul>
-            <li><a href="${g}index.html#adaptacje-projektow-powtarzalnych">Nasza Oferta</a></li>
-            <li><a href="${g}index.html#obszar-dzialania">Obszar działania</a></li>
-            <li><a href="${g}wybrane-miasta/index.html">Wybrane miasta</a></li>
-            <li><a href="${g}index.html#opinie">Opinie</a></li>
-            <li><a href="${g}realizacje/index.html">Realizacje</a></li>
-            <li><a href="${g}index.html#kontakt">Kontakt</a></li>
-          </ul>
-        </nav>
-      </div>
-    </header>`;
-
 const stopka = (g) => `    <!-- Mapa z siedziba biura, tak jak na stronie zrodlowej: nad stopka -->
     <div class="stopka-mapa">
       <iframe

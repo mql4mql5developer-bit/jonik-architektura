@@ -179,6 +179,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--wys-naglowka, 0px);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -346,18 +347,64 @@ a:hover {
   border-bottom-color: var(--petrol);
 }
 
-/* Przycisk menu na telefonie */
+/* Przycisk menu na telefonie: trzy poziome kreski, po otwarciu krzyżyk */
 .menu-przycisk {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
   background: none;
-  border: 1px solid var(--linia);
-  padding: 10px 14px;
-  font-family: 'Jost', sans-serif;
-  font-size: 15px;
+  border: 0;
   color: var(--czern-menu);
   cursor: pointer;
+  flex-shrink: 0;
+}
+
+.menu-przycisk:focus-visible {
+  outline: 2px solid var(--petrol);
+  outline-offset: 2px;
+}
+
+.menu-przycisk__kreski {
+  position: relative;
+  display: block;
+  width: 26px;
+  height: 20px;
+}
+
+.menu-przycisk__kreski span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.2s ease, opacity 0.2s ease, top 0.2s ease;
+}
+
+.menu-przycisk__kreski span:nth-child(1) { top: 0; }
+.menu-przycisk__kreski span:nth-child(2) { top: 8.5px; }
+.menu-przycisk__kreski span:nth-child(3) { top: 17px; }
+
+.menu-przycisk[aria-expanded='true'] .menu-przycisk__kreski span:nth-child(1) {
+  top: 8.5px;
+  transform: rotate(45deg);
+}
+
+.menu-przycisk[aria-expanded='true'] .menu-przycisk__kreski span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-przycisk[aria-expanded='true'] .menu-przycisk__kreski span:nth-child(3) {
+  top: 8.5px;
+  transform: rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-przycisk__kreski span {
+    transition: none;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -366,13 +413,26 @@ a:hover {
   }
 }
 
+/* Panel menu na telefonie. Nagłówek jest przyklejony, więc panel nie może
+   być wyższy niż ekran pod nim; przy długiej liście przewija się w środku.
+   Wysokość nagłówka ustawia skrypt.js w zmiennej --wys-naglowka. */
 .menu-mobilne {
   border-top: 1px solid var(--linia);
   background: #fff;
+  max-height: calc(100vh - var(--wys-naglowka, 110px));
+  max-height: calc(100dvh - var(--wys-naglowka, 110px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .menu-mobilne[hidden] {
   display: none;
+}
+
+@media (min-width: 1024px) {
+  .menu-mobilne {
+    display: none;
+  }
 }
 
 .menu-mobilne ul {
@@ -381,14 +441,57 @@ a:hover {
   padding: 8px 0 20px;
 }
 
-.menu-mobilne a {
+.menu-mobilne a,
+.menu-mobilne__rozwin {
   display: block;
+  width: 100%;
   padding: 14px 0;
   font-family: 'Jost', sans-serif;
   font-size: 17px;
   color: var(--czern-menu);
   text-decoration: none;
+  text-align: left;
+  border: 0;
   border-bottom: 1px solid var(--linia);
+  background: none;
+  cursor: pointer;
+}
+
+.menu-mobilne a[aria-current='page'] {
+  color: var(--petrol-ciemny);
+}
+
+/* Ząbek przy Naszej Ofercie, obraca się po rozwinięciu */
+.menu-mobilne__rozwin::after {
+  content: '';
+  display: inline-block;
+  margin-left: 10px;
+  vertical-align: 3px;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid currentColor;
+  transition: transform 0.2s ease;
+}
+
+.menu-mobilne__rozwin[aria-expanded='true'] {
+  color: var(--petrol-ciemny);
+}
+
+.menu-mobilne__rozwin[aria-expanded='true']::after {
+  transform: rotate(180deg);
+}
+
+.menu-mobilne ul.menu-mobilne__podmenu {
+  padding: 0 0 0 16px;
+}
+
+.menu-mobilne__podmenu[hidden] {
+  display: none;
+}
+
+.menu-mobilne__podmenu a {
+  font-size: 16px;
+  padding: 12px 0;
 }
 
 /* ---------------------------------------------------------------- */
