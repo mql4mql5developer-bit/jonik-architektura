@@ -628,6 +628,30 @@
   }
 }
 
+/* Ruch po półkolu (słońce, księżyc): grupa obraca się wokół środka łuku,
+   który jest początkiem jej układu współrzędnych. Zaczyna i kończy pod
+   linią gruntu, gdzie rysunek jest przycięty, więc ciało niebieskie
+   wschodzi i zachodzi. */
+.szkic-nakladka .ruch-luk {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transform: rotate(-12deg);
+}
+
+.szkic-nakladka.rysuj .ruch-luk {
+  animation: luk var(--czas-ruchu, 3s) ease-in-out forwards;
+  animation-delay: var(--d-ruch, 0s);
+}
+
+@keyframes luk {
+  from {
+    transform: rotate(-12deg);
+  }
+  to {
+    transform: rotate(192deg);
+  }
+}
+
 @keyframes kreska {
   from {
     opacity: 1;

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" class="kreski" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<!-- Świadectwo charakterystyki energetycznej, jak na zdjęciu sekcji: obrys
+     domu, w nim paski klas od G (na dole) do A (na górze), po bokach rosnące
+     kolumny monet, a nad domem po półkolu wschodzi i zachodzi słońce, potem
+     księżyc (oba wyłaniają się spod linii gruntu). Kreski jak ołówkiem.
+     Ruch słońca i księżyca: klasa ruch-luk w assets/klon.css. -->
+<defs>
+  <clipPath id="swiadectwo-nad-ziemia"><rect x="0" y="0" width="400" height="252"/></clipPath>
+</defs>
+<g clip-path="url(#swiadectwo-nad-ziemia)" stroke="#2b2b2b">
+  <g transform="translate(200 252)">
+    <g class="ruch-luk" style="--d-ruch:0.2s; --czas-ruchu:3s">
+      <!-- słońce z promieniami -->
+      <path style="--d:0s" stroke-width="2" pathLength="1" d="M-189 0 a13 13 0 1 0 26 0 a13 13 0 1 0 -26 0"/>
+      <path style="--d:0s" stroke-width="1.6" pathLength="1" d="M-157.0 0.0 L-150.0 0.0 M-162.6 13.4 L-157.6 18.4 M-176.0 19.0 L-176.0 26.0 M-189.4 13.4 L-194.4 18.4 M-195.0 -0.0 L-202.0 -0.0 M-189.4 -13.4 L-194.4 -18.4 M-176.0 -19.0 L-176.0 -26.0 M-162.6 -13.4 L-157.6 -18.4"/>
+    </g>
+    <g class="ruch-luk" style="--d-ruch:3.3s; --czas-ruchu:3s">
+      <!-- księżyc (sierp) -->
+      <path style="--d:3.1s" stroke-width="2" pathLength="1" d="M-172 -12 A12 12 0 1 0 -172 12 A15 15 0 0 1 -172 -12 Z"/>
+    </g>
+  </g>
+</g>
+<g stroke="#2b2b2b">
+  <!-- linia gruntu -->
+  <path style="--d:0.00s" stroke-width="1.6" pathLength="1" d="M8 252 H392"/>
+  <!-- ściany domu -->
+  <path style="--d:0.00s" stroke-width="2.6" pathLength="1" d="M146 252 V160 M254 160 V252 M146 252 H254"/>
+  <!-- dach z okapem -->
+  <path style="--d:0.50s" stroke-width="2.6" pathLength="1" d="M132 168 L200 104 L268 168"/>
+  <!-- grubość dachu -->
+  <path style="--d:0.80s" stroke-width="1.6" pathLength="1" d="M140 170 L200 113 L260 170"/>
+  <!-- pasek klasy G -->
+  <path style="--d:1.00s" stroke-width="1.5" pathLength="1" d="M156 238.0 H252 L259 242.5 L252 247.0 H156 Z"/>
+  <!-- litera G -->
+  <path style="--d:1.25s" stroke-width="1.1" pathLength="1" d="M248 240.2 Q247 239 245.5 239 Q242 239 242 242.5 Q242 246 245.5 246 Q248 246 248 243.2 H245.4"/>
+  <!-- pasek klasy F -->
+  <path style="--d:1.45s" stroke-width="1.5" pathLength="1" d="M156 226.5 H244 L251 231.0 L244 235.5 H156 Z"/>
+  <!-- litera F -->
+  <path style="--d:1.70s" stroke-width="1.1" pathLength="1" d="M239.6 227.5 H234 V234.5 M234 231 H238.4"/>
+  <!-- pasek klasy E -->
+  <path style="--d:1.90s" stroke-width="1.5" pathLength="1" d="M156 215.0 H236 L243 219.5 L236 224.0 H156 Z"/>
+  <!-- litera E -->
+  <path style="--d:2.15s" stroke-width="1.1" pathLength="1" d="M231.6 216 H226 V223 H231.6 M226 219.5 H230.4"/>
+  <!-- pasek klasy D -->
+  <path style="--d:2.35s" stroke-width="1.5" pathLength="1" d="M156 203.5 H228 L235 208.0 L228 212.5 H156 Z"/>
+  <!-- litera D -->
+  <path style="--d:2.60s" stroke-width="1.1" pathLength="1" d="M218 204.5 V211.5 H220.4 Q224 211.5 224 208 Q224 204.5 220.4 204.5 Z"/>
+  <!-- pasek klasy C -->
+  <path style="--d:2.80s" stroke-width="1.5" pathLength="1" d="M156 192.0 H220 L227 196.5 L220 201.0 H156 Z"/>
+  <!-- litera C -->
+  <path style="--d:3.05s" stroke-width="1.1" pathLength="1" d="M216 194.2 Q215 193 213.5 193 Q210 193 210 196.5 Q210 200 213.5 200 Q215 200 216 198.8"/>
+  <!-- pasek klasy B -->
+  <path style="--d:3.25s" stroke-width="1.5" pathLength="1" d="M156 180.5 H212 L219 185.0 L212 189.5 H156 Z"/>
+  <!-- litera B -->
+  <path style="--d:3.50s" stroke-width="1.1" pathLength="1" d="M202 181.5 V188.5 H205.8 Q208 188.5 208 186.7 Q208 185 205.8 185 H202 M202 181.5 H205.4 Q207.4 181.5 207.4 183.25 Q207.4 185 205.4 185"/>
+  <!-- pasek klasy A -->
+  <path style="--d:3.70s" stroke-width="1.5" pathLength="1" d="M156 169.0 H204 L211 173.5 L204 178.0 H156 Z"/>
+  <!-- litera A -->
+  <path style="--d:3.95s" stroke-width="1.1" pathLength="1" d="M194 177 L197 170 L200 177 M195.2 174.4 H198.8"/>
+  <path style="--d:1.60s" stroke-width="1.2" pathLength="1" d="M38 252 a14 3.5 0 0 0 28 0 M38 252 v-6 M66 252 v-6"/>
+  <path style="--d:1.82s" stroke-width="1.2" pathLength="1" d="M38 246 a14 3.5 0 0 0 28 0 M38 246 v-6 M66 246 v-6"/>
+  <path style="--d:2.04s" stroke-width="1.2" pathLength="1" d="M38 240 a14 3.5 0 0 0 28 0 M38 240 v-6 M66 240 v-6"/>
+  <path style="--d:2.26s" stroke-width="1.2" pathLength="1" d="M38 234 a14 3.5 0 0 0 28 0 M38 234 v-6 M66 234 v-6"/>
+  <path style="--d:2.48s" stroke-width="1.2" pathLength="1" d="M38 228 a14 3.5 0 0 0 28 0 M38 228 v-6 M66 228 v-6"/>
+  <path style="--d:2.70s" stroke-width="1.2" pathLength="1" d="M38 222 a14 3.5 0 0 0 28 0 M38 222 v-6 M66 222 v-6"/>
+  <path style="--d:2.92s" stroke-width="1.2" pathLength="1" d="M38 216 a14 3.5 0 0 0 28 0 M38 216 v-6 M66 216 v-6"/>
+  <path style="--d:3.14s" stroke-width="1.2" pathLength="1" d="M38 210 a14 3.5 0 0 0 28 0 M38 210 v-6 M66 210 v-6"/>
+  <path style="--d:3.36s" stroke-width="1.2" pathLength="1" d="M38 204 a14 3.5 0 0 0 28 0 M38 204 v-6 M66 204 v-6"/>
+  <path style="--d:3.58s" stroke-width="1.2" pathLength="1" d="M38 198 a14 3.5 0 0 0 28 0 M38 198 v-6 M66 198 v-6"/>
+  <path style="--d:3.80s" stroke-width="1.2" pathLength="1" d="M38 192 a14 3.5 0 0 0 28 0 M38 192 v-6 M66 192 v-6"/>
+  <path style="--d:4.02s" stroke-width="1.2" pathLength="1" d="M38 186 a14 3.5 0 0 0 28 0 M38 186 v-6 M66 186 v-6"/>
+  <path style="--d:4.24s" stroke-width="1.2" pathLength="1" d="M38 180 a14 3.5 0 0 0 28 0 M38 180 v-6 M66 180 v-6"/>
+  <path style="--d:4.46s" stroke-width="1.2" pathLength="1" d="M38 174 a14 3.5 0 0 0 28 0 M38 174 v-6 M66 174 v-6"/>
+  <!-- wierzch kolumny monet (52) -->
+  <path style="--d:4.68s" stroke-width="1.2" pathLength="1" d="M38 168 a14 3.5 0 1 0 28 0 a14 3.5 0 1 0 -28 0"/>
+  <path style="--d:1.60s" stroke-width="1.2" pathLength="1" d="M84 252 a14 3.5 0 0 0 28 0 M84 252 v-6 M112 252 v-6"/>
+  <path style="--d:1.82s" stroke-width="1.2" pathLength="1" d="M84 246 a14 3.5 0 0 0 28 0 M84 246 v-6 M112 246 v-6"/>
+  <path style="--d:2.04s" stroke-width="1.2" pathLength="1" d="M84 240 a14 3.5 0 0 0 28 0 M84 240 v-6 M112 240 v-6"/>
+  <path style="--d:2.26s" stroke-width="1.2" pathLength="1" d="M84 234 a14 3.5 0 0 0 28 0 M84 234 v-6 M112 234 v-6"/>
+  <path style="--d:2.48s" stroke-width="1.2" pathLength="1" d="M84 228 a14 3.5 0 0 0 28 0 M84 228 v-6 M112 228 v-6"/>
+  <path style="--d:2.70s" stroke-width="1.2" pathLength="1" d="M84 222 a14 3.5 0 0 0 28 0 M84 222 v-6 M112 222 v-6"/>
+  <!-- wierzch kolumny monet (98) -->
+  <path style="--d:2.92s" stroke-width="1.2" pathLength="1" d="M84 216 a14 3.5 0 1 0 28 0 a14 3.5 0 1 0 -28 0"/>
+  <path style="--d:1.60s" stroke-width="1.2" pathLength="1" d="M288 252 a14 3.5 0 0 0 28 0 M288 252 v-6 M316 252 v-6"/>
+  <path style="--d:1.82s" stroke-width="1.2" pathLength="1" d="M288 246 a14 3.5 0 0 0 28 0 M288 246 v-6 M316 246 v-6"/>
+  <path style="--d:2.04s" stroke-width="1.2" pathLength="1" d="M288 240 a14 3.5 0 0 0 28 0 M288 240 v-6 M316 240 v-6"/>
+  <path style="--d:2.26s" stroke-width="1.2" pathLength="1" d="M288 234 a14 3.5 0 0 0 28 0 M288 234 v-6 M316 234 v-6"/>
+  <path style="--d:2.48s" stroke-width="1.2" pathLength="1" d="M288 228 a14 3.5 0 0 0 28 0 M288 228 v-6 M316 228 v-6"/>
+  <path style="--d:2.70s" stroke-width="1.2" pathLength="1" d="M288 222 a14 3.5 0 0 0 28 0 M288 222 v-6 M316 222 v-6"/>
+  <path style="--d:2.92s" stroke-width="1.2" pathLength="1" d="M288 216 a14 3.5 0 0 0 28 0 M288 216 v-6 M316 216 v-6"/>
+  <path style="--d:3.14s" stroke-width="1.2" pathLength="1" d="M288 210 a14 3.5 0 0 0 28 0 M288 210 v-6 M316 210 v-6"/>
+  <!-- wierzch kolumny monet (302) -->
+  <path style="--d:3.36s" stroke-width="1.2" pathLength="1" d="M288 204 a14 3.5 0 1 0 28 0 a14 3.5 0 1 0 -28 0"/>
+  <path style="--d:1.60s" stroke-width="1.2" pathLength="1" d="M334 252 a14 3.5 0 0 0 28 0 M334 252 v-6 M362 252 v-6"/>
+  <path style="--d:1.82s" stroke-width="1.2" pathLength="1" d="M334 246 a14 3.5 0 0 0 28 0 M334 246 v-6 M362 246 v-6"/>
+  <path style="--d:2.04s" stroke-width="1.2" pathLength="1" d="M334 240 a14 3.5 0 0 0 28 0 M334 240 v-6 M362 240 v-6"/>
+  <path style="--d:2.26s" stroke-width="1.2" pathLength="1" d="M334 234 a14 3.5 0 0 0 28 0 M334 234 v-6 M362 234 v-6"/>
+  <path style="--d:2.48s" stroke-width="1.2" pathLength="1" d="M334 228 a14 3.5 0 0 0 28 0 M334 228 v-6 M362 228 v-6"/>
+  <path style="--d:2.70s" stroke-width="1.2" pathLength="1" d="M334 222 a14 3.5 0 0 0 28 0 M334 222 v-6 M362 222 v-6"/>
+  <path style="--d:2.92s" stroke-width="1.2" pathLength="1" d="M334 216 a14 3.5 0 0 0 28 0 M334 216 v-6 M362 216 v-6"/>
+  <path style="--d:3.14s" stroke-width="1.2" pathLength="1" d="M334 210 a14 3.5 0 0 0 28 0 M334 210 v-6 M362 210 v-6"/>
+  <path style="--d:3.36s" stroke-width="1.2" pathLength="1" d="M334 204 a14 3.5 0 0 0 28 0 M334 204 v-6 M362 204 v-6"/>
+  <path style="--d:3.58s" stroke-width="1.2" pathLength="1" d="M334 198 a14 3.5 0 0 0 28 0 M334 198 v-6 M362 198 v-6"/>
+  <path style="--d:3.80s" stroke-width="1.2" pathLength="1" d="M334 192 a14 3.5 0 0 0 28 0 M334 192 v-6 M362 192 v-6"/>
+  <path style="--d:4.02s" stroke-width="1.2" pathLength="1" d="M334 186 a14 3.5 0 0 0 28 0 M334 186 v-6 M362 186 v-6"/>
+  <!-- wierzch kolumny monet (348) -->
+  <path style="--d:4.24s" stroke-width="1.2" pathLength="1" d="M334 180 a14 3.5 0 1 0 28 0 a14 3.5 0 1 0 -28 0"/>
+</g>
+</svg>
