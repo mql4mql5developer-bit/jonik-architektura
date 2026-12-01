@@ -270,10 +270,9 @@
 .hero__tytul {
   font-family: 'Jost', sans-serif;
   font-weight: 400;
-  /* Oryginał trzyma 100px aż do szerokości tabletu, wtedy napis łamie się
-     na dwie linie. 12.5vw sprawia, że ARCHITEKTURA mieści się w jednej
-     linii także na telefonie. */
-  font-size: clamp(2.4rem, 12.5vw, 100px);
+  /* Jak w oryginale: 30px na telefonie, od 768px stałe 100px
+     (na tablecie napis łamie się wtedy na dwie linie). */
+  font-size: 30px;
   line-height: 1.05;
   color: #fff;
   text-shadow: 0 0 10px #000;
@@ -288,10 +287,20 @@
 .hero__haslo {
   font-family: 'Jost', sans-serif;
   font-weight: 400;
-  font-size: clamp(1.1rem, 4.6vw, 35px);
+  font-size: 16px;
   color: #fff;
   text-shadow: 0 0 10px #000;
   margin: 18px 0 0;
+}
+
+@media (min-width: 768px) {
+  .hero__tytul {
+    font-size: 100px;
+  }
+
+  .hero__haslo {
+    font-size: 35px;
+  }
 }
 
 /* ---------------------------------------------------------------- */
