@@ -138,9 +138,6 @@ ${naglowek('../', 'realizacje')}
     <main id="tresc">
       <section class="blok">
         <div class="szerokosc">
-          <p class="okruchy okruchy--ciemne">
-            <a href="../index.html">Strona główna</a><span>/</span>Realizacje
-          </p>
           <h1 class="tytul"><b>Nasze</b> realizacje:</h1>
           <p class="wstep">
             ${suma} zdjęć z placów budowy i plansz z dokumentacji, pogrupowanych według rodzaju
