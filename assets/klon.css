@@ -497,6 +497,14 @@
   aspect-ratio: 576 / 707;
 }
 
+/* Pionowe zdjęcie ma tę samą wysokość co zwykłe (576 x 489), więc jest
+   węższe w tej samej proporcji: szerokość zdjęcia = zwykła szerokość
+   x 489 / 707. Pole (z 48px przesunięcia) stoi pośrodku kolumny. */
+.blok__foto--wysoka {
+  width: calc((100% - 48px) * 489 / 707 + 48px);
+  justify-self: center;
+}
+
 /* Mapa obszaru to rysunek na przezroczystym tle, a nie fotografia.
    Petrolowy prostokąt prześwitywałby przez nią i zamulał kolory,
    dlatego ten wariant nie ma ani przesunięcia, ani podkładu. */
