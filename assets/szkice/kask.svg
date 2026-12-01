@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" class="kreski" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
 <!-- Kask budowlany z boku (daszek z przodu po lewej) i za nim, w tle,
-     koparka zwrócona w prawo. Oba rysują się jednocześnie; kask ma białe
-     wypełnienie, więc zasłania część wysięgnika i kabiny. Każda kreska ma
+     koparka zwrócona w prawo. Oba rysują się jednocześnie. Kask jest na tyle
+     mały, że nie zachodzi na koparkę (kończy się przed jej kabiną
+     i wysięgnikiem). Każda kreska ma
      długość 1 (pathLength) i własne opóźnienie w stylu. Wysięgnik z ramieniem
      i łyżką rysuje się w górze, a potem opuszcza na ziemię (klasa
      ruch-ramienia). Z przodu podwozia lemiesz.
@@ -46,7 +47,7 @@
     </g>
   </g>
 </g>
-<g transform="translate(-36 -30)">
+<g transform="translate(-25 -34) scale(0.82)">
   <path style="--d:0s" fill="#fff" stroke="none" pathLength="1" d="M112 182 C108 120 150 74 214 70 C276 66 322 106 326 182 L334 189 C262 196 160 197 66 200 C52 201 48 192 58 187 C76 183 96 182 112 182 Z"/>
   <g stroke="#1f1f1f">
   <path style="--d:0.0s" stroke-width="3.6" pathLength="1" d="M112 182 C108 120 150 74 214 70 C276 66 322 106 326 182"/>
