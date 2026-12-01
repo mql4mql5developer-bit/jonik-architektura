@@ -68,5 +68,23 @@ jobs:
         with:
           path: .
 
-      - id: wdrozenie
+      # GitHub zdarza się nie widzieć przez chwilę świeżo wysłanej paczki
+      # („No artifacts named github-pages were found”). Wtedy krótka przerwa
+      # i druga próba wdrożenia zamiast błędu całej publikacji.
+      - id: wdrozenie_1
         uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: Przerwa przed ponowną próbą
+        if: steps.wdrozenie_1.outcome == 'failure'
+        run: sleep 45
+
+      - id: wdrozenie_2
+        if: steps.wdrozenie_1.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+
+      - id: wdrozenie
+        name: Adres opublikowanej strony
+        env:
+          ADRES: ${{ steps.wdrozenie_1.outputs.page_url || steps.wdrozenie_2.outputs.page_url }}
+        run: echo "page_url=$ADRES" >> "$GITHUB_OUTPUT"
