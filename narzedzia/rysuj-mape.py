@@ -38,6 +38,11 @@ MIASTA = [
     ('Krotoszyce', 645, 323, False), ('Prochowice', 786, 239, False), ('Ruja', 808, 308, False),
 ]
 TYLKO_GLOWNE = True
+# Podpisy głównych miast: położenie napisu (środek, linia bazowa), jak na mapie
+PODPISY = {
+    'Zgorzelec': (178, 310), 'Lubań': (316, 334), 'Lwówek Śląski': (447, 380),
+    'Bolesławiec': (455, 231), 'Legnica': (700, 275), 'Nowogrodziec': (366, 298),
+}
 ODSTEP = 0.55   # s między kolejnymi powiatami
 SPADEK = 1.0    # s trwania spadku jednego powiatu
 
@@ -66,11 +71,11 @@ def main():
     n, _, staty, srodki = cv2.connectedComponentsWithStats(kropki)
     wykryte = [(float(x), float(y)) for (x, y), (_, _, w, h, pole) in zip(srodki[1:], staty[1:]) if 12 <= pole <= 400]
     miasta = []
-    for nazwa, x, y, siedziba in MIASTA:
+    for nazwa_m, x, y, siedziba in MIASTA:
         blisko = [p for p in wykryte if (p[0] - x) ** 2 + (p[1] - y) ** 2 < 14 ** 2]
         if blisko:
             x, y = min(blisko, key=lambda p: (p[0] - x) ** 2 + (p[1] - y) ** 2)
-        miasta.append((x, y, siedziba))
+        miasta.append((x, y, siedziba, nazwa_m))
 
     grupy = []
     for i, (nazwa, kolor, obrot) in enumerate(POWIATY):
@@ -80,7 +85,8 @@ def main():
         start = i * ODSTEP
 
         punkty = []
-        for x, y, siedziba in miasta:
+        podpisy = []
+        for x, y, siedziba, nazwa_m in miasta:
             # Na rysunku tylko główne miasta (siedziby powiatów); pozostałe
             # zostają na liście, żeby łatwo je przywrócić (TYLKO_GLOWNE = False)
             if TYLKO_GLOWNE and not siedziba:
@@ -88,6 +94,8 @@ def main():
             if maska[int(round(y)), int(round(x))]:
                 rr = 6 if siedziba else 3.5   # siedziby powiatów większe
                 punkty.append(f'M{x - rr:.1f} {y:.1f} a{rr} {rr} 0 1 0 {2 * rr} 0 a{rr} {rr} 0 1 0 {-2 * rr} 0')
+                if nazwa_m in PODPISY:
+                    podpisy.append(nazwa_m)
                 if rr == 6:
                     punkty.append(f'M{x - 1.6:.1f} {y:.1f} a1.6 1.6 0 1 0 3.2 0 a1.6 1.6 0 1 0 -3.2 0')
 
@@ -103,6 +111,11 @@ def main():
                 'd="M363 268 C352 250 346 241 346 232 A17 17 0 1 1 380 232 C380 241 374 250 363 268 Z '
                 'M357 232 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0"/>'
             )
+        if nazwa == 'bolesławiecki':
+            podpisy.append('Nowogrodziec')
+        for nazwa_m in podpisy:
+            tx, ty = PODPISY[nazwa_m]
+            sciezki.append(f'<text class="podpis-miasta" x="{tx}" y="{ty}">{nazwa_m}</text>')
         wnetrze = '\n    '.join(sciezki)
         grupy.append(
             f'  <!-- powiat {nazwa} -->\n'
@@ -111,7 +124,10 @@ def main():
         )
 
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {szer} {wys}" class="kreski" fill="none" stroke="#2b2b2b" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<!-- Obszar działania: obrysy powiatów z punktami miast, które spadają
+<style>
+  .podpis-miasta {{ font-family: 'Jost', sans-serif; font-weight: 400; font-size: 21px; fill: #2b2b2b; stroke: none; text-anchor: middle; }}
+</style>
+<!-- Obszar działania: obrysy powiatów z punktami i podpisami głównych miast, które spadają
      z góry i układają się jak puzzle. Ten sam układ co mapa-obszaru.png.
      Rysunek generuje narzedzia/rysuj-mape.py. -->
 {chr(10).join(grupy)}
