@@ -90,6 +90,34 @@ def same_linie(maska, dlugosc, prog_ksztaltu):
     return cv2.bitwise_or(liniowe, duze)
 
 
+def tylko_w_obrysie(maska, wielokat, margines, tylko_proste=False):
+    """Zostawia składowe, których środek leży w obrysie budynku (z marginesem).
+    Usuwa znaczniki poziomów, linie wymiarowe i odnośniki do opisów wokół
+    rysunku. Długie linie (np. teren) zostają, bo ich środek jest w obrysie."""
+    n, etykiety, staty, srodki = cv2.connectedComponentsWithStats(maska, connectivity=8)
+    wynik = np.zeros_like(maska)
+    kontur = np.array(wielokat, np.float32).reshape(-1, 1, 2)
+    for i in range(1, n):
+        x, y = srodki[i]
+        w, h = staty[i][2], staty[i][3]
+        w_srodku = cv2.pointPolygonTest(kontur, (float(x), float(y)), True) >= -margines
+        # tylko_proste: poza obrysem usuwane są wyłącznie krótkie kreski
+        # poziome i pionowe, a np. ukośne krzyżyki zostają
+        prosta = min(w, h) < 9 and max(w, h) < 140
+        if not prosta and max(w, h) < 140:
+            # znacznik „+” (pozioma i pionowa kreska): prawie wszystkie piksele
+            # leżą na wierszu lub kolumnie, gdzie jest ich najwięcej; „×” nie
+            bx, by = staty[i][0], staty[i][1]
+            wycinek = etykiety[by:by + h, bx:bx + w] == i
+            wiersz = int(np.argmax(wycinek.sum(axis=1)))
+            kolumna = int(np.argmax(wycinek.sum(axis=0)))
+            na_krzyzu = wycinek[max(0, wiersz - 3):wiersz + 4, :].sum() + wycinek[:, max(0, kolumna - 3):kolumna + 4].sum()
+            prosta = na_krzyzu >= 0.9 * wycinek.sum()
+        if w_srodku or (tylko_proste and not prosta):
+            wynik[etykiety == i] = 255
+    return wynik
+
+
 def kontury(maska, eps):
     """Składowe jako listy konturów (zewnętrzny + otwory), od największych."""
     wynik = []
@@ -138,6 +166,8 @@ def main():
     a.add_argument('--ksztalt', type=int, default=40, help='min. rozmiar kształtu innego niż odcinek (łuk, mebel)')
     a.add_argument('--pogrubienie', type=int, default=0, help='poszerzenie czarnych linii w pikselach skanu')
     a.add_argument('--kolor-linii', default='', help='kolor ścian i linii zamiast domyślnych, np. #111111')
+    a.add_argument('--obrys', default='', help='wielokąt budynku "x,y;x,y;…" (w pikselach wycinka); czarne elementy poza nim są pomijane')
+    a.add_argument('--margines', type=float, default=20, help='margines wokół obrysu w pikselach')
     a.add_argument('--z-tekstem', action='store_true', help='dołącz napisy i liczby jako ostatnią warstwę')
     a.add_argument('--eps', type=float, default=0.8, help='dokładność upraszczania konturów')
     arg = a.parse_args()
@@ -155,6 +185,12 @@ def main():
         linie = same_linie(cienkie, arg.odcinek, arg.ksztalt)
         czerwone = same_linie(czerwien, arg.odcinek, arg.ksztalt)
         tekst_c = tekst_r = np.zeros_like(cienkie)
+
+    if arg.obrys:
+        wielokat = [tuple(map(float, p.split(','))) for p in arg.obrys.split(';')]
+        grube = tylko_w_obrysie(grube, wielokat, arg.margines)
+        linie = tylko_w_obrysie(linie, wielokat, arg.margines)
+        czerwone = tylko_w_obrysie(czerwone, wielokat, arg.margines, tylko_proste=True)
 
     if arg.pogrubienie:
         # Cieńsze skany: czarne linie poszerzone (już po odsianiu napisów),
