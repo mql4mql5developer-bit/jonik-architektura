@@ -69,13 +69,20 @@ for i, lit in enumerate('GFEDCBA'):
     kreska(d + 0.25, 1.1, przesun(LITERY[lit], LEWA + dl - 9, gora + 1), f'litera {lit}')
 assert LEWA + 82 + 6 < SCIANA_P - 3, 'najdłuższy pasek musi mieścić się w domu'
 
-# Kolumny monet rosnące od ziemi, jak na zdjęciu (po dwie z każdej strony)
-for x, ile in [(52, 14), (98, 6), (302, 8), (348, 12)]:
+# Kolumny monet w różnych miejscach i na różnej głębokości (podstawa niżej =
+# bliżej patrzącego), jak na zdjęciu; jedna stoi przed narożnikiem domu.
+# Każda moneta ma białe wypełnienie, więc kolumna zasłania to, co jest za
+# nią. Dalsze kolumny są w rysunku wcześniej, bliższe później.
+KOLUMNY = [(48, 262, 13), (350, 266, 11), (100, 280, 6), (302, 286, 8), (138, 293, 5)]
+for x, podstawa, ile in sorted(KOLUMNY, key=lambda k: k[1]):
     for k in range(ile):
-        y = ZIEMIA - k * 6
-        kreska(1.6 + k * 0.22, 1.2, f'M{x - 14} {y} a14 3.5 0 0 0 28 0 M{x - 14} {y} v-6 M{x + 14} {y} v-6')
-    ygora = ZIEMIA - ile * 6
-    kreska(1.6 + ile * 0.22, 1.2, f'M{x - 14} {ygora} a14 3.5 0 1 0 28 0 a14 3.5 0 1 0 -28 0', f'wierzch kolumny monet ({x})')
+        y = podstawa - k * 6
+        d = 1.6 + k * 0.22
+        P.append(f'  <path style="--d:{d:.2f}s" fill="#fff" stroke="none" pathLength="1" '
+                 f'd="M{x - 14} {y} a14 3.5 0 0 0 28 0 V{y - 6} a14 3.5 0 0 0 -28 0 Z"/>')
+        kreska(d, 1.2, f'M{x - 14} {y} a14 3.5 0 0 0 28 0 M{x - 14} {y} v-6 M{x + 14} {y} v-6')
+    ygora = podstawa - ile * 6
+    kreska(1.6 + ile * 0.22, 1.2, f'M{x - 14} {ygora} a14 3.5 0 1 0 28 0 a14 3.5 0 1 0 -28 0', f'wierzch kolumny monet ({x}, {podstawa})')
 
 # Gwiazdy pojawiają się razem z księżycem
 for k, (x, y, r) in enumerate([(70, 70, 5), (120, 40, 4), (250, 46, 5), (318, 82, 4), (176, 64, 3.5), (36, 128, 3.5), (366, 136, 3.5)]):

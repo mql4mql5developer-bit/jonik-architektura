@@ -65,54 +65,102 @@
   <path style="--d:3.70s" stroke-width="1.5" pathLength="1" d="M153 169.0 H193 L199 173.5 L193 178.0 H153 Z"/>
   <!-- litera A -->
   <path style="--d:3.95s" stroke-width="1.1" pathLength="1" d="M184 177 L187 170 L190 177 M185.2 174.4 H188.8"/>
-  <path style="--d:1.60s" stroke-width="1.2" pathLength="1" d="M38 252 a14 3.5 0 0 0 28 0 M38 252 v-6 M66 252 v-6"/>
-  <path style="--d:1.82s" stroke-width="1.2" pathLength="1" d="M38 246 a14 3.5 0 0 0 28 0 M38 246 v-6 M66 246 v-6"/>
-  <path style="--d:2.04s" stroke-width="1.2" pathLength="1" d="M38 240 a14 3.5 0 0 0 28 0 M38 240 v-6 M66 240 v-6"/>
-  <path style="--d:2.26s" stroke-width="1.2" pathLength="1" d="M38 234 a14 3.5 0 0 0 28 0 M38 234 v-6 M66 234 v-6"/>
-  <path style="--d:2.48s" stroke-width="1.2" pathLength="1" d="M38 228 a14 3.5 0 0 0 28 0 M38 228 v-6 M66 228 v-6"/>
-  <path style="--d:2.70s" stroke-width="1.2" pathLength="1" d="M38 222 a14 3.5 0 0 0 28 0 M38 222 v-6 M66 222 v-6"/>
-  <path style="--d:2.92s" stroke-width="1.2" pathLength="1" d="M38 216 a14 3.5 0 0 0 28 0 M38 216 v-6 M66 216 v-6"/>
-  <path style="--d:3.14s" stroke-width="1.2" pathLength="1" d="M38 210 a14 3.5 0 0 0 28 0 M38 210 v-6 M66 210 v-6"/>
-  <path style="--d:3.36s" stroke-width="1.2" pathLength="1" d="M38 204 a14 3.5 0 0 0 28 0 M38 204 v-6 M66 204 v-6"/>
-  <path style="--d:3.58s" stroke-width="1.2" pathLength="1" d="M38 198 a14 3.5 0 0 0 28 0 M38 198 v-6 M66 198 v-6"/>
-  <path style="--d:3.80s" stroke-width="1.2" pathLength="1" d="M38 192 a14 3.5 0 0 0 28 0 M38 192 v-6 M66 192 v-6"/>
-  <path style="--d:4.02s" stroke-width="1.2" pathLength="1" d="M38 186 a14 3.5 0 0 0 28 0 M38 186 v-6 M66 186 v-6"/>
-  <path style="--d:4.24s" stroke-width="1.2" pathLength="1" d="M38 180 a14 3.5 0 0 0 28 0 M38 180 v-6 M66 180 v-6"/>
-  <path style="--d:4.46s" stroke-width="1.2" pathLength="1" d="M38 174 a14 3.5 0 0 0 28 0 M38 174 v-6 M66 174 v-6"/>
-  <!-- wierzch kolumny monet (52) -->
-  <path style="--d:4.68s" stroke-width="1.2" pathLength="1" d="M38 168 a14 3.5 0 1 0 28 0 a14 3.5 0 1 0 -28 0"/>
-  <path style="--d:1.60s" stroke-width="1.2" pathLength="1" d="M84 252 a14 3.5 0 0 0 28 0 M84 252 v-6 M112 252 v-6"/>
-  <path style="--d:1.82s" stroke-width="1.2" pathLength="1" d="M84 246 a14 3.5 0 0 0 28 0 M84 246 v-6 M112 246 v-6"/>
-  <path style="--d:2.04s" stroke-width="1.2" pathLength="1" d="M84 240 a14 3.5 0 0 0 28 0 M84 240 v-6 M112 240 v-6"/>
-  <path style="--d:2.26s" stroke-width="1.2" pathLength="1" d="M84 234 a14 3.5 0 0 0 28 0 M84 234 v-6 M112 234 v-6"/>
-  <path style="--d:2.48s" stroke-width="1.2" pathLength="1" d="M84 228 a14 3.5 0 0 0 28 0 M84 228 v-6 M112 228 v-6"/>
-  <path style="--d:2.70s" stroke-width="1.2" pathLength="1" d="M84 222 a14 3.5 0 0 0 28 0 M84 222 v-6 M112 222 v-6"/>
-  <!-- wierzch kolumny monet (98) -->
-  <path style="--d:2.92s" stroke-width="1.2" pathLength="1" d="M84 216 a14 3.5 0 1 0 28 0 a14 3.5 0 1 0 -28 0"/>
-  <path style="--d:1.60s" stroke-width="1.2" pathLength="1" d="M288 252 a14 3.5 0 0 0 28 0 M288 252 v-6 M316 252 v-6"/>
-  <path style="--d:1.82s" stroke-width="1.2" pathLength="1" d="M288 246 a14 3.5 0 0 0 28 0 M288 246 v-6 M316 246 v-6"/>
-  <path style="--d:2.04s" stroke-width="1.2" pathLength="1" d="M288 240 a14 3.5 0 0 0 28 0 M288 240 v-6 M316 240 v-6"/>
-  <path style="--d:2.26s" stroke-width="1.2" pathLength="1" d="M288 234 a14 3.5 0 0 0 28 0 M288 234 v-6 M316 234 v-6"/>
-  <path style="--d:2.48s" stroke-width="1.2" pathLength="1" d="M288 228 a14 3.5 0 0 0 28 0 M288 228 v-6 M316 228 v-6"/>
-  <path style="--d:2.70s" stroke-width="1.2" pathLength="1" d="M288 222 a14 3.5 0 0 0 28 0 M288 222 v-6 M316 222 v-6"/>
-  <path style="--d:2.92s" stroke-width="1.2" pathLength="1" d="M288 216 a14 3.5 0 0 0 28 0 M288 216 v-6 M316 216 v-6"/>
-  <path style="--d:3.14s" stroke-width="1.2" pathLength="1" d="M288 210 a14 3.5 0 0 0 28 0 M288 210 v-6 M316 210 v-6"/>
-  <!-- wierzch kolumny monet (302) -->
-  <path style="--d:3.36s" stroke-width="1.2" pathLength="1" d="M288 204 a14 3.5 0 1 0 28 0 a14 3.5 0 1 0 -28 0"/>
-  <path style="--d:1.60s" stroke-width="1.2" pathLength="1" d="M334 252 a14 3.5 0 0 0 28 0 M334 252 v-6 M362 252 v-6"/>
-  <path style="--d:1.82s" stroke-width="1.2" pathLength="1" d="M334 246 a14 3.5 0 0 0 28 0 M334 246 v-6 M362 246 v-6"/>
-  <path style="--d:2.04s" stroke-width="1.2" pathLength="1" d="M334 240 a14 3.5 0 0 0 28 0 M334 240 v-6 M362 240 v-6"/>
-  <path style="--d:2.26s" stroke-width="1.2" pathLength="1" d="M334 234 a14 3.5 0 0 0 28 0 M334 234 v-6 M362 234 v-6"/>
-  <path style="--d:2.48s" stroke-width="1.2" pathLength="1" d="M334 228 a14 3.5 0 0 0 28 0 M334 228 v-6 M362 228 v-6"/>
-  <path style="--d:2.70s" stroke-width="1.2" pathLength="1" d="M334 222 a14 3.5 0 0 0 28 0 M334 222 v-6 M362 222 v-6"/>
-  <path style="--d:2.92s" stroke-width="1.2" pathLength="1" d="M334 216 a14 3.5 0 0 0 28 0 M334 216 v-6 M362 216 v-6"/>
-  <path style="--d:3.14s" stroke-width="1.2" pathLength="1" d="M334 210 a14 3.5 0 0 0 28 0 M334 210 v-6 M362 210 v-6"/>
-  <path style="--d:3.36s" stroke-width="1.2" pathLength="1" d="M334 204 a14 3.5 0 0 0 28 0 M334 204 v-6 M362 204 v-6"/>
-  <path style="--d:3.58s" stroke-width="1.2" pathLength="1" d="M334 198 a14 3.5 0 0 0 28 0 M334 198 v-6 M362 198 v-6"/>
-  <path style="--d:3.80s" stroke-width="1.2" pathLength="1" d="M334 192 a14 3.5 0 0 0 28 0 M334 192 v-6 M362 192 v-6"/>
-  <path style="--d:4.02s" stroke-width="1.2" pathLength="1" d="M334 186 a14 3.5 0 0 0 28 0 M334 186 v-6 M362 186 v-6"/>
-  <!-- wierzch kolumny monet (348) -->
-  <path style="--d:4.24s" stroke-width="1.2" pathLength="1" d="M334 180 a14 3.5 0 1 0 28 0 a14 3.5 0 1 0 -28 0"/>
+  <path style="--d:1.60s" fill="#fff" stroke="none" pathLength="1" d="M34 262 a14 3.5 0 0 0 28 0 V256 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:1.60s" stroke-width="1.2" pathLength="1" d="M34 262 a14 3.5 0 0 0 28 0 M34 262 v-6 M62 262 v-6"/>
+  <path style="--d:1.82s" fill="#fff" stroke="none" pathLength="1" d="M34 256 a14 3.5 0 0 0 28 0 V250 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:1.82s" stroke-width="1.2" pathLength="1" d="M34 256 a14 3.5 0 0 0 28 0 M34 256 v-6 M62 256 v-6"/>
+  <path style="--d:2.04s" fill="#fff" stroke="none" pathLength="1" d="M34 250 a14 3.5 0 0 0 28 0 V244 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:2.04s" stroke-width="1.2" pathLength="1" d="M34 250 a14 3.5 0 0 0 28 0 M34 250 v-6 M62 250 v-6"/>
+  <path style="--d:2.26s" fill="#fff" stroke="none" pathLength="1" d="M34 244 a14 3.5 0 0 0 28 0 V238 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:2.26s" stroke-width="1.2" pathLength="1" d="M34 244 a14 3.5 0 0 0 28 0 M34 244 v-6 M62 244 v-6"/>
+  <path style="--d:2.48s" fill="#fff" stroke="none" pathLength="1" d="M34 238 a14 3.5 0 0 0 28 0 V232 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:2.48s" stroke-width="1.2" pathLength="1" d="M34 238 a14 3.5 0 0 0 28 0 M34 238 v-6 M62 238 v-6"/>
+  <path style="--d:2.70s" fill="#fff" stroke="none" pathLength="1" d="M34 232 a14 3.5 0 0 0 28 0 V226 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:2.70s" stroke-width="1.2" pathLength="1" d="M34 232 a14 3.5 0 0 0 28 0 M34 232 v-6 M62 232 v-6"/>
+  <path style="--d:2.92s" fill="#fff" stroke="none" pathLength="1" d="M34 226 a14 3.5 0 0 0 28 0 V220 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:2.92s" stroke-width="1.2" pathLength="1" d="M34 226 a14 3.5 0 0 0 28 0 M34 226 v-6 M62 226 v-6"/>
+  <path style="--d:3.14s" fill="#fff" stroke="none" pathLength="1" d="M34 220 a14 3.5 0 0 0 28 0 V214 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:3.14s" stroke-width="1.2" pathLength="1" d="M34 220 a14 3.5 0 0 0 28 0 M34 220 v-6 M62 220 v-6"/>
+  <path style="--d:3.36s" fill="#fff" stroke="none" pathLength="1" d="M34 214 a14 3.5 0 0 0 28 0 V208 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:3.36s" stroke-width="1.2" pathLength="1" d="M34 214 a14 3.5 0 0 0 28 0 M34 214 v-6 M62 214 v-6"/>
+  <path style="--d:3.58s" fill="#fff" stroke="none" pathLength="1" d="M34 208 a14 3.5 0 0 0 28 0 V202 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:3.58s" stroke-width="1.2" pathLength="1" d="M34 208 a14 3.5 0 0 0 28 0 M34 208 v-6 M62 208 v-6"/>
+  <path style="--d:3.80s" fill="#fff" stroke="none" pathLength="1" d="M34 202 a14 3.5 0 0 0 28 0 V196 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:3.80s" stroke-width="1.2" pathLength="1" d="M34 202 a14 3.5 0 0 0 28 0 M34 202 v-6 M62 202 v-6"/>
+  <path style="--d:4.02s" fill="#fff" stroke="none" pathLength="1" d="M34 196 a14 3.5 0 0 0 28 0 V190 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:4.02s" stroke-width="1.2" pathLength="1" d="M34 196 a14 3.5 0 0 0 28 0 M34 196 v-6 M62 196 v-6"/>
+  <path style="--d:4.24s" fill="#fff" stroke="none" pathLength="1" d="M34 190 a14 3.5 0 0 0 28 0 V184 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:4.24s" stroke-width="1.2" pathLength="1" d="M34 190 a14 3.5 0 0 0 28 0 M34 190 v-6 M62 190 v-6"/>
+  <!-- wierzch kolumny monet (48, 262) -->
+  <path style="--d:4.46s" stroke-width="1.2" pathLength="1" d="M34 184 a14 3.5 0 1 0 28 0 a14 3.5 0 1 0 -28 0"/>
+  <path style="--d:1.60s" fill="#fff" stroke="none" pathLength="1" d="M336 266 a14 3.5 0 0 0 28 0 V260 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:1.60s" stroke-width="1.2" pathLength="1" d="M336 266 a14 3.5 0 0 0 28 0 M336 266 v-6 M364 266 v-6"/>
+  <path style="--d:1.82s" fill="#fff" stroke="none" pathLength="1" d="M336 260 a14 3.5 0 0 0 28 0 V254 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:1.82s" stroke-width="1.2" pathLength="1" d="M336 260 a14 3.5 0 0 0 28 0 M336 260 v-6 M364 260 v-6"/>
+  <path style="--d:2.04s" fill="#fff" stroke="none" pathLength="1" d="M336 254 a14 3.5 0 0 0 28 0 V248 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:2.04s" stroke-width="1.2" pathLength="1" d="M336 254 a14 3.5 0 0 0 28 0 M336 254 v-6 M364 254 v-6"/>
+  <path style="--d:2.26s" fill="#fff" stroke="none" pathLength="1" d="M336 248 a14 3.5 0 0 0 28 0 V242 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:2.26s" stroke-width="1.2" pathLength="1" d="M336 248 a14 3.5 0 0 0 28 0 M336 248 v-6 M364 248 v-6"/>
+  <path style="--d:2.48s" fill="#fff" stroke="none" pathLength="1" d="M336 242 a14 3.5 0 0 0 28 0 V236 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:2.48s" stroke-width="1.2" pathLength="1" d="M336 242 a14 3.5 0 0 0 28 0 M336 242 v-6 M364 242 v-6"/>
+  <path style="--d:2.70s" fill="#fff" stroke="none" pathLength="1" d="M336 236 a14 3.5 0 0 0 28 0 V230 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:2.70s" stroke-width="1.2" pathLength="1" d="M336 236 a14 3.5 0 0 0 28 0 M336 236 v-6 M364 236 v-6"/>
+  <path style="--d:2.92s" fill="#fff" stroke="none" pathLength="1" d="M336 230 a14 3.5 0 0 0 28 0 V224 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:2.92s" stroke-width="1.2" pathLength="1" d="M336 230 a14 3.5 0 0 0 28 0 M336 230 v-6 M364 230 v-6"/>
+  <path style="--d:3.14s" fill="#fff" stroke="none" pathLength="1" d="M336 224 a14 3.5 0 0 0 28 0 V218 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:3.14s" stroke-width="1.2" pathLength="1" d="M336 224 a14 3.5 0 0 0 28 0 M336 224 v-6 M364 224 v-6"/>
+  <path style="--d:3.36s" fill="#fff" stroke="none" pathLength="1" d="M336 218 a14 3.5 0 0 0 28 0 V212 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:3.36s" stroke-width="1.2" pathLength="1" d="M336 218 a14 3.5 0 0 0 28 0 M336 218 v-6 M364 218 v-6"/>
+  <path style="--d:3.58s" fill="#fff" stroke="none" pathLength="1" d="M336 212 a14 3.5 0 0 0 28 0 V206 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:3.58s" stroke-width="1.2" pathLength="1" d="M336 212 a14 3.5 0 0 0 28 0 M336 212 v-6 M364 212 v-6"/>
+  <path style="--d:3.80s" fill="#fff" stroke="none" pathLength="1" d="M336 206 a14 3.5 0 0 0 28 0 V200 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:3.80s" stroke-width="1.2" pathLength="1" d="M336 206 a14 3.5 0 0 0 28 0 M336 206 v-6 M364 206 v-6"/>
+  <!-- wierzch kolumny monet (350, 266) -->
+  <path style="--d:4.02s" stroke-width="1.2" pathLength="1" d="M336 200 a14 3.5 0 1 0 28 0 a14 3.5 0 1 0 -28 0"/>
+  <path style="--d:1.60s" fill="#fff" stroke="none" pathLength="1" d="M86 280 a14 3.5 0 0 0 28 0 V274 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:1.60s" stroke-width="1.2" pathLength="1" d="M86 280 a14 3.5 0 0 0 28 0 M86 280 v-6 M114 280 v-6"/>
+  <path style="--d:1.82s" fill="#fff" stroke="none" pathLength="1" d="M86 274 a14 3.5 0 0 0 28 0 V268 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:1.82s" stroke-width="1.2" pathLength="1" d="M86 274 a14 3.5 0 0 0 28 0 M86 274 v-6 M114 274 v-6"/>
+  <path style="--d:2.04s" fill="#fff" stroke="none" pathLength="1" d="M86 268 a14 3.5 0 0 0 28 0 V262 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:2.04s" stroke-width="1.2" pathLength="1" d="M86 268 a14 3.5 0 0 0 28 0 M86 268 v-6 M114 268 v-6"/>
+  <path style="--d:2.26s" fill="#fff" stroke="none" pathLength="1" d="M86 262 a14 3.5 0 0 0 28 0 V256 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:2.26s" stroke-width="1.2" pathLength="1" d="M86 262 a14 3.5 0 0 0 28 0 M86 262 v-6 M114 262 v-6"/>
+  <path style="--d:2.48s" fill="#fff" stroke="none" pathLength="1" d="M86 256 a14 3.5 0 0 0 28 0 V250 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:2.48s" stroke-width="1.2" pathLength="1" d="M86 256 a14 3.5 0 0 0 28 0 M86 256 v-6 M114 256 v-6"/>
+  <path style="--d:2.70s" fill="#fff" stroke="none" pathLength="1" d="M86 250 a14 3.5 0 0 0 28 0 V244 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:2.70s" stroke-width="1.2" pathLength="1" d="M86 250 a14 3.5 0 0 0 28 0 M86 250 v-6 M114 250 v-6"/>
+  <!-- wierzch kolumny monet (100, 280) -->
+  <path style="--d:2.92s" stroke-width="1.2" pathLength="1" d="M86 244 a14 3.5 0 1 0 28 0 a14 3.5 0 1 0 -28 0"/>
+  <path style="--d:1.60s" fill="#fff" stroke="none" pathLength="1" d="M288 286 a14 3.5 0 0 0 28 0 V280 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:1.60s" stroke-width="1.2" pathLength="1" d="M288 286 a14 3.5 0 0 0 28 0 M288 286 v-6 M316 286 v-6"/>
+  <path style="--d:1.82s" fill="#fff" stroke="none" pathLength="1" d="M288 280 a14 3.5 0 0 0 28 0 V274 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:1.82s" stroke-width="1.2" pathLength="1" d="M288 280 a14 3.5 0 0 0 28 0 M288 280 v-6 M316 280 v-6"/>
+  <path style="--d:2.04s" fill="#fff" stroke="none" pathLength="1" d="M288 274 a14 3.5 0 0 0 28 0 V268 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:2.04s" stroke-width="1.2" pathLength="1" d="M288 274 a14 3.5 0 0 0 28 0 M288 274 v-6 M316 274 v-6"/>
+  <path style="--d:2.26s" fill="#fff" stroke="none" pathLength="1" d="M288 268 a14 3.5 0 0 0 28 0 V262 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:2.26s" stroke-width="1.2" pathLength="1" d="M288 268 a14 3.5 0 0 0 28 0 M288 268 v-6 M316 268 v-6"/>
+  <path style="--d:2.48s" fill="#fff" stroke="none" pathLength="1" d="M288 262 a14 3.5 0 0 0 28 0 V256 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:2.48s" stroke-width="1.2" pathLength="1" d="M288 262 a14 3.5 0 0 0 28 0 M288 262 v-6 M316 262 v-6"/>
+  <path style="--d:2.70s" fill="#fff" stroke="none" pathLength="1" d="M288 256 a14 3.5 0 0 0 28 0 V250 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:2.70s" stroke-width="1.2" pathLength="1" d="M288 256 a14 3.5 0 0 0 28 0 M288 256 v-6 M316 256 v-6"/>
+  <path style="--d:2.92s" fill="#fff" stroke="none" pathLength="1" d="M288 250 a14 3.5 0 0 0 28 0 V244 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:2.92s" stroke-width="1.2" pathLength="1" d="M288 250 a14 3.5 0 0 0 28 0 M288 250 v-6 M316 250 v-6"/>
+  <path style="--d:3.14s" fill="#fff" stroke="none" pathLength="1" d="M288 244 a14 3.5 0 0 0 28 0 V238 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:3.14s" stroke-width="1.2" pathLength="1" d="M288 244 a14 3.5 0 0 0 28 0 M288 244 v-6 M316 244 v-6"/>
+  <!-- wierzch kolumny monet (302, 286) -->
+  <path style="--d:3.36s" stroke-width="1.2" pathLength="1" d="M288 238 a14 3.5 0 1 0 28 0 a14 3.5 0 1 0 -28 0"/>
+  <path style="--d:1.60s" fill="#fff" stroke="none" pathLength="1" d="M124 293 a14 3.5 0 0 0 28 0 V287 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:1.60s" stroke-width="1.2" pathLength="1" d="M124 293 a14 3.5 0 0 0 28 0 M124 293 v-6 M152 293 v-6"/>
+  <path style="--d:1.82s" fill="#fff" stroke="none" pathLength="1" d="M124 287 a14 3.5 0 0 0 28 0 V281 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:1.82s" stroke-width="1.2" pathLength="1" d="M124 287 a14 3.5 0 0 0 28 0 M124 287 v-6 M152 287 v-6"/>
+  <path style="--d:2.04s" fill="#fff" stroke="none" pathLength="1" d="M124 281 a14 3.5 0 0 0 28 0 V275 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:2.04s" stroke-width="1.2" pathLength="1" d="M124 281 a14 3.5 0 0 0 28 0 M124 281 v-6 M152 281 v-6"/>
+  <path style="--d:2.26s" fill="#fff" stroke="none" pathLength="1" d="M124 275 a14 3.5 0 0 0 28 0 V269 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:2.26s" stroke-width="1.2" pathLength="1" d="M124 275 a14 3.5 0 0 0 28 0 M124 275 v-6 M152 275 v-6"/>
+  <path style="--d:2.48s" fill="#fff" stroke="none" pathLength="1" d="M124 269 a14 3.5 0 0 0 28 0 V263 a14 3.5 0 0 0 -28 0 Z"/>
+  <path style="--d:2.48s" stroke-width="1.2" pathLength="1" d="M124 269 a14 3.5 0 0 0 28 0 M124 269 v-6 M152 269 v-6"/>
+  <!-- wierzch kolumny monet (138, 293) -->
+  <path style="--d:2.70s" stroke-width="1.2" pathLength="1" d="M124 263 a14 3.5 0 1 0 28 0 a14 3.5 0 1 0 -28 0"/>
   <!-- gwiazda -->
   <path style="--d:3.60s" stroke-width="1.2" pathLength="1" d="M70 65 L71.4 68.6 L75 70 L71.4 71.4 L70 75 L68.6 71.4 L65 70 L68.6 68.6 Z"/>
   <path style="--d:3.78s" stroke-width="1.2" pathLength="1" d="M120 36 L121.12 38.88 L124 40 L121.12 41.12 L120 44 L118.88 41.12 L116 40 L118.88 38.88 Z"/>

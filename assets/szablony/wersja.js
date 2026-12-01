@@ -1,2 +1,2 @@
 /* Numer wersji stylów i skryptów, ustawiany przez narzedzia/wersja-zasobow.mjs */
-export const WERSJA = 'ec2ad272';
+export const WERSJA = '9eaa9278';
