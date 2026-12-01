@@ -170,3 +170,9 @@ node narzedzia/ujednolic-naglowek.mjs .
 ```
 
 Nagłówek z menu jest jeden dla całego serwisu i powstaje z szablonu `assets/szablony/naglowek.js`. Żeby zmienić pozycje menu albo listę usług w „Naszej Ofercie”, popraw szablon i uruchom ten skrypt: podmieni nagłówek na wszystkich stronach naraz. Generator Realizacji korzysta z tego samego szablonu.
+
+```bash
+node narzedzia/wersja-zasobow.mjs .
+```
+
+Dopisuje numer wersji do adresów stylów i skryptów (`styl.css?v=…`), żeby po zmianie wyglądu przeglądarki nie brały starych plików z pamięci podręcznej. Publikacja na GitHub Pages robi to sama przed każdym wdrożeniem; ręcznie warto go uruchomić po zmianie plików w `assets/`, zwłaszcza przed wgraniem strony na zwykły hosting.

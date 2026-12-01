@@ -1,7 +1,8 @@
 name: Publikacja na GitHub Pages
 
-# Serwis jest zbiorem gotowych plików HTML, więc nie ma tu żadnego budowania.
-# Workflow tylko pakuje repozytorium i wysyła je na GitHub Pages.
+# Serwis jest zbiorem gotowych plików HTML, więc nie ma tu budowania.
+# Workflow dopisuje tylko numer wersji do adresów stylów i skryptów,
+# pakuje repozytorium i wysyła je na GitHub Pages.
 
 on:
   push:
@@ -27,6 +28,11 @@ jobs:
       - uses: actions/checkout@v5
 
       - uses: actions/configure-pages@v5
+
+      # Numer wersji w adresach stylów i skryptów, żeby po zmianie wyglądu
+      # przeglądarki nie brały starych plików z pamięci podręcznej
+      - name: Wersja stylów i skryptów
+        run: node narzedzia/wersja-zasobow.mjs
 
       - uses: actions/upload-pages-artifact@v3
         with:

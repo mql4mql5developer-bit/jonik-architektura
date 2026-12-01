@@ -10,7 +10,8 @@
   Dane wejściowe to tablica kategorii z dane/galerie.json:
     { slug, tytul, akcent, reszta, opis, okladka, zdjecia: [{ plik, alt }] }
 */
-import { naglowek } from './naglowek.js';
+import { naglowek } from './naglowek.js?v=57fd62c4';
+import { WERSJA } from './wersja.js?v=57fd62c4';
 
 export const ADRES_SERWISU = 'https://jonik-architektura.pl';
 
@@ -91,8 +92,8 @@ const glowa = (g, tytul, opis, kanoniczny) => `<!doctype html>
     <title>${tytul}</title>
     <meta name="description" content="${opis}" />
     <link rel="canonical" href="${kanoniczny}" />
-    <link rel="stylesheet" href="${g}assets/styl.css" />
-    <link rel="stylesheet" href="${g}assets/klon.css" />
+    <link rel="stylesheet" href="${g}assets/styl.css?v=${WERSJA}" />
+    <link rel="stylesheet" href="${g}assets/klon.css?v=${WERSJA}" />
   </head>
 
   <body>
@@ -152,8 +153,8 @@ ${pozostale}
 
 ${stopka('../../')}
 
-    <script src="../../assets/skrypt.js" defer></script>
-    <script src="../../assets/galeria.js" defer></script>
+    <script src="../../assets/skrypt.js?v=${WERSJA}" defer></script>
+    <script src="../../assets/galeria.js?v=${WERSJA}" defer></script>
   </body>
 </html>
 `;
@@ -200,7 +201,7 @@ ${kartyRealizacji(wszystkie)}
 
 ${stopka('../')}
 
-    <script src="../assets/skrypt.js" defer></script>
+    <script src="../assets/skrypt.js?v=${WERSJA}" defer></script>
   </body>
 </html>
 `;
