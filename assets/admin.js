@@ -16,7 +16,7 @@ import {
   zapamietaj,
   odczytajZapamietane,
   zapomnij,
-} from './admin-zapis.js?v=0e1f97b3';
+} from './admin-zapis.js?v=12f7b914';
 import {
   stronaGalerii,
   stronaRealizacji,
@@ -25,15 +25,16 @@ import {
   podmienBlok,
   podzielTytul,
   slugZNazwy,
-} from './szablony/realizacje.js?v=0e1f97b3';
+} from './szablony/realizacje.js?v=12f7b914';
 import {
   STRONY_Z_TEKSTAMI,
   podmienTekst,
+  znajdzElement,
   zbudujNaglowek,
   aktualizujFaq,
   escTekst,
   escAtrybut,
-} from './szablony/teksty.js?v=0e1f97b3';
+} from './szablony/teksty.js?v=12f7b914';
 
 /* Dłuższy bok zdjęcia po przeskalowaniu w przeglądarce. Telefony robią
    zdjęcia po kilkanaście megabajtów, a strona nie jest magazynem plików. */
@@ -42,6 +43,7 @@ const JAKOSC = 0.82;
 
 const PLIK_GALERIE = 'dane/galerie.json';
 const PLIK_ZDJECIA_STRON = 'dane/zdjecia-stron.json';
+const PLIK_TEKSTY_STARTOWE = 'dane/teksty-startowe.json';
 const KATALOG_GALERII = 'assets/realizacje';
 const KATALOG_OBRAZOW = 'assets/obrazy';
 
@@ -1080,6 +1082,56 @@ export function panel() {
     strona = { ...strona, ...zbudujPola(strona.html) };
     rysujTeksty();
     statusTekstow.textContent = 'Przywrócono zapisane teksty.';
+  });
+
+  /* Tekst startowy: wszystkie teksty wybranej strony wracają do stanu
+     zapisanego w dane/teksty-startowe.json (narzedzia/zapisz-teksty-startowe.mjs),
+     niezależnie od liczby wcześniejszych edycji. Teksty dodane później,
+     których nie ma w pliku, zostają bez zmian. */
+  $('[data-przywroc-startowe]').addEventListener('click', async () => {
+    if (!strona) return;
+    const nazwa = wyborStrony.selectedOptions[0]?.textContent ?? strona.plik;
+    if (!confirm(`Przywrócić wszystkie teksty na stronie „${nazwa}” do stanu startowego?\n\nWszystkie zmiany tekstów wprowadzone na tej stronie przepadną.`)) return;
+
+    const przycisk = $('[data-przywroc-startowe]');
+    przycisk.disabled = true;
+    try {
+      statusTekstow.textContent = 'Wczytywanie tekstu startowego…';
+      const { tresc } = await polaczenie.czytaj(PLIK_TEKSTY_STARTOWE);
+      const startowe = JSON.parse(tresc).strony?.[strona.plik];
+      if (!startowe) throw new Error('Brak tekstu startowego dla tej strony.');
+
+      // Zawsze od aktualnej wersji z serwera, nie z pamięci panelu
+      const aktualna = await polaczenie.czytaj(strona.plik);
+      let html = aktualna.tresc;
+      for (const [klucz, wnetrze] of Object.entries(startowe)) {
+        if (znajdzElement(html, klucz)) html = podmienTekst(html, klucz, wnetrze);
+      }
+      const dok = new DOMParser().parseFromString(html, 'text/html');
+      const pytania = [...dok.querySelectorAll('main details')].map((d) => ({
+        pytanie: zwin(d.querySelector('summary')?.textContent),
+        odpowiedz: zwin(d.querySelector('p')?.textContent),
+      }));
+      if (pytania.length) html = aktualizujFaq(html, pytania);
+
+      if (html === aktualna.tresc) {
+        strona = { plik: strona.plik, html, wersja: aktualna.wersja, ...zbudujPola(html) };
+        rysujTeksty();
+        statusTekstow.textContent = 'Teksty na tej stronie są już w stanie startowym.';
+        return;
+      }
+
+      statusTekstow.textContent = 'Zapisywanie…';
+      const wynik = await polaczenie.zapiszTekst(strona.plik, html, `Przywraca tekst startowy: ${strona.plik}`, aktualna.wersja);
+      strona = { plik: strona.plik, html, wersja: wynik.wersja, ...zbudujPola(html) };
+      rysujTeksty();
+      statusTekstow.textContent = '';
+      pokazInfo(`Przywrócono tekst startowy. ${polaczenie.informacjaOPublikacji}`);
+    } catch (blad) {
+      statusTekstow.textContent = blad instanceof Error ? blad.message : 'Nie udało się przywrócić tekstu.';
+    } finally {
+      przycisk.disabled = false;
+    }
   });
 
   $('[data-zapisz-teksty]').addEventListener('click', async () => {

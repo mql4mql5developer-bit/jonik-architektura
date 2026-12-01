@@ -47,7 +47,7 @@ Panel pozwala zarządzać zdjęciami:
 
 - **Galerie realizacji** – zakładanie nowych galerii i usuwanie całych galerii, zmiana nazwy i opisu galerii, a w każdej galerii dodawanie i usuwanie zdjęć, kolejność, opisy zdjęć i wybór okładki. Każda galeria ma własną stronę w Realizacjach oraz kafel w Realizacjach i na stronie głównej; panel tworzy je i aktualizuje sam. Adres strony galerii powstaje z nazwy przy zakładaniu i nie zmienia się przy późniejszej zmianie nazwy, żeby nie psuć linków.
 - **Zdjęcia na stronach** – slajdy w nagłówku strony głównej, zdjęcia przy każdej sekcji, mapa obszaru, bannery i zdjęcia na podstronach miejskich.
-- **Teksty na stronach** – nagłówki, akapity, punkty list oraz pytania i odpowiedzi na stronie głównej, stronie Wybrane miasta i czterech podstronach miejskich. W akapitach można pogrubić fragment i wstawić link. Zapis zmienia tylko poprawione teksty. Na podstronach miejskich panel aktualizuje przy okazji dane FAQ dla Google, żeby powtarzały pytania i odpowiedzi ze strony.
+- **Teksty na stronach** – nagłówki, akapity, punkty list oraz pytania i odpowiedzi na stronie głównej, stronie Wybrane miasta i czterech podstronach miejskich. W akapitach można pogrubić fragment i wstawić link. Zapis zmienia tylko poprawione teksty. Na podstronach miejskich panel aktualizuje przy okazji dane FAQ dla Google, żeby powtarzały pytania i odpowiedzi ze strony. Przycisk **Przywróć tekst startowy** przywraca wszystkie teksty wybranej strony do stanu zapisanego w `dane/teksty-startowe.json`, także po wielu edycjach; nowy stan startowy zapisuje `node narzedzia/zapisz-teksty-startowe.mjs`.
 
 Zdjęcia są zmniejszane w przeglądarce do 1800 pikseli, więc można wrzucać pliki prosto z telefonu.
 
