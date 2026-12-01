@@ -3,11 +3,21 @@ name: Publikacja na GitHub Pages
 # Serwis jest zbiorem gotowych plików HTML, więc nie ma tu budowania.
 # Workflow dopisuje tylko numer wersji do adresów stylów i skryptów,
 # pakuje repozytorium i wysyła je na GitHub Pages.
+#
+# Każdy push na main publikuje najnowszą wersję. Uruchomienie ręczne
+# (Actions → Publikacja na GitHub Pages → Run workflow) pozwala wpisać
+# nazwę wersji, np. v1.0, i opublikować tę starszą wersję strony.
+# Lista wersji: WERSJE.md.
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      wersja:
+        description: 'Wersja do opublikowania, np. v1.0 (puste = najnowsza z main). Lista w pliku WERSJE.md'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -26,13 +36,23 @@ jobs:
       url: ${{ steps.wdrozenie.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.wersja || github.sha }}
+
+      - name: Publikowana wersja
+        env:
+          WERSJA: ${{ inputs.wersja || 'najnowsza z main' }}
+        run: |
+          echo "Publikowana wersja: $WERSJA ($(git rev-parse --short HEAD))"
 
       - uses: actions/configure-pages@v5
 
       # Numer wersji w adresach stylów i skryptów, żeby po zmianie wyglądu
-      # przeglądarki nie brały starych plików z pamięci podręcznej
+      # przeglądarki nie brały starych plików z pamięci podręcznej.
+      # Najstarsze wersje mogą nie mieć tego skryptu, wtedy krok jest pomijany.
       - name: Wersja stylów i skryptów
-        run: node narzedzia/wersja-zasobow.mjs
+        run: |
+          if [ -f narzedzia/wersja-zasobow.mjs ]; then node narzedzia/wersja-zasobow.mjs; fi
 
       - uses: actions/upload-pages-artifact@v3
         with:

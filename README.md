@@ -113,6 +113,8 @@ Wyjątek stanowią strony w katalogu `realizacje/`: panel buduje je w całości 
 
 ## 4. Publikacja
 
+Kolejne wersje strony i sposób powrotu do starszej opisuje [WERSJE.md](WERSJE.md).
+
 ### GitHub Pages
 
 Workflow `.github/workflows/deploy.yml` pakuje repozytorium i wysyła je na Pages. Nie ma kroku budowania. W ustawieniach repozytorium: **Settings → Pages → Source: GitHub Actions**.
