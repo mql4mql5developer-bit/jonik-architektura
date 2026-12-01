@@ -1,8 +1,9 @@
 """
 Zamienia zeskanowany rysunek architektoniczny (JPG/PNG) na SVG do animacji
-"rysowania" na stronie: najpierw grube ściany, potem cienkie linie, potem
-czerwone zmiany adaptacji, na końcu napisy i liczby. W każdej warstwie
-elementy idą od największych do najmniejszych.
+"rysowania" na stronie: najpierw grube ściany, potem cienkie linie, na końcu
+czerwone zmiany adaptacji. Napisy i liczby są pomijane (opcja --z-tekstem
+dołącza je jako ostatnią warstwę). W każdej warstwie elementy idą od
+największych do najmniejszych.
 
 Jak to działa:
   1. Wycinek obrazu dzielony jest na maski: czerwień, grube elementy
@@ -66,6 +67,29 @@ def rozdziel_drobne(maska, prog):
     return duze, drobne
 
 
+def same_linie(maska, dlugosc, prog_ksztaltu):
+    """
+    Zostawia z maski tylko linie: odcinki dłuższe niż `dlugosc` pod dowolnym
+    kątem (otwarcie morfologiczne elementem w kształcie odcinka, co 15°),
+    oraz większe kształty, które nie są odcinkami (łuki drzwi, meble,
+    okręgi). Litery i cyfry, także te dotykające linii wymiarowych, wypadają,
+    bo ich kreski są krótsze niż `dlugosc`.
+    """
+    liniowe = np.zeros_like(maska)
+    for kat in range(0, 180, 15):
+        jadro = np.zeros((dlugosc, dlugosc), np.uint8)
+        srodek = dlugosc // 2
+        dx = int(round(np.cos(np.radians(kat)) * srodek))
+        dy = int(round(np.sin(np.radians(kat)) * srodek))
+        cv2.line(jadro, (srodek - dx, srodek - dy), (srodek + dx, srodek + dy), 1, 1)
+        liniowe = cv2.bitwise_or(liniowe, cv2.morphologyEx(maska, cv2.MORPH_OPEN, jadro))
+    liniowe = cv2.bitwise_and(cv2.dilate(liniowe, np.ones((3, 3), np.uint8)), maska)
+
+    reszta = cv2.bitwise_and(maska, cv2.bitwise_not(liniowe))
+    duze, _ = rozdziel_drobne(reszta, prog_ksztaltu)
+    return cv2.bitwise_or(liniowe, duze)
+
+
 def kontury(maska, eps):
     """Składowe jako listy konturów (zewnętrzny + otwory), od największych."""
     wynik = []
@@ -110,6 +134,9 @@ def main():
     a.add_argument('--grubosc', type=int, default=7, help='grubość, od której element jest „ścianą”')
     a.add_argument('--tekst', type=int, default=30, help='maks. rozmiar znaku tekstu w pikselach')
     a.add_argument('--paczki', type=int, default=22, help='liczba ścieżek na warstwę')
+    a.add_argument('--odcinek', type=int, default=25, help='min. długość kreski uznanej za linię (dłuższa niż kreski liter)')
+    a.add_argument('--ksztalt', type=int, default=40, help='min. rozmiar kształtu innego niż odcinek (łuk, mebel)')
+    a.add_argument('--z-tekstem', action='store_true', help='dołącz napisy i liczby jako ostatnią warstwę')
     a.add_argument('--eps', type=float, default=0.8, help='dokładność upraszczania konturów')
     arg = a.parse_args()
 
@@ -118,17 +145,24 @@ def main():
     szer, wys = x2 - x1, y2 - y1
 
     grube, cienkie, czerwien = maski(obraz, arg.grubosc, arg.prog)
-    linie, tekst_c = rozdziel_drobne(cienkie, arg.tekst)
-    czerwone, tekst_r = rozdziel_drobne(czerwien, arg.tekst)
+    if arg.z_tekstem:
+        linie, tekst_c = rozdziel_drobne(cienkie, arg.tekst)
+        czerwone, tekst_r = rozdziel_drobne(czerwien, arg.tekst)
+    else:
+        linie = same_linie(cienkie, arg.odcinek, arg.ksztalt)
+        czerwone = same_linie(czerwien, arg.odcinek, arg.ksztalt)
+        tekst_c = tekst_r = np.zeros_like(cienkie)
     tekst = cv2.bitwise_or(tekst_c, tekst_r)
 
     warstwy = {
         'sciany': kontury(grube, arg.eps),
         'linie': kontury(linie, arg.eps),
         'czerwone': kontury(czerwone, arg.eps),
-        'tekst_c': kontury(tekst_c, arg.eps),
-        'tekst_r': kontury(tekst_r, arg.eps),
     }
+    # Napisy i liczby domyślnie pomijamy: na stronie rysunek pokazuje same linie
+    if arg.z_tekstem:
+        warstwy['tekst_c'] = kontury(tekst_c, arg.eps)
+        warstwy['tekst_r'] = kontury(tekst_r, arg.eps)
 
     sciezki = []
     for nazwa, grupy in warstwy.items():
