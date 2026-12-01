@@ -188,47 +188,50 @@
 })();
 
 /* ------------------------------------------------------------------ */
-/* Rysunki z dokumentacji: doczytanie i rysowanie w polu widzenia      */
+/* Animowane rysunki na zdjęciach sekcji                               */
 /* ------------------------------------------------------------------ */
 (() => {
-  const szkice = [...document.querySelectorAll('.szkic-planu')];
-  if (!szkice.length) return;
+  const nakladki = [...document.querySelectorAll('.szkic-nakladka')];
+  if (!nakladki.length) return;
 
-  /* Rysunek (kilkaset KB) doczytuje się dopiero przy zbliżaniu do sekcji
-     i trafia do strony jako SVG, żeby dało się animować jego elementy.
-     Do tego czasu, a także przy błędzie, widać zwykły obrazek. */
-  async function wczytaj(el) {
-    const adres = el.dataset.szkic;
-    if (!adres) return true;
+  // Przy ograniczeniu ruchu nakładki nie ma, od razu widać zdjęcie
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    nakladki.forEach((n) => n.remove());
+    return;
+  }
+
+  /* Rysunek (do kilkuset KB) doczytuje się przy zbliżaniu do sekcji i trafia
+     do strony jako SVG, żeby dało się animować jego kreski. Gdy się nie uda,
+     nakładka znika i zostaje samo zdjęcie. */
+  async function wczytaj(n) {
     try {
-      const odpowiedz = await fetch(adres);
-      if (!odpowiedz.ok) return false;
-      const dok = new DOMParser().parseFromString(await odpowiedz.text(), 'image/svg+xml');
-      const svg = dok.documentElement;
-      if (svg.nodeName.toLowerCase() !== 'svg') return false;
-      el.replaceChildren(document.importNode(svg, true));
+      const odpowiedz = await fetch(n.dataset.szkic);
+      if (!odpowiedz.ok) throw new Error();
+      const svg = new DOMParser().parseFromString(await odpowiedz.text(), 'image/svg+xml').documentElement;
+      if (svg.nodeName.toLowerCase() !== 'svg') throw new Error();
+      n.replaceChildren(document.importNode(svg, true));
       return true;
     } catch {
+      n.remove();
       return false;
     }
   }
 
-  if (!('IntersectionObserver' in window)) {
-    szkice.forEach(async (el) => {
-      if (await wczytaj(el)) el.classList.add('rysuj');
-    });
-    return;
+  // Ponowne dodanie klasy po wymuszonym przeliczeniu układu startuje animację od zera
+  function start(n) {
+    n.classList.remove('rysuj');
+    void n.offsetWidth;
+    n.classList.add('rysuj');
   }
 
-  const rysowanie = new IntersectionObserver(
+  const widocznosc = new IntersectionObserver(
     (wpisy) => {
       for (const wpis of wpisy) {
-        if (!wpis.isIntersecting) continue;
-        wpis.target.classList.add('rysuj');
-        rysowanie.unobserve(wpis.target);
+        if (wpis.isIntersecting) start(wpis.target);
+        else wpis.target.classList.remove('rysuj');
       }
     },
-    { threshold: 0.5 }
+    { threshold: 0.35 }
   );
 
   const ladowanie = new IntersectionObserver(
@@ -237,12 +240,22 @@
         if (!wpis.isIntersecting) continue;
         ladowanie.unobserve(wpis.target);
         wczytaj(wpis.target).then((ok) => {
-          if (ok) rysowanie.observe(wpis.target);
+          if (ok) {
+            wpis.target.dataset.gotowa = '';
+            widocznosc.observe(wpis.target);
+          }
         });
       }
     },
     { rootMargin: '600px 0px' }
   );
+  nakladki.forEach((n) => ladowanie.observe(n));
 
-  szkice.forEach((el) => ladowanie.observe(el));
+  // Wybór sekcji w menu: animacja od nowa, także gdy sekcja już jest na ekranie
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href*="#"]');
+    if (!link || link.pathname.replace(/index\.html$/, '') !== location.pathname.replace(/index\.html$/, '')) return;
+    const n = document.getElementById(decodeURIComponent(link.hash.slice(1)))?.querySelector('.szkic-nakladka');
+    if (n && 'gotowa' in n.dataset) start(n);
+  });
 })();

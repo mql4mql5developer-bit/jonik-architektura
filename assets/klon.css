@@ -521,81 +521,120 @@
 }
 
 /* ---------------------------------------------------------------- */
-/* Animowane rysunki z dokumentacji: rzut przy Adaptacjach,          */
-/* przekrój przy Projektach indywidualnych                           */
+/* Animowane rysunki na zdjęciach sekcji                             */
 /* ---------------------------------------------------------------- */
 
-/* Po prawej stronie pierwszego akapitu, tekst opływa go z lewej.
-   Szerokość: 1/4 ekranu na telefonie i tablecie, 1/6 na komputerze. */
-.szkic-planu {
-  float: right;
-  width: 25vw;
-  margin: 6px 0 12px 16px;
+/*
+  Nakładka leży dokładnie na zdjęciu (to samo przesunięcie o 48px co
+  zdjęcie względem petrolowego prostokąta). Najpierw na białym tle rysuje
+  się rysunek, potem nakładka płynnie znika i widać zdjęcie. klon.js dodaje
+  klasę .rysuj przy wjeździe zdjęcia na ekran i przy wyborze sekcji w menu,
+  a zdejmuje ją po zjechaniu zdjęcia z ekranu, więc animacja startuje od
+  nowa. Bez JavaScriptu i przy ograniczeniu ruchu nakładki nie ma.
+*/
+.blok__foto img {
+  display: block;
 }
 
-@media (min-width: 1024px) {
-  .szkic-planu {
-    width: calc(100vw / 6);
-    margin-left: 24px;
+.szkic-nakladka {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .szkic-nakladka {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 48px;
+    left: 48px;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    padding: 5%;
+    background: #fff;
+    pointer-events: none;
+  }
+
+  .js .szkic-nakladka.rysuj {
+    animation: odslon-zdjecie 1s ease forwards;
+    animation-delay: var(--koniec, 7s);
   }
 }
 
-.szkic-planu svg,
-.szkic-planu img {
+@media (min-width: 1024px) {
+  .js .blok--foto-prawo .szkic-nakladka {
+    left: 0;
+    right: 48px;
+  }
+}
+
+@keyframes odslon-zdjecie {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.szkic-nakladka svg {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
 }
 
-/* Rysowanie: każda ścieżka ma długość 1 (pathLength), więc przesunięcie
-   kreskowania z 1 do 0 obrysowuje jej elementy od początku do końca, po
-   czym wypełnienie się pojawia, a obrys znika. Opóźnienie --d zapisał
-   skrypt narzedzia/szkic-z-rysunku.py: najpierw ściany, potem linie,
-   czerwone zmiany adaptacji, na końcu napisy; w każdej warstwie od
-   największych elementów. Bez JavaScriptu i przy ograniczeniu ruchu
-   widać od razu gotowy rysunek. */
-@media (prefers-reduced-motion: no-preference) {
-  .js .szkic-rysunek svg path {
-    fill-opacity: 0;
-    stroke-opacity: 0;
-    stroke-width: 9;
-    stroke-dasharray: 1;
+/* Wszystkie kreski czekają ukryte i rysują się według opóźnienia --d.
+   Rysunki z dokumentacji (wypełnione kształty): obrys, potem wypełnienie.
+   Rysunki kreskowe (.kreski, np. kask): samo rysowanie linii. */
+.szkic-nakladka svg path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+
+.szkic-nakladka svg:not(.kreski) path {
+  fill-opacity: 0;
+  stroke-width: 4;
+}
+
+.szkic-nakladka.rysuj svg path {
+  animation: kreska 1.1s ease-in-out forwards;
+  animation-delay: var(--d);
+}
+
+.szkic-nakladka.rysuj svg:not(.kreski) path {
+  animation-name: rysunek;
+  animation-duration: 1.4s;
+}
+
+@keyframes kreska {
+  from {
+    opacity: 1;
     stroke-dashoffset: 1;
   }
-
-  .js .szkic-rysunek.rysuj svg path {
-    animation: rysunek 1.4s ease-in-out forwards;
-    animation-delay: var(--d);
-  }
-}
-
-@media (min-width: 1024px) {
-  .js .szkic-rysunek svg path {
-    stroke-width: 5;
+  to {
+    opacity: 1;
+    stroke-dashoffset: 0;
   }
 }
 
 @keyframes rysunek {
   0% {
+    opacity: 1;
     stroke-opacity: 1;
     stroke-dashoffset: 1;
     fill-opacity: 0;
   }
   55% {
+    opacity: 1;
     stroke-opacity: 1;
     stroke-dashoffset: 0;
     fill-opacity: 0;
   }
   100% {
+    opacity: 1;
     stroke-opacity: 0;
     stroke-dashoffset: 0;
     fill-opacity: 1;
   }
-}
-
-/* Akapit obok rysunku: kolumna obejmuje pływający rysunek */
-.blok__tresc {
-  display: flow-root;
 }
 
 /* Bez tego kolumna tekstu nie chce się zwęzić poniżej szerokości swojej
