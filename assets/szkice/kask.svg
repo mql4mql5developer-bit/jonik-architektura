@@ -1,33 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 56 380 220" class="kreski" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<!-- Kask budowlany z boku, daszek z przodu po lewej; w tle po prawej koparka.
-     Każda kreska ma długość 1 (pathLength) i opóźnienie (zmienna d w stylu): najpierw obrys
-     kasku, potem jego detale, na końcu koparka. Animacja: assets/klon.css. -->
-<g stroke="#1f1f1f">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" class="kreski" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<!-- Kask budowlany z boku (daszek z przodu po lewej) w lewej górnej części
+     kadru i koparka w prawej dolnej. Oba rysują się jednocześnie: każda
+     kreska ma długość 1 (pathLength) i własne opóźnienie w stylu.
+     Animacja: assets/klon.css. -->
+<g stroke="#1f1f1f" transform="translate(-16 -24) scale(0.72)">
   <!-- skorupa kasku -->
-  <path style="--d:0s" stroke-width="3.2" pathLength="1" d="M112 182 C108 120 150 74 214 70 C276 66 322 106 326 182"/>
+  <path style="--d:0s" stroke-width="4.4" pathLength="1" d="M112 182 C108 120 150 74 214 70 C276 66 322 106 326 182"/>
   <!-- daszek z przodu i dolna krawędź -->
-  <path style="--d:0.7s" stroke-width="3.2" pathLength="1" d="M326 182 L334 189 C262 196 160 197 66 200 C52 201 48 192 58 187 C76 183 96 182 112 182"/>
+  <path style="--d:0.7s" stroke-width="4.4" pathLength="1" d="M326 182 L334 189 C262 196 160 197 66 200 C52 201 48 192 58 187 C76 183 96 182 112 182"/>
   <!-- obręcz przy krawędzi -->
-  <path style="--d:1.3s" stroke-width="2" pathLength="1" d="M114 174 C180 168 262 168 324 174"/>
+  <path style="--d:1.3s" stroke-width="2.8" pathLength="1" d="M114 174 C180 168 262 168 324 174"/>
   <!-- żebra wzmacniające -->
-  <path style="--d:1.6s" stroke-width="2" pathLength="1" d="M134 128 C150 96 182 80 220 79 C262 78 296 98 312 138"/>
-  <path style="--d:1.9s" stroke-width="2" pathLength="1" d="M160 100 C182 88 206 84 228 84 C252 84 276 92 294 110"/>
+  <path style="--d:1.6s" stroke-width="2.8" pathLength="1" d="M134 128 C150 96 182 80 220 79 C262 78 296 98 312 138"/>
+  <path style="--d:1.9s" stroke-width="2.8" pathLength="1" d="M160 100 C182 88 206 84 228 84 C252 84 276 92 294 110"/>
   <!-- uchwyt boczny i wnętrze z więźbą -->
-  <path style="--d:2.2s" stroke-width="2" pathLength="1" d="M266 146 H294 V162 H266 Z"/>
-  <path style="--d:2.4s" stroke-width="1.6" pathLength="1" d="M132 192 Q222 214 312 191"/>
+  <path style="--d:2.2s" stroke-width="2.8" pathLength="1" d="M266 146 H294 V162 H266 Z"/>
+  <path style="--d:2.4s" stroke-width="2.2" pathLength="1" d="M132 192 Q222 214 312 191"/>
 </g>
-<g stroke="#8a9296">
+<g stroke="#5f676b" transform="translate(-158 -74) scale(1.35)">
   <!-- linia terenu -->
-  <path style="--d:2.7s" stroke-width="1.4" pathLength="1" d="M18 266 H412"/>
+  <path style="--d:0s" stroke-width="1.5" pathLength="1" d="M236 266 H412"/>
   <!-- gąsienice i koła -->
-  <path style="--d:2.9s" stroke-width="1.6" pathLength="1" d="M264 240 H364 A12 12 0 0 1 364 264 H264 A12 12 0 0 1 264 240 Z"/>
-  <path style="--d:3.2s" stroke-width="1.4" pathLength="1" d="M276 252 m-6 0 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0 M352 252 m-6 0 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0"/>
+  <path style="--d:0.3s" stroke-width="1.7" pathLength="1" d="M264 240 H364 A12 12 0 0 1 364 264 H264 A12 12 0 0 1 264 240 Z"/>
+  <path style="--d:0.8s" stroke-width="1.5" pathLength="1" d="M276 252 m-6 0 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0 M352 252 m-6 0 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0"/>
   <!-- nadwozie i kabina -->
-  <path style="--d:3.4s" stroke-width="1.6" pathLength="1" d="M268 240 V210 H336 V240"/>
-  <path style="--d:3.6s" stroke-width="1.6" pathLength="1" d="M302 210 V178 H332 V210 M307 183 H327 V203 H307 Z"/>
+  <path style="--d:1s" stroke-width="1.7" pathLength="1" d="M268 240 V210 H336 V240"/>
+  <path style="--d:1.4s" stroke-width="1.7" pathLength="1" d="M302 210 V178 H332 V210 M307 183 H327 V203 H307 Z"/>
   <!-- wysięgnik, ramię i łyżka -->
-  <path style="--d:3.9s" stroke-width="1.6" pathLength="1" d="M332 210 L364 136 L376 140 L344 212"/>
-  <path style="--d:4.2s" stroke-width="1.6" pathLength="1" d="M368 136 L402 184 L394 190 L362 144"/>
-  <path style="--d:4.5s" stroke-width="1.6" pathLength="1" d="M398 186 L386 208 L402 216 L410 198 Z"/>
+  <path style="--d:1.8s" stroke-width="1.7" pathLength="1" d="M332 210 L364 136 L376 140 L344 212"/>
+  <path style="--d:2.2s" stroke-width="1.7" pathLength="1" d="M368 136 L402 184 L394 190 L362 144"/>
+  <path style="--d:2.6s" stroke-width="1.7" pathLength="1" d="M398 186 L386 208 L402 216 L410 198 Z"/>
 </g>
 </svg>
