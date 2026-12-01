@@ -2,7 +2,9 @@
 <!-- Kask budowlany z boku (daszek z przodu po lewej) i za nim, w tle,
      koparka zwrócona w prawo. Oba rysują się jednocześnie; kask ma białe
      wypełnienie, więc zasłania część wysięgnika i kabiny. Każda kreska ma
-     długość 1 (pathLength) i własne opóźnienie w stylu.
+     długość 1 (pathLength) i własne opóźnienie w stylu. Wysięgnik z ramieniem
+     i łyżką rysuje się w górze, a potem opuszcza na ziemię (klasa
+     ruch-ramienia). Z przodu podwozia lemiesz.
      Animacja: assets/klon.css. -->
 <g stroke="#5f676b" transform="translate(128 96) scale(0.85)">
   <path style="--d:0.0s" stroke-width="1.6" pathLength="1" d="M-10 228 H330"/>
@@ -23,14 +25,26 @@
   <path style="--d:2.0s" stroke-width="1.5" pathLength="1" d="M147 80 H180 V110 H147 Z M184 80 L194 100 V124 H184 Z"/>
   <path style="--d:2.2s" stroke-width="1.3" pathLength="1" d="M145 114 H182 M182 78 V128 M174 119 h5 M136 70 H192"/>
   <path style="--d:2.3s" stroke-width="1.3" pathLength="1" d="M198 86 l10 -6 M206 76 h6 v10 h-6 Z"/>
-  <path style="--d:1.6s" stroke-width="2.2" pathLength="1" d="M192 142 C210 100 228 62 256 28 L270 36 C246 70 228 112 212 152 Z"/>
-  <path style="--d:2.0s" stroke-width="1.6" pathLength="1" d="M186 166 L212 120 L220 125 L194 171 Z M216 122 L238 86 M234 88 l6 4"/>
-  <path style="--d:2.0s" stroke-width="1.6" pathLength="1" d="M258 32 L272 26 L300 146 L286 152 Z"/>
-  <path style="--d:2.3s" stroke-width="1.6" pathLength="1" d="M240 34 L274 10 L279 17 L245 41 Z M277 13 L297 60 M294 58 l5 4"/>
-  <path style="--d:2.5s" stroke-width="2.0" pathLength="1" d="M286 146 C312 150 322 178 308 200 L278 190 C292 178 294 162 286 146 Z"/>
-  <path style="--d:2.7s" stroke-width="1.4" pathLength="1" d="M308 200 l7 5 M299 197 l7 6 M290 194 l6 6 M281 191 l6 6"/>
-  <path style="--d:2.7s" stroke-width="1.4" pathLength="1" d="M296 136 L314 150 L302 162 M300 152 L314 150"/>
-  <path style="--d:2.9s" stroke-width="1.3" pathLength="1" d="M195 147 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 M259 31 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 M288 148 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0 M187 168 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0 M233 88 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0 M293 136 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0 M299 162 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0 M241 37 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0 M293 58 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0"/>
+  <!-- lemiesz z przodu podwozia: odkładnica, pchacze i siłownik -->
+  <path style="--d:1.3s" stroke-width="2.2" pathLength="1" d="M236 200 L250 195 C245 207 245 218 252 228 H234 Z"/>
+  <path style="--d:1.5s" stroke-width="1.5" pathLength="1" d="M212 203 L236 205 M212 214 L235 216 M239 202 L247 199 M238 224 L250 224"/>
+  <path style="--d:1.7s" stroke-width="1.4" pathLength="1" d="M198 194 L222 199 M220 197 L234 203 M222 201 a2.5 2.5 0 1 0 0.1 0"/>
+  <!-- osprzęt: rysuje się uniesiony, potem obraca się w dół wokół przegubu
+       wysięgnika (200, 147), aż łyżka oprze się o ziemię -->
+  <g transform="translate(200 147)">
+    <g class="ruch-ramienia" style="--d-ruch:3.2s">
+      <g transform="translate(-200 -147)">
+        <path style="--d:1.6s" stroke-width="2.2" pathLength="1" d="M192 142 C210 100 228 62 256 28 L270 36 C246 70 228 112 212 152 Z"/>
+        <path style="--d:2.0s" stroke-width="1.6" pathLength="1" d="M186 166 L212 120 L220 125 L194 171 Z M216 122 L238 86 M234 88 l6 4"/>
+        <path style="--d:2.0s" stroke-width="1.6" pathLength="1" d="M258 32 L272 26 L300 146 L286 152 Z"/>
+        <path style="--d:2.3s" stroke-width="1.6" pathLength="1" d="M240 34 L274 10 L279 17 L245 41 Z M277 13 L297 60 M294 58 l5 4"/>
+        <path style="--d:2.5s" stroke-width="2.0" pathLength="1" d="M286 146 C312 150 322 178 308 200 L278 190 C292 178 294 162 286 146 Z"/>
+        <path style="--d:2.7s" stroke-width="1.4" pathLength="1" d="M308 200 l7 5 M299 197 l7 6 M290 194 l6 6 M281 191 l6 6"/>
+        <path style="--d:2.7s" stroke-width="1.4" pathLength="1" d="M296 136 L314 150 L302 162 M300 152 L314 150"/>
+        <path style="--d:2.9s" stroke-width="1.3" pathLength="1" d="M195 147 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 M259 31 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 M288 148 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0 M187 168 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0 M233 88 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0 M293 136 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0 M299 162 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0 M241 37 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0 M293 58 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0"/>
+      </g>
+    </g>
+  </g>
 </g>
 <g transform="translate(-36 -30)">
   <path style="--d:0s" fill="#fff" stroke="none" pathLength="1" d="M112 182 C108 120 150 74 214 70 C276 66 322 106 326 182 L334 189 C262 196 160 197 66 200 C52 201 48 192 58 187 C76 183 96 182 112 182 Z"/>

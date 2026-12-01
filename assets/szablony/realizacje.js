@@ -10,8 +10,8 @@
   Dane wejściowe to tablica kategorii z dane/galerie.json:
     { slug, tytul, akcent, reszta, opis, okladka, zdjecia: [{ plik, alt }] }
 */
-import { naglowek } from './naglowek.js?v=1884da76';
-import { WERSJA } from './wersja.js?v=1884da76';
+import { naglowek } from './naglowek.js?v=7e62a420';
+import { WERSJA } from './wersja.js?v=7e62a420';
 
 export const ADRES_SERWISU = 'https://jonik-architektura.pl';
 
@@ -126,10 +126,6 @@ ${naglowek('../../', 'realizacje')}
     <main id="tresc">
       <section class="blok">
         <div class="szerokosc">
-          <p class="okruchy okruchy--ciemne">
-            <a href="../../index.html">Strona główna</a><span>/</span>
-            <a href="../index.html">Realizacje</a><span>/</span>${esc(k.tytul)}
-          </p>
           <h1 class="tytul"><b>${esc(k.akcent)}</b> ${esc(k.reszta)}</h1>
           <p class="wstep">${esc(k.opis)}</p>
 

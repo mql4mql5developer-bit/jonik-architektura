@@ -605,6 +605,29 @@
   animation-duration: 1.4s;
 }
 
+/* Ruchome części rysunku kreskowego: osprzęt koparki rysuje się uniesiony
+   i po --d-ruch opuszcza się, aż łyżka dotknie ziemi. Punkt obrotu (przegub
+   wysięgnika) to początek układu współrzędnych grupy, stąd origin 0 0. */
+.szkic-nakladka .ruch-ramienia {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transform: rotate(-18deg);
+}
+
+.szkic-nakladka.rysuj .ruch-ramienia {
+  animation: opuszczanie 1.6s ease-in-out forwards;
+  animation-delay: var(--d-ruch, 3s);
+}
+
+@keyframes opuszczanie {
+  from {
+    transform: rotate(-18deg);
+  }
+  to {
+    transform: rotate(12.8deg);
+  }
+}
+
 @keyframes kreska {
   from {
     opacity: 1;
@@ -1065,21 +1088,6 @@
 /* ---------------------------------------------------------------- */
 /* Podstrony Realizacji                                              */
 /* ---------------------------------------------------------------- */
-
-.okruchy--ciemne {
-  color: var(--tekst-jasny);
-  margin-bottom: 16px;
-}
-
-.okruchy--ciemne a {
-  color: var(--tekst-jasny);
-  text-decoration: none;
-}
-
-.okruchy--ciemne a:hover {
-  color: var(--petrol-ciemny);
-  text-decoration: underline;
-}
 
 .wstep {
   max-width: 68ch;
