@@ -629,26 +629,49 @@
 }
 
 /* Ruch po półkolu (słońce, księżyc): grupa obraca się wokół środka łuku,
-   który jest początkiem jej układu współrzędnych. Zaczyna i kończy pod
-   linią gruntu, gdzie rysunek jest przycięty, więc ciało niebieskie
-   wschodzi i zachodzi. */
-.szkic-nakladka .ruch-luk {
+   który jest początkiem jej układu współrzędnych, od kąta --od do --do.
+   Zaczyna i kończy pod linią gruntu, gdzie rysunek jest przycięty, więc
+   ciało niebieskie wschodzi i zachodzi. Wewnętrzna grupa .ruch-pion obraca
+   się o tyle samo w przeciwną stronę, więc ciało stoi cały czas pionowo. */
+.szkic-nakladka .ruch-luk,
+.szkic-nakladka .ruch-pion {
   transform-box: view-box;
   transform-origin: 0 0;
-  transform: rotate(-12deg);
 }
 
-.szkic-nakladka.rysuj .ruch-luk {
+.szkic-nakladka .ruch-luk {
+  transform: rotate(var(--od, 0deg));
+}
+
+.szkic-nakladka .ruch-pion {
+  transform: rotate(calc(-1 * var(--od, 0deg)));
+}
+
+.szkic-nakladka.rysuj .ruch-luk,
+.szkic-nakladka.rysuj .ruch-pion {
   animation: luk var(--czas-ruchu, 3s) ease-in-out forwards;
   animation-delay: var(--d-ruch, 0s);
 }
 
+.szkic-nakladka.rysuj .ruch-pion {
+  animation-name: luk-pion;
+}
+
 @keyframes luk {
   from {
-    transform: rotate(-12deg);
+    transform: rotate(var(--od, 0deg));
   }
   to {
-    transform: rotate(192deg);
+    transform: rotate(var(--do, 180deg));
+  }
+}
+
+@keyframes luk-pion {
+  from {
+    transform: rotate(calc(-1 * var(--od, 0deg)));
+  }
+  to {
+    transform: rotate(calc(-1 * var(--do, 180deg)));
   }
 }
 

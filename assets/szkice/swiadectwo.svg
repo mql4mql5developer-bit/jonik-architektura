@@ -1,22 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" class="kreski" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
 <!-- Świadectwo charakterystyki energetycznej, jak na zdjęciu sekcji: obrys
      domu, w nim paski klas od G (na dole) do A (na górze), po bokach rosnące
-     kolumny monet, a nad domem po półkolu wschodzi i zachodzi słońce, potem
-     księżyc (oba wyłaniają się spod linii gruntu). Kreski jak ołówkiem.
-     Ruch słońca i księżyca: klasa ruch-luk w assets/klon.css. -->
+     kolumny monet, nad domem po półkolu słońce, potem księżyc z gwiazdami.
+     Wschodzą z prawej spod linii gruntu, zachodzą po lewej, stoją pionowo.
+     Rysunek generuje narzedzia/rysuj-swiadectwo.py. -->
 <defs>
   <clipPath id="swiadectwo-nad-ziemia"><rect x="0" y="0" width="400" height="252"/></clipPath>
 </defs>
 <g clip-path="url(#swiadectwo-nad-ziemia)" stroke="#2b2b2b">
   <g transform="translate(200 252)">
-    <g class="ruch-luk" style="--d-ruch:0.2s; --czas-ruchu:3s">
+    <g class="ruch-luk" style="--d-ruch:0.2s; --czas-ruchu:3s; --od:12deg; --do:-192deg">
       <!-- słońce z promieniami -->
-      <path style="--d:0s" stroke-width="2" pathLength="1" d="M-189 0 a13 13 0 1 0 26 0 a13 13 0 1 0 -26 0"/>
-      <path style="--d:0s" stroke-width="1.6" pathLength="1" d="M-157.0 0.0 L-150.0 0.0 M-162.6 13.4 L-157.6 18.4 M-176.0 19.0 L-176.0 26.0 M-189.4 13.4 L-194.4 18.4 M-195.0 -0.0 L-202.0 -0.0 M-189.4 -13.4 L-194.4 -18.4 M-176.0 -19.0 L-176.0 -26.0 M-162.6 -13.4 L-157.6 -18.4"/>
+      <g transform="translate(176 0)">
+        <g class="ruch-pion">
+          <path style="--d:0s" stroke-width="2" pathLength="1" d="M-13 0 a13 13 0 1 0 26 0 a13 13 0 1 0 -26 0"/>
+          <path style="--d:0s" stroke-width="1.6" pathLength="1" d="M19.0 0.0 L26.0 0.0 M13.4 13.4 L18.4 18.4 M0.0 19.0 L0.0 26.0 M-13.4 13.4 L-18.4 18.4 M-19.0 0.0 L-26.0 0.0 M-13.4 -13.4 L-18.4 -18.4 M-0.0 -19.0 L-0.0 -26.0 M13.4 -13.4 L18.4 -18.4"/>
+        </g>
+      </g>
     </g>
-    <g class="ruch-luk" style="--d-ruch:3.3s; --czas-ruchu:3s">
+    <g class="ruch-luk" style="--d-ruch:3.3s; --czas-ruchu:3s; --od:12deg; --do:-192deg">
       <!-- księżyc (sierp) -->
-      <path style="--d:3.1s" stroke-width="2" pathLength="1" d="M-172 -12 A12 12 0 1 0 -172 12 A15 15 0 0 1 -172 -12 Z"/>
+      <g transform="translate(176 0)">
+        <g class="ruch-pion">
+          <path style="--d:3.1s" stroke-width="2" pathLength="1" d="M4 -12 A12 12 0 1 0 4 12 A15 15 0 0 1 4 -12 Z"/>
+        </g>
+      </g>
     </g>
   </g>
 </g>
@@ -30,33 +38,33 @@
   <!-- grubość dachu -->
   <path style="--d:0.80s" stroke-width="1.6" pathLength="1" d="M140 170 L200 113 L260 170"/>
   <!-- pasek klasy G -->
-  <path style="--d:1.00s" stroke-width="1.5" pathLength="1" d="M156 238.0 H252 L259 242.5 L252 247.0 H156 Z"/>
+  <path style="--d:1.00s" stroke-width="1.5" pathLength="1" d="M153 238.0 H235 L241 242.5 L235 247.0 H153 Z"/>
   <!-- litera G -->
-  <path style="--d:1.25s" stroke-width="1.1" pathLength="1" d="M248 240.2 Q247 239 245.5 239 Q242 239 242 242.5 Q242 246 245.5 246 Q248 246 248 243.2 H245.4"/>
+  <path style="--d:1.25s" stroke-width="1.1" pathLength="1" d="M232 240.2 Q231 239 229.5 239 Q226 239 226 242.5 Q226 246 229.5 246 Q232 246 232 243.2 H229.4"/>
   <!-- pasek klasy F -->
-  <path style="--d:1.45s" stroke-width="1.5" pathLength="1" d="M156 226.5 H244 L251 231.0 L244 235.5 H156 Z"/>
+  <path style="--d:1.45s" stroke-width="1.5" pathLength="1" d="M153 226.5 H228 L234 231.0 L228 235.5 H153 Z"/>
   <!-- litera F -->
-  <path style="--d:1.70s" stroke-width="1.1" pathLength="1" d="M239.6 227.5 H234 V234.5 M234 231 H238.4"/>
+  <path style="--d:1.70s" stroke-width="1.1" pathLength="1" d="M224.6 227.5 H219 V234.5 M219 231 H223.4"/>
   <!-- pasek klasy E -->
-  <path style="--d:1.90s" stroke-width="1.5" pathLength="1" d="M156 215.0 H236 L243 219.5 L236 224.0 H156 Z"/>
+  <path style="--d:1.90s" stroke-width="1.5" pathLength="1" d="M153 215.0 H221 L227 219.5 L221 224.0 H153 Z"/>
   <!-- litera E -->
-  <path style="--d:2.15s" stroke-width="1.1" pathLength="1" d="M231.6 216 H226 V223 H231.6 M226 219.5 H230.4"/>
+  <path style="--d:2.15s" stroke-width="1.1" pathLength="1" d="M217.6 216 H212 V223 H217.6 M212 219.5 H216.4"/>
   <!-- pasek klasy D -->
-  <path style="--d:2.35s" stroke-width="1.5" pathLength="1" d="M156 203.5 H228 L235 208.0 L228 212.5 H156 Z"/>
+  <path style="--d:2.35s" stroke-width="1.5" pathLength="1" d="M153 203.5 H214 L220 208.0 L214 212.5 H153 Z"/>
   <!-- litera D -->
-  <path style="--d:2.60s" stroke-width="1.1" pathLength="1" d="M218 204.5 V211.5 H220.4 Q224 211.5 224 208 Q224 204.5 220.4 204.5 Z"/>
+  <path style="--d:2.60s" stroke-width="1.1" pathLength="1" d="M205 204.5 V211.5 H207.4 Q211 211.5 211 208 Q211 204.5 207.4 204.5 Z"/>
   <!-- pasek klasy C -->
-  <path style="--d:2.80s" stroke-width="1.5" pathLength="1" d="M156 192.0 H220 L227 196.5 L220 201.0 H156 Z"/>
+  <path style="--d:2.80s" stroke-width="1.5" pathLength="1" d="M153 192.0 H207 L213 196.5 L207 201.0 H153 Z"/>
   <!-- litera C -->
-  <path style="--d:3.05s" stroke-width="1.1" pathLength="1" d="M216 194.2 Q215 193 213.5 193 Q210 193 210 196.5 Q210 200 213.5 200 Q215 200 216 198.8"/>
+  <path style="--d:3.05s" stroke-width="1.1" pathLength="1" d="M204 194.2 Q203 193 201.5 193 Q198 193 198 196.5 Q198 200 201.5 200 Q203 200 204 198.8"/>
   <!-- pasek klasy B -->
-  <path style="--d:3.25s" stroke-width="1.5" pathLength="1" d="M156 180.5 H212 L219 185.0 L212 189.5 H156 Z"/>
+  <path style="--d:3.25s" stroke-width="1.5" pathLength="1" d="M153 180.5 H200 L206 185.0 L200 189.5 H153 Z"/>
   <!-- litera B -->
-  <path style="--d:3.50s" stroke-width="1.1" pathLength="1" d="M202 181.5 V188.5 H205.8 Q208 188.5 208 186.7 Q208 185 205.8 185 H202 M202 181.5 H205.4 Q207.4 181.5 207.4 183.25 Q207.4 185 205.4 185"/>
+  <path style="--d:3.50s" stroke-width="1.1" pathLength="1" d="M191 181.5 V188.5 H194.8 Q197 188.5 197 186.7 Q197 185 194.8 185 H191 M191 181.5 H194.4 Q196.4 181.5 196.4 183.25 Q196.4 185 194.4 185"/>
   <!-- pasek klasy A -->
-  <path style="--d:3.70s" stroke-width="1.5" pathLength="1" d="M156 169.0 H204 L211 173.5 L204 178.0 H156 Z"/>
+  <path style="--d:3.70s" stroke-width="1.5" pathLength="1" d="M153 169.0 H193 L199 173.5 L193 178.0 H153 Z"/>
   <!-- litera A -->
-  <path style="--d:3.95s" stroke-width="1.1" pathLength="1" d="M194 177 L197 170 L200 177 M195.2 174.4 H198.8"/>
+  <path style="--d:3.95s" stroke-width="1.1" pathLength="1" d="M184 177 L187 170 L190 177 M185.2 174.4 H188.8"/>
   <path style="--d:1.60s" stroke-width="1.2" pathLength="1" d="M38 252 a14 3.5 0 0 0 28 0 M38 252 v-6 M66 252 v-6"/>
   <path style="--d:1.82s" stroke-width="1.2" pathLength="1" d="M38 246 a14 3.5 0 0 0 28 0 M38 246 v-6 M66 246 v-6"/>
   <path style="--d:2.04s" stroke-width="1.2" pathLength="1" d="M38 240 a14 3.5 0 0 0 28 0 M38 240 v-6 M66 240 v-6"/>
@@ -105,5 +113,13 @@
   <path style="--d:4.02s" stroke-width="1.2" pathLength="1" d="M334 186 a14 3.5 0 0 0 28 0 M334 186 v-6 M362 186 v-6"/>
   <!-- wierzch kolumny monet (348) -->
   <path style="--d:4.24s" stroke-width="1.2" pathLength="1" d="M334 180 a14 3.5 0 1 0 28 0 a14 3.5 0 1 0 -28 0"/>
+  <!-- gwiazda -->
+  <path style="--d:3.60s" stroke-width="1.2" pathLength="1" d="M70 65 L71.4 68.6 L75 70 L71.4 71.4 L70 75 L68.6 71.4 L65 70 L68.6 68.6 Z"/>
+  <path style="--d:3.78s" stroke-width="1.2" pathLength="1" d="M120 36 L121.12 38.88 L124 40 L121.12 41.12 L120 44 L118.88 41.12 L116 40 L118.88 38.88 Z"/>
+  <path style="--d:3.96s" stroke-width="1.2" pathLength="1" d="M250 41 L251.4 44.6 L255 46 L251.4 47.4 L250 51 L248.6 47.4 L245 46 L248.6 44.6 Z"/>
+  <path style="--d:4.14s" stroke-width="1.2" pathLength="1" d="M318 78 L319.12 80.88 L322 82 L319.12 83.12 L318 86 L316.88 83.12 L314 82 L316.88 80.88 Z"/>
+  <path style="--d:4.32s" stroke-width="1.2" pathLength="1" d="M176 60.5 L176.98 63.02 L179.5 64 L176.98 64.98 L176 67.5 L175.02 64.98 L172.5 64 L175.02 63.02 Z"/>
+  <path style="--d:4.50s" stroke-width="1.2" pathLength="1" d="M36 124.5 L36.98 127.02 L39.5 128 L36.98 128.98 L36 131.5 L35.02 128.98 L32.5 128 L35.02 127.02 Z"/>
+  <path style="--d:4.68s" stroke-width="1.2" pathLength="1" d="M366 132.5 L366.98 135.02 L369.5 136 L366.98 136.98 L366 139.5 L365.02 136.98 L362.5 136 L365.02 135.02 Z"/>
 </g>
 </svg>
