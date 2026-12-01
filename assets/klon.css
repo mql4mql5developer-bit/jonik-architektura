@@ -552,7 +552,9 @@
 
 .galeria__link {
   font-family: 'Jost', sans-serif;
-  font-size: 15px;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
   color: var(--petrol-ciemny);
   text-decoration: none;
   margin-top: auto;
