@@ -568,6 +568,15 @@
   }
 }
 
+/* Mapa nie ma przesunięcia ani podkładu: nakładka pokrywa ją w całości
+   i bez marginesu, żeby ułożone powiaty pokryły się z mapą */
+@media (prefers-reduced-motion: no-preference) {
+  .js .blok .blok__foto--mapa .szkic-nakladka {
+    inset: 0;
+    padding: 0;
+  }
+}
+
 @keyframes odslon-zdjecie {
   to {
     opacity: 0;
@@ -672,6 +681,38 @@
   }
   to {
     transform: rotate(calc(-1 * var(--do, 180deg)));
+  }
+}
+
+/* Spadanie elementów (powiaty na mapie): grupa spada z góry, lekko
+   obrócona (--obrot), i ląduje z niewielkim odbiciem na swoim miejscu,
+   jak układany element puzzli. Do startu czeka nad kadrem. */
+.szkic-nakladka .spadanie {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: translateY(-760px) rotate(var(--obrot, 0deg));
+}
+
+.szkic-nakladka.rysuj .spadanie {
+  animation: spadek var(--czas-ruchu, 1s) linear forwards;
+  animation-delay: var(--d-ruch, 0s);
+}
+
+@keyframes spadek {
+  0% {
+    transform: translateY(-760px) rotate(var(--obrot, 0deg));
+    animation-timing-function: cubic-bezier(0.5, 0, 1, 1);
+  }
+  72% {
+    transform: translateY(0) rotate(0deg);
+    animation-timing-function: ease-out;
+  }
+  86% {
+    transform: translateY(-14px) rotate(0deg);
+    animation-timing-function: ease-in;
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
   }
 }
 
