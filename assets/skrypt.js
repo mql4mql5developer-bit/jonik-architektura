@@ -47,7 +47,7 @@ document.documentElement.classList.add('js');
   });
 })();
 
-/* Przyklejony nagłówek: wysokość do kotwic i panelu menu, cień po przewinięciu */
+/* Przyklejony nagłówek: wysokość do panelu menu, cień i zwinięcie po przewinięciu */
 (() => {
   const naglowek = document.querySelector('.naglowek-klon');
   const pas = naglowek?.querySelector('.naglowek-klon__pas');
@@ -60,9 +60,16 @@ document.documentElement.classList.add('js');
   if ('ResizeObserver' in window) new ResizeObserver(zmierz).observe(pas);
   else window.addEventListener('resize', zmierz);
 
-  const cien = () => naglowek.classList.toggle('przewiniety', window.scrollY > 4);
-  cien();
-  window.addEventListener('scroll', cien, { passive: true });
+  // Zwinięcie dopiero po 70px: wtedy margines, który zastępuje ubytek
+  // wysokości nagłówka (najwyżej ok. 60px), jest już schowany pod nim
+  // i nad treścią nie pokazuje się pusty pas.
+  const stan = () => {
+    const y = window.scrollY;
+    naglowek.classList.toggle('przewiniety', y > 4);
+    naglowek.classList.toggle('zwiniety', y > 70);
+  };
+  stan();
+  window.addEventListener('scroll', stan, { passive: true });
 })();
 
 /* Odsłanianie sekcji. IntersectionObserver zamiast nasłuchu na zdarzeniu

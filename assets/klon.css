@@ -27,13 +27,20 @@
 /* Jak w oryginale: nagłówek zostaje przyklejony u góry ekranu przy
    przewijaniu, na każdej szerokości. Cień pojawia się dopiero po
    zjechaniu ze szczytu strony (klasa dodawana w skrypt.js). */
+:root {
+  /* Szerokość logo rośnie płynnie z szerokością okna, bez skoków:
+     118px na telefonie (390px), 203px od 1440px, liniowo pomiędzy.
+     Wysokość logo to 0.7275 szerokości (proporcje pliku 800 x 582). */
+  --logo-w: clamp(118px, calc(88px + 8vw), 203px);
+}
+
 .naglowek-klon {
   background: #fff;
   border-bottom: 1px solid var(--linia);
   position: sticky;
   top: 0;
   z-index: 60;
-  transition: box-shadow 0.2s ease;
+  transition: box-shadow 0.2s ease, margin-bottom 0.25s ease;
 }
 
 .naglowek-klon.przewiniety {
@@ -49,21 +56,39 @@
   padding-block: 10px;
 }
 
-/* Logo skaluje się z szerokością ekranu, wartości zmierzone na oryginale:
-   ok. 30% szerokości na telefonie (118px przy 390px),
-   ok. 14.7% od 768px (139px przy 945px), najwyżej 203px (147px wysokości). */
 .naglowek-klon__logo {
   flex-shrink: 0;
 }
 
 .naglowek-klon__logo img {
-  width: 30.5vw;
+  width: var(--logo-w);
   height: auto;
+  transition: width 0.25s ease;
 }
 
-@media (min-width: 768px) {
+/* Po przewinięciu nagłówek zwija się: logo ma 60% wielkości, więc pasek
+   zajmuje o około 1/3 mniej miejsca. Ubytek wysokości oddajemy jako
+   margines pod nagłówkiem, z tym samym czasem przejścia, dzięki czemu
+   treść strony nie podskakuje w chwili zwinięcia. Klasę dodaje skrypt.js
+   dopiero, gdy ten margines jest już schowany pod nagłówkiem. */
+.naglowek-klon.zwiniety {
+  margin-bottom: calc(var(--logo-w) * 0.7275 * 0.4);
+}
+
+.naglowek-klon.zwiniety .naglowek-klon__logo img {
+  width: calc(var(--logo-w) * 0.6);
+}
+
+/* Na desktopie prawa kolumna (ikony i menu) też się ściska, żeby to logo,
+   a nie ona, wyznaczało wysokość zwiniętego paska */
+.naglowek-klon.zwiniety .naglowek-klon__prawa {
+  gap: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .naglowek-klon,
   .naglowek-klon__logo img {
-    width: min(14.7vw, 203px);
+    transition: none;
   }
 }
 
