@@ -16,7 +16,7 @@ import {
   zapamietaj,
   odczytajZapamietane,
   zapomnij,
-} from './admin-zapis.js?v=99cf598c';
+} from './admin-zapis.js?v=54daf980';
 import {
   stronaGalerii,
   stronaRealizacji,
@@ -25,7 +25,7 @@ import {
   podmienBlok,
   podzielTytul,
   slugZNazwy,
-} from './szablony/realizacje.js?v=99cf598c';
+} from './szablony/realizacje.js?v=54daf980';
 import {
   STRONY_Z_TEKSTAMI,
   podmienTekst,
@@ -33,7 +33,7 @@ import {
   aktualizujFaq,
   escTekst,
   escAtrybut,
-} from './szablony/teksty.js?v=99cf598c';
+} from './szablony/teksty.js?v=54daf980';
 
 /* Dłuższy bok zdjęcia po przeskalowaniu w przeglądarce. Telefony robią
    zdjęcia po kilkanaście megabajtów, a strona nie jest magazynem plików. */

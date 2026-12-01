@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" class="kreski" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<!-- Kask budowlany z boku (daszek z przodu po lewej) i za nim, w tle,
+<!-- Kask budowlany widziany z ukosa (lewy bok i przód, daszek po prawej),
+     jak na zdjęciu sekcji, a obok w tle
      koparka zwrócona w prawo. Oba rysują się jednocześnie. Kask jest na tyle
      mały, że nie zachodzi na koparkę (kończy się przed jej kabiną
      i wysięgnikiem). Każda kreska ma
@@ -47,16 +48,30 @@
     </g>
   </g>
 </g>
-<g transform="translate(-25 -34) scale(0.82)">
-  <path style="--d:0s" fill="#fff" stroke="none" pathLength="1" d="M112 182 C108 120 150 74 214 70 C276 66 322 106 326 182 L334 189 C262 196 160 197 66 200 C52 201 48 192 58 187 C76 183 96 182 112 182 Z"/>
+<g transform="translate(-10 8) scale(0.72)">
+  <!-- kask z ukosa: widać lewy bok i przód, daszek z przodu po prawej -->
+  <path style="--d:0s" fill="#fff" stroke="none" pathLength="1" d="M40 152 C30 84 70 14 146 10 C210 6 250 52 256 112 C258 126 258 138 258 146 C286 150 316 162 322 176 C326 188 300 196 262 198 C230 200 200 198 176 195 C108 192 48 176 40 152 Z"/>
   <g stroke="#1f1f1f">
-  <path style="--d:0.0s" stroke-width="3.6" pathLength="1" d="M112 182 C108 120 150 74 214 70 C276 66 322 106 326 182"/>
-  <path style="--d:0.7s" stroke-width="3.6" pathLength="1" d="M326 182 L334 189 C262 196 160 197 66 200 C52 201 48 192 58 187 C76 183 96 182 112 182"/>
-  <path style="--d:1.3s" stroke-width="2.2" pathLength="1" d="M114 174 C180 168 262 168 324 174"/>
-  <path style="--d:1.6s" stroke-width="2.2" pathLength="1" d="M134 128 C150 96 182 80 220 79 C262 78 296 98 312 138"/>
-  <path style="--d:1.9s" stroke-width="2.2" pathLength="1" d="M160 100 C182 88 206 84 228 84 C252 84 276 92 294 110"/>
-  <path style="--d:2.2s" stroke-width="2.2" pathLength="1" d="M266 146 H294 V162 H266 Z"/>
-  <path style="--d:2.4s" stroke-width="1.8" pathLength="1" d="M132 192 Q222 214 312 191"/>
+  <!-- skorupa: kopuła z ukosa, z przodem schodzącym do daszka -->
+  <path style="--d:0.0s" stroke-width="3.6" pathLength="1" d="M40 152 C30 84 70 14 146 10 C210 6 250 52 256 112 C258 126 258 138 258 146"/>
+  <!-- dolna krawędź na lewym boku -->
+  <path style="--d:0.6s" stroke-width="3.6" pathLength="1" d="M40 152 C48 176 108 192 176 195"/>
+  <!-- daszek wysunięty do przodu -->
+  <path style="--d:0.9s" stroke-width="3.4" pathLength="1" d="M258 146 C286 150 316 162 322 176 C326 188 300 196 262 198 C230 200 200 198 176 195"/>
+  <!-- grubość daszka -->
+  <path style="--d:1.2s" stroke-width="2.0" pathLength="1" d="M262 198 C290 197 312 192 320 184"/>
+  <!-- obręcz nad krawędzią -->
+  <path style="--d:1.3s" stroke-width="2.2" pathLength="1" d="M44 142 C58 164 112 180 176 184 C206 185 236 180 256 168"/>
+  <!-- żebro górne -->
+  <path style="--d:1.6s" stroke-width="2.2" pathLength="1" d="M84 38 C140 14 214 30 248 92"/>
+  <!-- żebro środkowe -->
+  <path style="--d:1.8s" stroke-width="2.2" pathLength="1" d="M70 56 C134 28 208 46 244 108"/>
+  <!-- żebro dolne -->
+  <path style="--d:2.0s" stroke-width="2.0" pathLength="1" d="M56 84 C118 56 194 70 234 132"/>
+  <!-- uchwyt na boku -->
+  <path style="--d:2.2s" stroke-width="2.0" pathLength="1" d="M196 150 L224 145 L226 162 L198 167 Z"/>
+  <!-- odblask na kopule -->
+  <path style="--d:2.5s" stroke-width="1.4" pathLength="1" d="M82 74 C100 54 126 42 150 40"/>
   </g>
 </g>
 </svg>
