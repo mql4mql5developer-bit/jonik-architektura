@@ -95,7 +95,7 @@ const html = `<!doctype html>
     <header class="naglowek-klon">
       <div class="szerokosc naglowek-klon__pas">
         <a class="naglowek-klon__logo" href="${g}index.html" aria-label="Jonik Architektura, strona główna">
-          <img src="${g}assets/obrazy/logo.png" alt="Jonik Architektura" width="400" height="290" />
+          <img src="${g}assets/obrazy/logo.png" alt="Jonik Architektura" width="800" height="582" />
         </a>
 
         <div class="naglowek-klon__prawa">

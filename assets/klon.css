@@ -36,7 +36,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  min-height: 78px;
+  min-height: 120px;
 }
 
 @media (min-width: 1024px) {
@@ -46,10 +46,22 @@
 }
 
 /* Wysokość znaku dobrana tak, żeby zostawał zapas w pasku menu:
-   118px w pasku 156px daje po 19px góra i dół, więc logo go nie rozpycha. */
+   118px w pasku 156px daje po 19px góra i dół, więc logo go nie rozpycha.
+   Na węższych ekranach oryginał trzyma logo około 100px wysokości,
+   żeby napis pod znakiem był czytelny; 58px było zdecydowanie za mało. */
 .naglowek-klon__logo img {
-  height: 58px;
+  height: 100px;
   width: auto;
+}
+
+@media (max-width: 479px) {
+  .naglowek-klon__pas {
+    min-height: 104px;
+  }
+
+  .naglowek-klon__logo img {
+    height: 86px;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -258,7 +270,10 @@
 .hero__tytul {
   font-family: 'Jost', sans-serif;
   font-weight: 400;
-  font-size: clamp(2.6rem, 8vw, 100px);
+  /* Oryginał trzyma 100px aż do szerokości tabletu, wtedy napis łamie się
+     na dwie linie. 12.5vw sprawia, że ARCHITEKTURA mieści się w jednej
+     linii także na telefonie. */
+  font-size: clamp(2.4rem, 12.5vw, 100px);
   line-height: 1.05;
   color: #fff;
   text-shadow: 0 0 10px #000;
@@ -273,7 +288,7 @@
 .hero__haslo {
   font-family: 'Jost', sans-serif;
   font-weight: 400;
-  font-size: clamp(1.1rem, 3.2vw, 35px);
+  font-size: clamp(1.1rem, 4.6vw, 35px);
   color: #fff;
   text-shadow: 0 0 10px #000;
   margin: 18px 0 0;
