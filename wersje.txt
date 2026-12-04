@@ -14,3 +14,4 @@ v1.9 3a9feffdbf91dee93bbd4a8df1d2e45b1eca03b4 Zdjęcie przy Pozostałej ofercie 
 v1.10 f04cf6de2060be308763a963a139f017fb45cc41 Mapa w animacji: podpisy głównych miast na spadających powiatach
 v1.11 53b99390d165095b6dc3c6264041e3de5501f517 Wyższy pasek menu w pozycji startowej, bez zmian po przewinięciu
 v1.12 e60f6b875fb178833981b0b6908b151942e35021 Panel: przycisk Przywróć tekst startowy
+v1.13 74f1a593b6a2b956be9a55b089e4ef3906791322 Animacje rysunków o 40% szybsze
