@@ -4,7 +4,7 @@
      Wniosek, Podanie, Pozwolenie, Ekspertyza, Badanie. Rysunek generuje narzedzia/rysuj-dokumenty.py. -->
 <style>
   .olowek-dokumenty { transform-box: view-box; transform-origin: 0 0; transform: translate(76.0px, 74.0px); opacity: 0; }
-  .szkic-nakladka.rysuj .olowek-dokumenty { opacity: 1; animation: olowek-dokumenty 9.23s linear forwards; }
+  .szkic-nakladka.rysuj .olowek-dokumenty { opacity: 1; animation: olowek-dokumenty calc(9.23s / var(--tempo, 1)) linear forwards; }
   @keyframes olowek-dokumenty {
     6.50% { transform: translate(76.0px, 74.0px); }
     9.75% { transform: translate(76.0px, 73.0px); }

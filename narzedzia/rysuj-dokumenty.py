@@ -133,7 +133,7 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {SZER} {WYS}" cla
      {", ".join(SLOWA)}. Rysunek generuje narzedzia/rysuj-dokumenty.py. -->
 <style>
   .olowek-dokumenty {{ transform-box: view-box; transform-origin: 0 0; transform: translate({x0r:.1f}px, {y0r:.1f}px); opacity: 0; }}
-  .szkic-nakladka.rysuj .olowek-dokumenty {{ opacity: 1; animation: olowek-dokumenty {KONIEC + 0.5:.2f}s linear forwards; }}
+  .szkic-nakladka.rysuj .olowek-dokumenty {{ opacity: 1; animation: olowek-dokumenty calc({KONIEC + 0.5:.2f}s / var(--tempo, 1)) linear forwards; }}
   @keyframes olowek-dokumenty {{
 {klatki}
   }}

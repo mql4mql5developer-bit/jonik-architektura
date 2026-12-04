@@ -567,6 +567,9 @@
 
 .szkic-nakladka {
   display: none;
+  /* Tempo wszystkich animacji rysunków: czasy i opóźnienia w rysunkach są
+     dzielone przez tę liczbę (1.4 = o 40% szybciej niż zapisane w plikach SVG) */
+  --tempo: 1.4;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -585,8 +588,8 @@
   }
 
   .js .szkic-nakladka.rysuj {
-    animation: odslon-zdjecie 1s ease forwards;
-    animation-delay: var(--koniec, 7s);
+    animation: odslon-zdjecie calc(1s / var(--tempo)) ease forwards;
+    animation-delay: calc(var(--koniec, 7s) / var(--tempo));
   }
 }
 
@@ -636,8 +639,8 @@
 /* Czas kreski (--t) i tempo (--e) może ustawić rysunek, np. równe tempo
    dla kresek rysowanych po kolei przez ołówek */
 .szkic-nakladka.rysuj svg path {
-  animation: kreska var(--t, 1.1s) var(--e, ease-in-out) forwards;
-  animation-delay: var(--d);
+  animation: kreska calc(var(--t, 1.1s) / var(--tempo)) var(--e, ease-in-out) forwards;
+  animation-delay: calc(var(--d) / var(--tempo));
 }
 
 /* Elementy rysunku, które nie są rysowane, tylko widoczne (np. ołówek) */
@@ -649,7 +652,7 @@
 
 .szkic-nakladka.rysuj svg:not(.kreski) path {
   animation-name: rysunek;
-  animation-duration: 1.4s;
+  animation-duration: calc(1.4s / var(--tempo));
 }
 
 /* Ruchome części rysunku kreskowego: osprzęt koparki rysuje się uniesiony
@@ -662,8 +665,8 @@
 }
 
 .szkic-nakladka.rysuj .ruch-ramienia {
-  animation: opuszczanie 1.6s ease-in-out forwards;
-  animation-delay: var(--d-ruch, 3s);
+  animation: opuszczanie calc(1.6s / var(--tempo)) ease-in-out forwards;
+  animation-delay: calc(var(--d-ruch, 3s) / var(--tempo));
 }
 
 @keyframes opuszczanie {
@@ -696,8 +699,8 @@
 
 .szkic-nakladka.rysuj .ruch-luk,
 .szkic-nakladka.rysuj .ruch-pion {
-  animation: luk var(--czas-ruchu, 3s) ease-in-out forwards;
-  animation-delay: var(--d-ruch, 0s);
+  animation: luk calc(var(--czas-ruchu, 3s) / var(--tempo)) ease-in-out forwards;
+  animation-delay: calc(var(--d-ruch, 0s) / var(--tempo));
 }
 
 .szkic-nakladka.rysuj .ruch-pion {
@@ -732,8 +735,8 @@
 }
 
 .szkic-nakladka.rysuj .spadanie {
-  animation: spadek var(--czas-ruchu, 1s) linear forwards;
-  animation-delay: var(--d-ruch, 0s);
+  animation: spadek calc(var(--czas-ruchu, 1s) / var(--tempo)) linear forwards;
+  animation-delay: calc(var(--d-ruch, 0s) / var(--tempo));
 }
 
 @keyframes spadek {
@@ -762,8 +765,8 @@
 }
 
 .szkic-nakladka.rysuj .odlot {
-  animation: odlot var(--czas-ruchu, 0.8s) ease-in forwards;
-  animation-delay: var(--d-ruch, 0s);
+  animation: odlot calc(var(--czas-ruchu, 0.8s) / var(--tempo)) ease-in forwards;
+  animation-delay: calc(var(--d-ruch, 0s) / var(--tempo));
 }
 
 @keyframes odlot {
