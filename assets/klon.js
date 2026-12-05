@@ -419,9 +419,10 @@
     n.classList.remove('rysuj', 'rozpad', 'odslon', 'odkryta');
   }
 
-  /* Rysunek kończy się po (--koniec - 1 s) / --tempo. Potem 1 s gotowego
-     rysunku i przejście do zdjęcia: oba w dawnym tempie, niezależnie od
-     przyspieszenia rysowania. Kostki są przygotowywane w tej sekundzie. */
+  /* Rysunek kończy się po (--koniec - 1 s) / --tempo, czyli szybciej niż
+     dawniej. Przejście do zdjęcia (rozpad na kostki) zaczyna się jednak
+     w dawnym momencie, po --koniec od startu, bez przyspieszenia: do tej
+     chwili widać gotowy rysunek. Kostki są przygotowywane w tym czasie. */
   function zaplanujPrzejscie(n) {
     const cs = getComputedStyle(n);
     const koniec = parseFloat(cs.getPropertyValue('--koniec')) || 7;
@@ -449,7 +450,7 @@
       p.warstwa.remove();
       URL.revokeObjectURL(p.rysunek.url);
       n._rozpad = null;
-    }, rysowanie + 1000);
+    }, Math.max(koniec * 1000, rysowanie + 1000));
   }
 
   // Ponowne dodanie klasy po wymuszonym przeliczeniu układu startuje animację od zera
