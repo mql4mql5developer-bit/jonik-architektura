@@ -18,6 +18,7 @@ Każda wersja to nazwany, trwały punkt w historii repozytorium. Nazwy i odpowia
 | v1.11 | Wyższy pasek menu u samej góry strony (większe logo, płynnie rosnące), po przewinięciu wymiary bez zmian; pełne menu mieści się w jednym wierszu na każdej szerokości. |
 | v1.12 | W panelu przycisk „Przywróć tekst startowy” w zakładce Teksty na stronach: przywraca wszystkie teksty wybranej strony do stanu z tej wersji, także po wielu edycjach. |
 | v1.13 | Wszystkie animacje rysunków na zdjęciach sekcji o 40% szybsze (krótsze), łącznie z chwilą do pojawienia się zdjęcia; tempo ustawia jedna liczba `--tempo` w `assets/klon.css`. |
+| v1.14 | Przejście z rysunku do zdjęcia znowu w dawnym tempie (1 s gotowego rysunku), jako efekt: rysunek rozpada się na setki małych kostek 3D, które po sekundzie w powietrzu składają się w zdjęcie. Samo rysowanie zostaje o 40% szybsze. |
 | *najnowsza* | To, co jest teraz w gałęzi main (puste pole wersji przy publikacji). |
 
 ## Jak opublikować starszą wersję
