@@ -24,6 +24,7 @@ Każda wersja to nazwany, trwały punkt w historii repozytorium. Nazwy i odpowia
 | v1.17 | Kafelki przejścia to obracające się sześciany z widocznym obrysem krawędzi i szarymi ścianami bocznymi; fala z prawej na lewo obraca je na przeciwną stronę, na której jest zdjęcie, potem scalają się w zdjęcie. |
 | v1.18 | Czekanie od końca rysowania do startu obracania sześcianów skrócone o połowę; bez osobnego ekranu szatkowania: fala z prawej na lewo od razu zamienia rysunek na sześciany i je obraca. |
 | v1.19 | Zdjęcie scala się w locie, tuż za przechodzącą falą: każdy sześcian zaraz po obrocie traci obrys i dosuwa się do sąsiadów, bez czekania na obrót wszystkich. |
+| v1.20 | Fala sześcianów o połowę wolniejsza (całe przejście ok. 4,8 s), około 60 większych sześcianów zamiast 150. |
 | *najnowsza* | To, co jest teraz w gałęzi main (puste pole wersji przy publikacji). |
 
 ## Jak opublikować starszą wersję

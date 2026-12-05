@@ -21,3 +21,4 @@ v1.16 25bb7cd971f8019aaaa3c41516f1e7b0067391bb Przejście do zdjęcia: kafelki 3
 v1.17 f3b2fcea59766b1cae9a1387b775b407efb2f786 Przejście do zdjęcia: obracające się sześciany z obrysem krawędzi
 v1.18 285203db1319792734cc5fae7e954c55b6b705cc Fala sześcianów od razu, o połowę krótsze czekanie po rysowaniu
 v1.19 7c1bafa40e6f19ffca2b60a70e53397542c06ac8 Zdjęcie scala się w locie, tuż za falą sześcianów
+v1.20 614bab711777ec279a0354c62d4a9f4334bc6ae2 Fala sześcianów o połowę wolniejsza, mniej i większe sześciany
