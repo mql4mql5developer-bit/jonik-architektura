@@ -20,6 +20,7 @@ Każda wersja to nazwany, trwały punkt w historii repozytorium. Nazwy i odpowia
 | v1.13 | Wszystkie animacje rysunków na zdjęciach sekcji o 40% szybsze (krótsze), łącznie z chwilą do pojawienia się zdjęcia; tempo ustawia jedna liczba `--tempo` w `assets/klon.css`. |
 | v1.14 | Przejście z rysunku do zdjęcia znowu w dawnym tempie (1 s gotowego rysunku), jako efekt: rysunek rozpada się na setki małych kostek 3D, które po sekundzie w powietrzu składają się w zdjęcie. Samo rysowanie zostaje o 40% szybsze. |
 | v1.15 | Koniec animacji i wejście zdjęcia (rozpad na kostki) w tym samym momencie co przed przyspieszeniem; samo rysowanie nadal o 40% szybsze, więc gotowy rysunek stoi dłużej. |
+| v1.16 | Nowe przejście do zdjęcia: gotowy rysunek zostaje poszatkowany na kafelki 3D, z prawej na lewo przetacza się fala odwracająca je na stronę ze zdjęciem, potem kafelki scalają się w zdjęcie. |
 | *najnowsza* | To, co jest teraz w gałęzi main (puste pole wersji przy publikacji). |
 
 ## Jak opublikować starszą wersję

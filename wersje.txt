@@ -17,3 +17,4 @@ v1.12 e60f6b875fb178833981b0b6908b151942e35021 Panel: przycisk Przywróć tekst 
 v1.13 74f1a593b6a2b956be9a55b089e4ef3906791322 Animacje rysunków o 40% szybsze
 v1.14 b29ff45cd24cc12aad3bde9e54022220eef657bb Przejście do zdjęcia: rozpad rysunku na kostki 3D, w dawnym tempie
 v1.15 c574e37c3a7bf7b72ad3bb72b60b0a9caf6ce600 Wejście zdjęcia (rozpad na kostki) w dawnym momencie, rysowanie nadal szybsze
+v1.16 25bb7cd971f8019aaaa3c41516f1e7b0067391bb Przejście do zdjęcia: kafelki 3D odwracane falą z prawej na lewo
