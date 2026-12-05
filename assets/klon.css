@@ -445,7 +445,7 @@
 
 .blok {
   padding-block: 44px;
-  /* Kostki rozpadu rysunku wylatują poza zdjęcie: bez poziomego przewijania */
+  /* Unoszone kafelki przejścia do zdjęcia nie mogą dać poziomego przewijania */
   overflow-x: clip;
 }
 
@@ -618,10 +618,11 @@
   }
 }
 
-/* Rozpad rysunku na kostki: warstwa leży dokładnie na nakładce. Każda
-   kostka ma dwie ściany: z przodu wycinek gotowego rysunku, z tyłu wycinek
-   zdjęcia. Kostki rozlatują się w przestrzeni, krążą przez około sekundę
-   i wracają na miejsce odwrócone, składając się w zdjęcie. Ruch: klon.js. */
+/* Przejście do zdjęcia: warstwa kafelków leży dokładnie na nakładce. Każdy
+   kafelek ma dwie ściany: z przodu wycinek gotowego rysunku, z tyłu wycinek
+   zdjęcia. Rysunek zostaje poszatkowany na kafelki, fala z prawej na lewo
+   odwraca je na stronę ze zdjęciem, a potem kafelki scalają się w zdjęcie.
+   Ruch: klon.js. */
 .rozpad-kostki {
   position: absolute;
   z-index: 2;

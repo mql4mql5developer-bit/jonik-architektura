@@ -218,23 +218,30 @@
   }
 
   /* ---------------------------------------------------------------- */
-  /* Przejście do zdjęcia: rozpad rysunku na kostki 3D                 */
+  /* Przejście do zdjęcia: kafelki 3D odwracane falą                    */
   /* ---------------------------------------------------------------- */
 
   /* Gotowy rysunek jest zapisywany jako obraz: klon SVG dostaje w stylach
      stan, w jakim kreski i ruchome części skończyły animację. Ten obraz
-     (przód kostek) i zdjęcie (tył kostek) są tłem setek kostek, które
-     rozlatują się w 3D, krążą przez sekundę i składają się w zdjęcie. */
+     (przód kafelków) i zdjęcie (tył kafelków) są tłem kilkuset kafelków.
+     Najpierw rysunek zostaje poszatkowany: kafelki odsuwają się od siebie
+     i widać szczeliny. Potem z prawej na lewo przetacza się fala, która
+     odwraca kafelki (każdy unosi się ku widzowi i obraca), a na ich
+     odwrocie powstaje zdjęcie. Na końcu szczeliny się zamykają i kafelki
+     scalają się w jedno zdjęcie. */
   const KATALOG_SKRYPTU = document.currentScript?.src || location.href;
   const WLASCIWOSCI = [
     'transform', 'transform-origin', 'transform-box', 'opacity', 'visibility',
     'stroke-dasharray', 'stroke-dashoffset', 'stroke-opacity', 'fill-opacity', 'stroke-width',
   ];
-  const KOSTEK = 420; // przybliżona liczba kostek na jednym zdjęciu
-  const ROZLOT = 800; // ms: rozpad
-  const KRAZENIE = 1000; // ms: kostki w powietrzu
-  const SKLADANIE = 1000; // ms: powrót w zdjęcie
-  const FALA = 350; // ms: rozrzut startu kostek
+  const KOSTEK = 260; // przybliżona liczba kafelków na jednym zdjęciu
+  const SZATKOWANIE = 450; // ms: rysunek rozpada się na kafelki
+  const FALA = 1100; // ms: przejście fali od prawej do lewej krawędzi
+  const SKOS = 180; // ms: opóźnienie fali od góry do dołu (lekko ukośne czoło)
+  const OBROT = 750; // ms: odwrócenie jednego kafelka
+  const POSTOJ = 250; // ms: odwrócone kafelki ze szczelinami
+  const SCALANIE = 550; // ms: szczeliny się zamykają
+  const SZCZELINA = 0.88; // skala kafelka po poszatkowaniu
 
   // Napisy na rysunku (podpisy miast) w obrazie nie widzą czcionek strony,
   // więc czcionka Jost jest dołączana do rysunku
@@ -305,8 +312,6 @@
     };
   }
 
-  const los = (od, doo) => od + Math.random() * (doo - od);
-
   async function przygotujRozpad(n) {
     const img = n.parentElement.querySelector('img');
     if (!img || !img.complete || !img.naturalWidth || !Element.prototype.animate) return null;
@@ -344,7 +349,7 @@
         const kh = Math.min(bok, H - y);
         const kostka = document.createElement('div');
         kostka.className = 'rozpad-kostki__kostka';
-        // Kostki zachodzą na siebie o ułamek piksela, żeby nie było szczelin
+        // Kafelki zachodzą na siebie o ułamek piksela, żeby po scaleniu nie było szczelin
         Object.assign(kostka.style, {
           left: x + 'px',
           top: y + 'px',
@@ -367,43 +372,41 @@
   }
 
   function rozpad(n, p) {
-    const { warstwa, tlo, kostki, W, H } = p;
+    const { warstwa, tlo, kostki } = p;
     n.after(warstwa);
     n.classList.add('rozpad');
-    const calosc = ROZLOT + KRAZENIE + SKLADANIE;
+    const calosc = SZATKOWANIE + FALA + SKOS + OBROT + POSTOJ + SCALANIE;
+    const ulamek = (ms) => ms / calosc;
+    const uklad = (z, kat, skala) => `translateZ(${z}px) rotateY(${kat}deg) scale(${skala})`;
     const animacje = kostki.map(({ kostka, k, w }) => {
-      // Kostki lecą od środka na zewnątrz i ku widzowi, każda obraca się inaczej
-      const dx = (k - 0.5) * W * los(0.5, 1.3) + los(-0.15, 0.15) * W;
-      const dy = (w - 0.5) * H * los(0.5, 1.3) + los(-0.15, 0.15) * H;
-      const dz = los(60, 380);
-      const rx = los(-320, 320);
-      const ry = los(-320, 320);
-      const rz = los(-180, 180);
-      const skala = los(0.45, 0.8);
-      const opoznienie = (k + w) * 0.5 * FALA + los(0, 120);
+      // Fala idzie z prawej na lewo: prawa kolumna odwraca się pierwsza
+      const start = SZATKOWANIE + (1 - k) * FALA + w * SKOS;
+      const unies = 40 + Math.random() * 20;
       return kostka.animate(
         [
-          { offset: 0, transform: 'translate3d(0,0,0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1)', easing: 'cubic-bezier(.2,.7,.35,1)' },
-          {
-            offset: ROZLOT / calosc,
-            transform: `translate3d(${dx}px,${dy}px,${dz}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${skala})`,
-            easing: 'linear',
-          },
-          {
-            offset: (ROZLOT + KRAZENIE) / calosc,
-            transform: `translate3d(${dx * 1.12}px,${dy * 1.12 - 18}px,${dz + 40}px) rotateX(${rx + 70}deg) rotateY(${ry + 110}deg) rotateZ(${rz + 30}deg) scale(${skala})`,
-            easing: 'cubic-bezier(.55,0,.25,1)',
-          },
-          { offset: 1, transform: 'translate3d(0,0,0) rotateX(0deg) rotateY(180deg) rotateZ(0deg) scale(1)' },
+          { offset: 0, transform: uklad(0, 0, 1), easing: 'cubic-bezier(.3,0,.2,1)' },
+          { offset: ulamek(SZATKOWANIE), transform: uklad(0, 0, SZCZELINA) },
+          { offset: ulamek(start), transform: uklad(0, 0, SZCZELINA), easing: 'cubic-bezier(.45,0,.55,1)' },
+          // Prawa krawędź unosi się ku widzowi i kafelek przewraca się w lewo
+          { offset: ulamek(start + OBROT / 2), transform: uklad(unies, -90, SZCZELINA), easing: 'cubic-bezier(.45,0,.55,1)' },
+          { offset: ulamek(start + OBROT), transform: uklad(0, -180, SZCZELINA) },
+          { offset: ulamek(calosc - SCALANIE), transform: uklad(0, -180, SZCZELINA), easing: 'cubic-bezier(.4,0,.2,1)' },
+          { offset: 1, transform: uklad(0, -180, 1) },
         ],
-        { duration: calosc, delay: opoznienie, fill: 'both' }
+        { duration: calosc, fill: 'both' }
       );
     });
-    // Białe tło pod kostkami znika, gdy kostki są już prawie złożone
-    tlo.animate([{ opacity: 1 }, { opacity: 1, offset: 0.85 }, { opacity: 0 }], {
-      duration: calosc + FALA,
-      fill: 'forwards',
-    });
+    // Szczeliny między kafelkami ciemnieją, żeby było widać głębię,
+    // a przy scalaniu tło znika pod domkniętymi kafelkami
+    tlo.animate(
+      [
+        { backgroundColor: '#fff' },
+        { backgroundColor: '#d9dee0', offset: ulamek(SZATKOWANIE) },
+        { backgroundColor: '#d9dee0', opacity: 1, offset: ulamek(calosc - SCALANIE) },
+        { backgroundColor: '#d9dee0', opacity: 0 },
+      ],
+      { duration: calosc, fill: 'forwards' }
+    );
     return Promise.all(animacje.map((a) => a.finished));
   }
 
