@@ -22,6 +22,7 @@ Każda wersja to nazwany, trwały punkt w historii repozytorium. Nazwy i odpowia
 | v1.15 | Koniec animacji i wejście zdjęcia (rozpad na kostki) w tym samym momencie co przed przyspieszeniem; samo rysowanie nadal o 40% szybsze, więc gotowy rysunek stoi dłużej. |
 | v1.16 | Nowe przejście do zdjęcia: gotowy rysunek zostaje poszatkowany na kafelki 3D, z prawej na lewo przetacza się fala odwracająca je na stronę ze zdjęciem, potem kafelki scalają się w zdjęcie. |
 | v1.17 | Kafelki przejścia to obracające się sześciany z widocznym obrysem krawędzi i szarymi ścianami bocznymi; fala z prawej na lewo obraca je na przeciwną stronę, na której jest zdjęcie, potem scalają się w zdjęcie. |
+| v1.18 | Czekanie od końca rysowania do startu obracania sześcianów skrócone o połowę; bez osobnego ekranu szatkowania: fala z prawej na lewo od razu zamienia rysunek na sześciany i je obraca. |
 | *najnowsza* | To, co jest teraz w gałęzi main (puste pole wersji przy publikacji). |
 
 ## Jak opublikować starszą wersję
