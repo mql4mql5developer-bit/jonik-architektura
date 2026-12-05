@@ -217,11 +217,251 @@
     }
   }
 
+  /* ---------------------------------------------------------------- */
+  /* Przejście do zdjęcia: rozpad rysunku na kostki 3D                 */
+  /* ---------------------------------------------------------------- */
+
+  /* Gotowy rysunek jest zapisywany jako obraz: klon SVG dostaje w stylach
+     stan, w jakim kreski i ruchome części skończyły animację. Ten obraz
+     (przód kostek) i zdjęcie (tył kostek) są tłem setek kostek, które
+     rozlatują się w 3D, krążą przez sekundę i składają się w zdjęcie. */
+  const KATALOG_SKRYPTU = document.currentScript?.src || location.href;
+  const WLASCIWOSCI = [
+    'transform', 'transform-origin', 'transform-box', 'opacity', 'visibility',
+    'stroke-dasharray', 'stroke-dashoffset', 'stroke-opacity', 'fill-opacity', 'stroke-width',
+  ];
+  const KOSTEK = 420; // przybliżona liczba kostek na jednym zdjęciu
+  const ROZLOT = 800; // ms: rozpad
+  const KRAZENIE = 1000; // ms: kostki w powietrzu
+  const SKLADANIE = 1000; // ms: powrót w zdjęcie
+  const FALA = 350; // ms: rozrzut startu kostek
+
+  // Napisy na rysunku (podpisy miast) w obrazie nie widzą czcionek strony,
+  // więc czcionka Jost jest dołączana do rysunku
+  let czcionkaJost;
+  function osadzonaCzcionka() {
+    czcionkaJost ??= Promise.all(
+      ['jost-latin-400-normal.woff2', 'jost-latin-ext-400-normal.woff2'].map(async (plik) => {
+        const r = await fetch(new URL('fonts/' + plik, KATALOG_SKRYPTU));
+        if (!r.ok) return '';
+        const dane = await new Promise((ok) => {
+          const czytnik = new FileReader();
+          czytnik.onload = () => ok(czytnik.result);
+          r.blob().then((b) => czytnik.readAsDataURL(b));
+        });
+        return `@font-face{font-family:'Jost';font-weight:400;src:url(${dane}) format('woff2');}`;
+      })
+    )
+      .then((reguly) => reguly.join(''))
+      .catch(() => '');
+    return czcionkaJost;
+  }
+
+  async function obrazRysunku(n) {
+    const svg = n.querySelector('svg');
+    if (!svg) return null;
+    const r = svg.getBoundingClientRect();
+    const kopia = svg.cloneNode(true);
+    const zywe = [svg, ...svg.querySelectorAll('*')];
+    const kopie = [kopia, ...kopia.querySelectorAll('*')];
+    zywe.forEach((el, i) => {
+      if (!(el instanceof SVGGraphicsElement) && el !== svg) return;
+      const cs = getComputedStyle(el);
+      const styl = WLASCIWOSCI.map((w) => `${w}:${cs.getPropertyValue(w)}`).join(';');
+      kopie[i].setAttribute('style', styl + ';animation:none');
+    });
+    kopia.setAttribute('width', r.width);
+    kopia.setAttribute('height', r.height);
+    if (kopia.querySelector('text')) {
+      const styl = document.createElementNS('http://www.w3.org/2000/svg', 'style');
+      styl.textContent = await osadzonaCzcionka();
+      kopia.prepend(styl);
+    }
+    const url = URL.createObjectURL(
+      new Blob([new XMLSerializer().serializeToString(kopia)], { type: 'image/svg+xml' })
+    );
+    const obraz = new Image();
+    obraz.src = url;
+    await obraz.decode();
+    const n0 = n.getBoundingClientRect();
+    return { url, obraz, x: r.left - n0.left, y: r.top - n0.top, w: r.width, h: r.height };
+  }
+
+  // Położenie zdjęcia (object-fit: cover albo contain) względem nakładki
+  function ulozenieZdjecia(n, img) {
+    const r = img.getBoundingClientRect();
+    const n0 = n.getBoundingClientRect();
+    const skala = (getComputedStyle(img).objectFit === 'contain' ? Math.min : Math.max)(
+      r.width / img.naturalWidth,
+      r.height / img.naturalHeight
+    );
+    const w = img.naturalWidth * skala;
+    const h = img.naturalHeight * skala;
+    return {
+      x: r.left - n0.left + (r.width - w) / 2,
+      y: r.top - n0.top + (r.height - h) / 2,
+      w,
+      h,
+    };
+  }
+
+  const los = (od, doo) => od + Math.random() * (doo - od);
+
+  async function przygotujRozpad(n) {
+    const img = n.parentElement.querySelector('img');
+    if (!img || !img.complete || !img.naturalWidth || !Element.prototype.animate) return null;
+    const rysunek = await obrazRysunku(n);
+    if (!rysunek) return null;
+    const zdjecie = ulozenieZdjecia(n, img);
+    const W = n.offsetWidth;
+    const H = n.offsetHeight;
+    const bok = Math.max(14, Math.sqrt((W * H) / KOSTEK));
+    const kolumny = Math.ceil(W / bok);
+    const wiersze = Math.ceil(H / bok);
+    const tloStrony = getComputedStyle(document.body).backgroundColor;
+
+    const warstwa = document.createElement('div');
+    warstwa.className = 'rozpad-kostki';
+    warstwa.setAttribute('aria-hidden', 'true');
+    Object.assign(warstwa.style, {
+      left: n.offsetLeft + 'px',
+      top: n.offsetTop + 'px',
+      width: W + 'px',
+      height: H + 'px',
+    });
+    const tlo = document.createElement('div');
+    tlo.className = 'rozpad-kostki__tlo';
+    warstwa.append(tlo);
+
+    const przod = `url("${rysunek.url}")`;
+    const tyl = `url("${img.currentSrc || img.src}")`;
+    const kostki = [];
+    for (let w = 0; w < wiersze; w++) {
+      for (let k = 0; k < kolumny; k++) {
+        const x = k * bok;
+        const y = w * bok;
+        const kw = Math.min(bok, W - x);
+        const kh = Math.min(bok, H - y);
+        const kostka = document.createElement('div');
+        kostka.className = 'rozpad-kostki__kostka';
+        // Kostki zachodzą na siebie o ułamek piksela, żeby nie było szczelin
+        Object.assign(kostka.style, {
+          left: x + 'px',
+          top: y + 'px',
+          width: kw + 0.6 + 'px',
+          height: kh + 0.6 + 'px',
+        });
+        const a = document.createElement('div');
+        a.className = 'rozpad-kostki__sciana';
+        a.style.background = `${przod} ${rysunek.x - x}px ${rysunek.y - y}px / ${rysunek.w}px ${rysunek.h}px no-repeat, #fff`;
+        const b = document.createElement('div');
+        b.className = 'rozpad-kostki__sciana rozpad-kostki__sciana--tyl';
+        // Tył jest obrócony o 180°, a kostka na końcu też, więc zdjęcie wraca nieodbite
+        b.style.background = `${tyl} ${zdjecie.x - x}px ${zdjecie.y - y}px / ${zdjecie.w}px ${zdjecie.h}px no-repeat, ${tloStrony}`;
+        kostka.append(a, b);
+        warstwa.append(kostka);
+        kostki.push({ kostka, k: (k + 0.5) / kolumny, w: (w + 0.5) / wiersze });
+      }
+    }
+    return { warstwa, tlo, kostki, rysunek, W, H };
+  }
+
+  function rozpad(n, p) {
+    const { warstwa, tlo, kostki, W, H } = p;
+    n.after(warstwa);
+    n.classList.add('rozpad');
+    const calosc = ROZLOT + KRAZENIE + SKLADANIE;
+    const animacje = kostki.map(({ kostka, k, w }) => {
+      // Kostki lecą od środka na zewnątrz i ku widzowi, każda obraca się inaczej
+      const dx = (k - 0.5) * W * los(0.5, 1.3) + los(-0.15, 0.15) * W;
+      const dy = (w - 0.5) * H * los(0.5, 1.3) + los(-0.15, 0.15) * H;
+      const dz = los(60, 380);
+      const rx = los(-320, 320);
+      const ry = los(-320, 320);
+      const rz = los(-180, 180);
+      const skala = los(0.45, 0.8);
+      const opoznienie = (k + w) * 0.5 * FALA + los(0, 120);
+      return kostka.animate(
+        [
+          { offset: 0, transform: 'translate3d(0,0,0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1)', easing: 'cubic-bezier(.2,.7,.35,1)' },
+          {
+            offset: ROZLOT / calosc,
+            transform: `translate3d(${dx}px,${dy}px,${dz}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${skala})`,
+            easing: 'linear',
+          },
+          {
+            offset: (ROZLOT + KRAZENIE) / calosc,
+            transform: `translate3d(${dx * 1.12}px,${dy * 1.12 - 18}px,${dz + 40}px) rotateX(${rx + 70}deg) rotateY(${ry + 110}deg) rotateZ(${rz + 30}deg) scale(${skala})`,
+            easing: 'cubic-bezier(.55,0,.25,1)',
+          },
+          { offset: 1, transform: 'translate3d(0,0,0) rotateX(0deg) rotateY(180deg) rotateZ(0deg) scale(1)' },
+        ],
+        { duration: calosc, delay: opoznienie, fill: 'both' }
+      );
+    });
+    // Białe tło pod kostkami znika, gdy kostki są już prawie złożone
+    tlo.animate([{ opacity: 1 }, { opacity: 1, offset: 0.85 }, { opacity: 0 }], {
+      duration: calosc + FALA,
+      fill: 'forwards',
+    });
+    return Promise.all(animacje.map((a) => a.finished));
+  }
+
+  function sprzatnij(n) {
+    clearTimeout(n._przygotowanie);
+    clearTimeout(n._przejscie);
+    n._proba = (n._proba || 0) + 1;
+    if (n._rozpad) {
+      n._rozpad.warstwa.remove();
+      URL.revokeObjectURL(n._rozpad.rysunek.url);
+      n._rozpad = null;
+    }
+    n.classList.remove('rysuj', 'rozpad', 'odslon', 'odkryta');
+  }
+
+  /* Rysunek kończy się po (--koniec - 1 s) / --tempo. Potem 1 s gotowego
+     rysunku i przejście do zdjęcia: oba w dawnym tempie, niezależnie od
+     przyspieszenia rysowania. Kostki są przygotowywane w tej sekundzie. */
+  function zaplanujPrzejscie(n) {
+    const cs = getComputedStyle(n);
+    const koniec = parseFloat(cs.getPropertyValue('--koniec')) || 7;
+    const tempo = parseFloat(cs.getPropertyValue('--tempo')) || 1;
+    const rysowanie = (Math.max(0, koniec - 1) / tempo) * 1000;
+    const proba = n._proba;
+    let przygotowane = null;
+    n._przygotowanie = setTimeout(() => {
+      przygotowane = przygotujRozpad(n).catch(() => null);
+    }, rysowanie + 200);
+    n._przejscie = setTimeout(async () => {
+      const p = await przygotowane;
+      if (proba !== n._proba) {
+        if (p) URL.revokeObjectURL(p.rysunek.url);
+        return;
+      }
+      if (!p) {
+        n.classList.add('odslon');
+        return;
+      }
+      n._rozpad = p;
+      await rozpad(n, p).catch(() => {});
+      if (proba !== n._proba) return;
+      n.classList.add('odkryta');
+      p.warstwa.remove();
+      URL.revokeObjectURL(p.rysunek.url);
+      n._rozpad = null;
+    }, rysowanie + 1000);
+  }
+
   // Ponowne dodanie klasy po wymuszonym przeliczeniu układu startuje animację od zera
   function start(n) {
-    n.classList.remove('rysuj');
+    sprzatnij(n);
     void n.offsetWidth;
     n.classList.add('rysuj');
+    zaplanujPrzejscie(n);
+  }
+
+  function zatrzymaj(n) {
+    sprzatnij(n);
   }
 
   const naglowek = document.querySelector('.naglowek-klon');
@@ -246,7 +486,7 @@
         start(n);
       } else if (poza && n.dataset.stan === 'gra') {
         n.dataset.stan = '';
-        n.classList.remove('rysuj');
+        zatrzymaj(n);
       }
     }
   }
@@ -289,7 +529,7 @@
     const n = document.getElementById(decodeURIComponent(link.hash.slice(1)))?.querySelector('.szkic-nakladka');
     if (!n || !gotowe.has(n)) return;
     n.dataset.stan = '';
-    n.classList.remove('rysuj');
+    zatrzymaj(n);
     planuj();
   });
 })();
