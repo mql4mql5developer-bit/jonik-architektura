@@ -622,7 +622,7 @@
    Każdy sześcian ma z przodu wycinek gotowego rysunku, z tyłu wycinek
    zdjęcia, a po bokach szare ściany. Fala z prawej na lewo zamienia rysunek
    na sześciany z widocznym obrysem krawędzi i obraca je na stronę ze
-   zdjęciem, a potem sześciany scalają się w zdjęcie.
+   zdjęciem; tuż za falą sześciany scalają się w zdjęcie.
    Ruch: klon.js. */
 .rozpad-kostki {
   position: absolute;

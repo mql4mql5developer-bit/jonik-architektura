@@ -228,8 +228,8 @@
      rysunek dzieli się na sześciany z obrysem krawędzi, które odsuwają się
      od siebie i obracają wokół pionowej osi (widać ich boczne ściany), a na
      ich przeciwnej stronie jest zdjęcie. Przed falą rysunek jest jeszcze
-     w całości. Na końcu obrys znika, szczeliny się zamykają i sześciany
-     scalają się w jedno zdjęcie. */
+     w całości. Każdy sześcian zaraz po obrocie traci obrys i dosuwa się do
+     sąsiadów, więc zdjęcie scala się w locie, tuż za przechodzącą falą. */
   const KATALOG_SKRYPTU = document.currentScript?.src || location.href;
   const WLASCIWOSCI = [
     'transform', 'transform-origin', 'transform-box', 'opacity', 'visibility',
@@ -239,8 +239,7 @@
   const FALA = 1100; // ms: przejście fali od prawej do lewej krawędzi
   const SKOS = 180; // ms: opóźnienie fali od góry do dołu (lekko ukośne czoło)
   const OBROT = 750; // ms: odwrócenie jednego kafelka
-  const POSTOJ = 250; // ms: odwrócone kafelki ze szczelinami
-  const SCALANIE = 550; // ms: szczeliny się zamykają
+  const SCALANIE = 350; // ms: obrócony sześcian dosuwa się do sąsiadów, tuż za falą
   const SZCZELINA = 0.86; // skala sześcianu po poszatkowaniu
 
   // Napisy na rysunku (podpisy miast) w obrazie nie widzą czcionek strony,
@@ -408,7 +407,7 @@
     const { warstwa, tlo, kostki, d } = p;
     n.after(warstwa);
     n.classList.add('rozpad');
-    const calosc = FALA + SKOS + OBROT + POSTOJ + SCALANIE;
+    const calosc = FALA + SKOS + OBROT + SCALANIE;
     const ulamek = (ms) => ms / calosc;
     // Sześcian jest cofnięty o pół głębokości, więc jego przednia (a na końcu
     // tylna) ściana leży dokładnie w płaszczyźnie zdjęcia, a obraca się
@@ -418,9 +417,11 @@
     const animacje = kostki.map(({ kostka, k, w }) => {
       // Fala idzie z prawej na lewo: prawa kolumna obraca się pierwsza.
       // Dopiero gdy fala dotrze do sześcianu, pojawia się jego obrys,
-      // a sam sześcian odrywa się od sąsiadów, obracając się.
+      // a sam sześcian odrywa się od sąsiadów, obracając się. Zaraz po
+      // obrocie obrys znika i sześcian wraca do pełnego rozmiaru.
       const start = (1 - k) * FALA + w * SKOS;
       kostka._obrys = setTimeout(() => kostka.classList.add('z-obrysem'), start);
+      kostka._scal = setTimeout(() => kostka.classList.remove('z-obrysem'), start + OBROT);
       const unies = d * (0.5 + Math.random() * 0.3);
       return kostka.animate(
         [
@@ -428,31 +429,16 @@
           { offset: ulamek(start), transform: uklad(0, 0, 1), easing: 'cubic-bezier(.45,0,.55,1)' },
           // Prawa ściana obraca się ku widzowi, sześcian przetacza się w lewo
           { offset: ulamek(start + OBROT / 2), transform: uklad(unies, -90, SZCZELINA), easing: 'cubic-bezier(.45,0,.55,1)' },
-          { offset: ulamek(start + OBROT), transform: uklad(0, -180, SZCZELINA) },
-          { offset: ulamek(calosc - SCALANIE), transform: uklad(0, -180, SZCZELINA), easing: 'cubic-bezier(.4,0,.2,1)' },
+          { offset: ulamek(start + OBROT), transform: uklad(0, -180, SZCZELINA), easing: 'cubic-bezier(.4,0,.2,1)' },
+          { offset: ulamek(start + OBROT + SCALANIE), transform: uklad(0, -180, 1) },
           { offset: 1, transform: uklad(0, -180, 1) },
         ],
         { duration: calosc, fill: 'both' }
       );
     });
-    // Obrys znika przed scaleniem
-    setTimeout(() => {
-      for (const { kostka } of kostki) {
-        clearTimeout(kostka._obrys);
-        kostka.classList.remove('z-obrysem');
-      }
-    }, calosc - SCALANIE);
-    // Tło szczelin (ciemniejsze, żeby było widać głębię) jest pod sześcianami
-    // od początku, ale widać je dopiero tam, gdzie fala je rozsunęła.
-    // Przy scalaniu znika pod domkniętymi sześcianami.
-    tlo.animate(
-      [
-        { backgroundColor: '#d3d9db', opacity: 1 },
-        { backgroundColor: '#d3d9db', opacity: 1, offset: ulamek(calosc - SCALANIE) },
-        { backgroundColor: '#d3d9db', opacity: 0 },
-      ],
-      { duration: calosc, fill: 'forwards' }
-    );
+    // Tło szczelin (ciemniejsze, żeby było widać głębię) leży pod sześcianami;
+    // widać je tylko tam, gdzie fala je rozsunęła
+    tlo.style.background = '#d3d9db';
     return Promise.all(animacje.map((a) => a.finished));
   }
 
