@@ -235,11 +235,11 @@
     'transform', 'transform-origin', 'transform-box', 'opacity', 'visibility',
     'stroke-dasharray', 'stroke-dashoffset', 'stroke-opacity', 'fill-opacity', 'stroke-width',
   ];
-  const KOSTEK = 150; // przybliżona liczba sześcianów na jednym zdjęciu
-  const FALA = 1100; // ms: przejście fali od prawej do lewej krawędzi
-  const SKOS = 180; // ms: opóźnienie fali od góry do dołu (lekko ukośne czoło)
-  const OBROT = 750; // ms: odwrócenie jednego kafelka
-  const SCALANIE = 350; // ms: obrócony sześcian dosuwa się do sąsiadów, tuż za falą
+  const KOSTEK = 60; // przybliżona liczba sześcianów na jednym zdjęciu
+  const FALA = 2200; // ms: przejście fali od prawej do lewej krawędzi
+  const SKOS = 360; // ms: opóźnienie fali od góry do dołu (lekko ukośne czoło)
+  const OBROT = 1500; // ms: odwrócenie jednego sześcianu
+  const SCALANIE = 700; // ms: obrócony sześcian dosuwa się do sąsiadów, tuż za falą
   const SZCZELINA = 0.86; // skala sześcianu po poszatkowaniu
 
   // Napisy na rysunku (podpisy miast) w obrazie nie widzą czcionek strony,
