@@ -224,19 +224,18 @@
   /* Gotowy rysunek jest zapisywany jako obraz: klon SVG dostaje w stylach
      stan, w jakim kreski i ruchome części skończyły animację. Ten obraz
      (przednia ściana) i zdjęcie (tylna ściana) są tłem ścian sześcianów.
-     Najpierw rysunek zostaje poszatkowany: sześciany odsuwają się od
-     siebie i pojawia się obrys ich krawędzi. Potem z prawej na lewo
-     przetacza się fala, która obraca sześciany wokół pionowej osi (widać
-     ich boczne ściany), a na ich przeciwnej stronie jest zdjęcie. Na końcu
-     obrys znika, szczeliny się zamykają i sześciany scalają się w jedno
-     zdjęcie. */
+     Od razu z prawej na lewo przetacza się fala: tam, gdzie dociera,
+     rysunek dzieli się na sześciany z obrysem krawędzi, które odsuwają się
+     od siebie i obracają wokół pionowej osi (widać ich boczne ściany), a na
+     ich przeciwnej stronie jest zdjęcie. Przed falą rysunek jest jeszcze
+     w całości. Na końcu obrys znika, szczeliny się zamykają i sześciany
+     scalają się w jedno zdjęcie. */
   const KATALOG_SKRYPTU = document.currentScript?.src || location.href;
   const WLASCIWOSCI = [
     'transform', 'transform-origin', 'transform-box', 'opacity', 'visibility',
     'stroke-dasharray', 'stroke-dashoffset', 'stroke-opacity', 'fill-opacity', 'stroke-width',
   ];
   const KOSTEK = 150; // przybliżona liczba sześcianów na jednym zdjęciu
-  const SZATKOWANIE = 450; // ms: rysunek rozpada się na kafelki
   const FALA = 1100; // ms: przejście fali od prawej do lewej krawędzi
   const SKOS = 180; // ms: opóźnienie fali od góry do dołu (lekko ukośne czoło)
   const OBROT = 750; // ms: odwrócenie jednego kafelka
@@ -409,7 +408,7 @@
     const { warstwa, tlo, kostki, d } = p;
     n.after(warstwa);
     n.classList.add('rozpad');
-    const calosc = SZATKOWANIE + FALA + SKOS + OBROT + POSTOJ + SCALANIE;
+    const calosc = FALA + SKOS + OBROT + POSTOJ + SCALANIE;
     const ulamek = (ms) => ms / calosc;
     // Sześcian jest cofnięty o pół głębokości, więc jego przednia (a na końcu
     // tylna) ściana leży dokładnie w płaszczyźnie zdjęcia, a obraca się
@@ -417,14 +416,16 @@
     const uklad = (z, kat, skala) =>
       `translateZ(${z - d / 2}px) rotateY(${kat}deg) scale3d(${skala},${skala},${skala})`;
     const animacje = kostki.map(({ kostka, k, w }) => {
-      // Fala idzie z prawej na lewo: prawa kolumna obraca się pierwsza
-      const start = SZATKOWANIE + (1 - k) * FALA + w * SKOS;
+      // Fala idzie z prawej na lewo: prawa kolumna obraca się pierwsza.
+      // Dopiero gdy fala dotrze do sześcianu, pojawia się jego obrys,
+      // a sam sześcian odrywa się od sąsiadów, obracając się.
+      const start = (1 - k) * FALA + w * SKOS;
+      kostka._obrys = setTimeout(() => kostka.classList.add('z-obrysem'), start);
       const unies = d * (0.5 + Math.random() * 0.3);
       return kostka.animate(
         [
-          { offset: 0, transform: uklad(0, 0, 1), easing: 'cubic-bezier(.3,0,.2,1)' },
-          { offset: ulamek(SZATKOWANIE), transform: uklad(0, 0, SZCZELINA) },
-          { offset: ulamek(start), transform: uklad(0, 0, SZCZELINA), easing: 'cubic-bezier(.45,0,.55,1)' },
+          { offset: 0, transform: uklad(0, 0, 1) },
+          { offset: ulamek(start), transform: uklad(0, 0, 1), easing: 'cubic-bezier(.45,0,.55,1)' },
           // Prawa ściana obraca się ku widzowi, sześcian przetacza się w lewo
           { offset: ulamek(start + OBROT / 2), transform: uklad(unies, -90, SZCZELINA), easing: 'cubic-bezier(.45,0,.55,1)' },
           { offset: ulamek(start + OBROT), transform: uklad(0, -180, SZCZELINA) },
@@ -434,15 +435,19 @@
         { duration: calosc, fill: 'both' }
       );
     });
-    // Obrys krawędzi sześcianów pojawia się przy szatkowaniu i znika przed scaleniem
-    requestAnimationFrame(() => warstwa.classList.add('z-obrysem'));
-    setTimeout(() => warstwa.classList.remove('z-obrysem'), calosc - SCALANIE);
-    // Szczeliny między sześcianami ciemnieją, żeby było widać głębię,
-    // a przy scalaniu tło znika pod domkniętymi sześcianami
+    // Obrys znika przed scaleniem
+    setTimeout(() => {
+      for (const { kostka } of kostki) {
+        clearTimeout(kostka._obrys);
+        kostka.classList.remove('z-obrysem');
+      }
+    }, calosc - SCALANIE);
+    // Tło szczelin (ciemniejsze, żeby było widać głębię) jest pod sześcianami
+    // od początku, ale widać je dopiero tam, gdzie fala je rozsunęła.
+    // Przy scalaniu znika pod domkniętymi sześcianami.
     tlo.animate(
       [
-        { backgroundColor: '#fff' },
-        { backgroundColor: '#d3d9db', offset: ulamek(SZATKOWANIE) },
+        { backgroundColor: '#d3d9db', opacity: 1 },
         { backgroundColor: '#d3d9db', opacity: 1, offset: ulamek(calosc - SCALANIE) },
         { backgroundColor: '#d3d9db', opacity: 0 },
       ],
@@ -464,9 +469,10 @@
   }
 
   /* Rysunek kończy się po (--koniec - 1 s) / --tempo, czyli szybciej niż
-     dawniej. Przejście do zdjęcia (rozpad na kostki) zaczyna się jednak
-     w dawnym momencie, po --koniec od startu, bez przyspieszenia: do tej
-     chwili widać gotowy rysunek. Kostki są przygotowywane w tym czasie. */
+     dawniej. Gotowy rysunek stoi potem przez połowę czasu, jaki dawniej
+     mijał od końca rysowania do startu obrotów (do dawnego --koniec plus
+     szatkowanie 0,45 s), i rusza fala sześcianów. Sześciany są
+     przygotowywane w tym czasie. */
   function zaplanujPrzejscie(n) {
     const cs = getComputedStyle(n);
     const koniec = parseFloat(cs.getPropertyValue('--koniec')) || 7;
@@ -476,7 +482,7 @@
     let przygotowane = null;
     n._przygotowanie = setTimeout(() => {
       przygotowane = przygotujRozpad(n).catch(() => null);
-    }, rysowanie + 200);
+    }, rysowanie + 100);
     n._przejscie = setTimeout(async () => {
       const p = await przygotowane;
       if (proba !== n._proba) {
@@ -494,7 +500,7 @@
       p.warstwa.remove();
       URL.revokeObjectURL(p.rysunek.url);
       n._rozpad = null;
-    }, Math.max(koniec * 1000, rysowanie + 1000));
+    }, rysowanie + Math.max(400, (koniec * 1000 + 450 - rysowanie) / 2));
   }
 
   // Ponowne dodanie klasy po wymuszonym przeliczeniu układu startuje animację od zera

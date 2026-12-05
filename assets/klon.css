@@ -620,9 +620,9 @@
 
 /* Przejście do zdjęcia: warstwa sześcianów leży dokładnie na nakładce.
    Każdy sześcian ma z przodu wycinek gotowego rysunku, z tyłu wycinek
-   zdjęcia, a po bokach szare ściany. Rysunek zostaje poszatkowany na
-   sześciany z widocznym obrysem krawędzi, fala z prawej na lewo obraca je
-   na stronę ze zdjęciem, a potem sześciany scalają się w zdjęcie.
+   zdjęcia, a po bokach szare ściany. Fala z prawej na lewo zamienia rysunek
+   na sześciany z widocznym obrysem krawędzi i obraca je na stronę ze
+   zdjęciem, a potem sześciany scalają się w zdjęcie.
    Ruch: klon.js. */
 .rozpad-kostki {
   position: absolute;
@@ -677,7 +677,7 @@
 
 .rozpad-kostki__sciana--bok::after,
 .rozpad-kostki__sciana--pozioma::after,
-.rozpad-kostki.z-obrysem .rozpad-kostki__sciana::after {
+.rozpad-kostki__kostka.z-obrysem .rozpad-kostki__sciana::after {
   opacity: 1;
 }
 
