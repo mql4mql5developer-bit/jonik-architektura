@@ -223,25 +223,26 @@
 
   /* Gotowy rysunek jest zapisywany jako obraz: klon SVG dostaje w stylach
      stan, w jakim kreski i ruchome części skończyły animację. Ten obraz
-     (przód kafelków) i zdjęcie (tył kafelków) są tłem kilkuset kafelków.
-     Najpierw rysunek zostaje poszatkowany: kafelki odsuwają się od siebie
-     i widać szczeliny. Potem z prawej na lewo przetacza się fala, która
-     odwraca kafelki (każdy unosi się ku widzowi i obraca), a na ich
-     odwrocie powstaje zdjęcie. Na końcu szczeliny się zamykają i kafelki
-     scalają się w jedno zdjęcie. */
+     (przednia ściana) i zdjęcie (tylna ściana) są tłem ścian sześcianów.
+     Najpierw rysunek zostaje poszatkowany: sześciany odsuwają się od
+     siebie i pojawia się obrys ich krawędzi. Potem z prawej na lewo
+     przetacza się fala, która obraca sześciany wokół pionowej osi (widać
+     ich boczne ściany), a na ich przeciwnej stronie jest zdjęcie. Na końcu
+     obrys znika, szczeliny się zamykają i sześciany scalają się w jedno
+     zdjęcie. */
   const KATALOG_SKRYPTU = document.currentScript?.src || location.href;
   const WLASCIWOSCI = [
     'transform', 'transform-origin', 'transform-box', 'opacity', 'visibility',
     'stroke-dasharray', 'stroke-dashoffset', 'stroke-opacity', 'fill-opacity', 'stroke-width',
   ];
-  const KOSTEK = 260; // przybliżona liczba kafelków na jednym zdjęciu
+  const KOSTEK = 150; // przybliżona liczba sześcianów na jednym zdjęciu
   const SZATKOWANIE = 450; // ms: rysunek rozpada się na kafelki
   const FALA = 1100; // ms: przejście fali od prawej do lewej krawędzi
   const SKOS = 180; // ms: opóźnienie fali od góry do dołu (lekko ukośne czoło)
   const OBROT = 750; // ms: odwrócenie jednego kafelka
   const POSTOJ = 250; // ms: odwrócone kafelki ze szczelinami
   const SCALANIE = 550; // ms: szczeliny się zamykają
-  const SZCZELINA = 0.88; // skala kafelka po poszatkowaniu
+  const SZCZELINA = 0.86; // skala sześcianu po poszatkowaniu
 
   // Napisy na rysunku (podpisy miast) w obrazie nie widzą czcionek strony,
   // więc czcionka Jost jest dołączana do rysunku
@@ -336,58 +337,95 @@
     });
     const tlo = document.createElement('div');
     tlo.className = 'rozpad-kostki__tlo';
-    warstwa.append(tlo);
+    // Wspólna scena 3D: sześciany zasłaniają się nawzajem zgodnie z głębią
+    const scena = document.createElement('div');
+    scena.className = 'rozpad-kostki__scena';
+    warstwa.append(tlo, scena);
 
     const przod = `url("${rysunek.url}")`;
     const tyl = `url("${img.currentSrc || img.src}")`;
+    const d = bok; // głębokość sześcianu
+    const sciana = (klasa, styl) => {
+      const e = document.createElement('div');
+      e.className = 'rozpad-kostki__sciana ' + klasa;
+      Object.assign(e.style, styl);
+      return e;
+    };
     const kostki = [];
     for (let w = 0; w < wiersze; w++) {
       for (let k = 0; k < kolumny; k++) {
         const x = k * bok;
         const y = w * bok;
-        const kw = Math.min(bok, W - x);
-        const kh = Math.min(bok, H - y);
+        // Sześciany zachodzą na siebie o ułamek piksela, żeby po scaleniu nie było szczelin
+        const kw = Math.min(bok, W - x) + 0.6;
+        const kh = Math.min(bok, H - y) + 0.6;
         const kostka = document.createElement('div');
         kostka.className = 'rozpad-kostki__kostka';
-        // Kafelki zachodzą na siebie o ułamek piksela, żeby po scaleniu nie było szczelin
         Object.assign(kostka.style, {
           left: x + 'px',
           top: y + 'px',
-          width: kw + 0.6 + 'px',
-          height: kh + 0.6 + 'px',
+          width: kw + 'px',
+          height: kh + 'px',
         });
-        const a = document.createElement('div');
-        a.className = 'rozpad-kostki__sciana';
-        a.style.background = `${przod} ${rysunek.x - x}px ${rysunek.y - y}px / ${rysunek.w}px ${rysunek.h}px no-repeat, #fff`;
-        const b = document.createElement('div');
-        b.className = 'rozpad-kostki__sciana rozpad-kostki__sciana--tyl';
-        // Tył jest obrócony o 180°, a kostka na końcu też, więc zdjęcie wraca nieodbite
-        b.style.background = `${tyl} ${zdjecie.x - x}px ${zdjecie.y - y}px / ${zdjecie.w}px ${zdjecie.h}px no-repeat, ${tloStrony}`;
-        kostka.append(a, b);
-        warstwa.append(kostka);
+        kostka.append(
+          sciana('rozpad-kostki__sciana--przod', {
+            inset: '0',
+            transform: `translateZ(${d / 2}px)`,
+            background: `${przod} ${rysunek.x - x}px ${rysunek.y - y}px / ${rysunek.w}px ${rysunek.h}px no-repeat, #fff`,
+          }),
+          // Tył jest obrócony o 180°, a sześcian na końcu też, więc zdjęcie wraca nieodbite
+          sciana('rozpad-kostki__sciana--tyl', {
+            inset: '0',
+            transform: `rotateY(180deg) translateZ(${d / 2}px)`,
+            background: `${tyl} ${zdjecie.x - x}px ${zdjecie.y - y}px / ${zdjecie.w}px ${zdjecie.h}px no-repeat, ${tloStrony}`,
+          }),
+          ...[90, -90].map((kat) =>
+            sciana('rozpad-kostki__sciana--bok', {
+              left: (kw - d) / 2 + 'px',
+              top: '0',
+              width: d + 'px',
+              height: kh + 'px',
+              transform: `rotateY(${kat}deg) translateZ(${kw / 2}px)`,
+            })
+          ),
+          ...[90, -90].map((kat) =>
+            sciana('rozpad-kostki__sciana--pozioma', {
+              left: '0',
+              top: (kh - d) / 2 + 'px',
+              width: kw + 'px',
+              height: d + 'px',
+              transform: `rotateX(${kat}deg) translateZ(${kh / 2}px)`,
+            })
+          )
+        );
+        scena.append(kostka);
         kostki.push({ kostka, k: (k + 0.5) / kolumny, w: (w + 0.5) / wiersze });
       }
     }
-    return { warstwa, tlo, kostki, rysunek, W, H };
+    return { warstwa, tlo, kostki, rysunek, d };
   }
 
   function rozpad(n, p) {
-    const { warstwa, tlo, kostki } = p;
+    const { warstwa, tlo, kostki, d } = p;
     n.after(warstwa);
     n.classList.add('rozpad');
     const calosc = SZATKOWANIE + FALA + SKOS + OBROT + POSTOJ + SCALANIE;
     const ulamek = (ms) => ms / calosc;
-    const uklad = (z, kat, skala) => `translateZ(${z}px) rotateY(${kat}deg) scale(${skala})`;
+    // Sześcian jest cofnięty o pół głębokości, więc jego przednia (a na końcu
+    // tylna) ściana leży dokładnie w płaszczyźnie zdjęcia, a obraca się
+    // wokół własnego środka
+    const uklad = (z, kat, skala) =>
+      `translateZ(${z - d / 2}px) rotateY(${kat}deg) scale3d(${skala},${skala},${skala})`;
     const animacje = kostki.map(({ kostka, k, w }) => {
-      // Fala idzie z prawej na lewo: prawa kolumna odwraca się pierwsza
+      // Fala idzie z prawej na lewo: prawa kolumna obraca się pierwsza
       const start = SZATKOWANIE + (1 - k) * FALA + w * SKOS;
-      const unies = 40 + Math.random() * 20;
+      const unies = d * (0.5 + Math.random() * 0.3);
       return kostka.animate(
         [
           { offset: 0, transform: uklad(0, 0, 1), easing: 'cubic-bezier(.3,0,.2,1)' },
           { offset: ulamek(SZATKOWANIE), transform: uklad(0, 0, SZCZELINA) },
           { offset: ulamek(start), transform: uklad(0, 0, SZCZELINA), easing: 'cubic-bezier(.45,0,.55,1)' },
-          // Prawa krawędź unosi się ku widzowi i kafelek przewraca się w lewo
+          // Prawa ściana obraca się ku widzowi, sześcian przetacza się w lewo
           { offset: ulamek(start + OBROT / 2), transform: uklad(unies, -90, SZCZELINA), easing: 'cubic-bezier(.45,0,.55,1)' },
           { offset: ulamek(start + OBROT), transform: uklad(0, -180, SZCZELINA) },
           { offset: ulamek(calosc - SCALANIE), transform: uklad(0, -180, SZCZELINA), easing: 'cubic-bezier(.4,0,.2,1)' },
@@ -396,14 +434,17 @@
         { duration: calosc, fill: 'both' }
       );
     });
-    // Szczeliny między kafelkami ciemnieją, żeby było widać głębię,
-    // a przy scalaniu tło znika pod domkniętymi kafelkami
+    // Obrys krawędzi sześcianów pojawia się przy szatkowaniu i znika przed scaleniem
+    requestAnimationFrame(() => warstwa.classList.add('z-obrysem'));
+    setTimeout(() => warstwa.classList.remove('z-obrysem'), calosc - SCALANIE);
+    // Szczeliny między sześcianami ciemnieją, żeby było widać głębię,
+    // a przy scalaniu tło znika pod domkniętymi sześcianami
     tlo.animate(
       [
         { backgroundColor: '#fff' },
-        { backgroundColor: '#d9dee0', offset: ulamek(SZATKOWANIE) },
-        { backgroundColor: '#d9dee0', opacity: 1, offset: ulamek(calosc - SCALANIE) },
-        { backgroundColor: '#d9dee0', opacity: 0 },
+        { backgroundColor: '#d3d9db', offset: ulamek(SZATKOWANIE) },
+        { backgroundColor: '#d3d9db', opacity: 1, offset: ulamek(calosc - SCALANIE) },
+        { backgroundColor: '#d3d9db', opacity: 0 },
       ],
       { duration: calosc, fill: 'forwards' }
     );

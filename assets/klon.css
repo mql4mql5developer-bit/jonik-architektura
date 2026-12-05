@@ -618,15 +618,15 @@
   }
 }
 
-/* Przejście do zdjęcia: warstwa kafelków leży dokładnie na nakładce. Każdy
-   kafelek ma dwie ściany: z przodu wycinek gotowego rysunku, z tyłu wycinek
-   zdjęcia. Rysunek zostaje poszatkowany na kafelki, fala z prawej na lewo
-   odwraca je na stronę ze zdjęciem, a potem kafelki scalają się w zdjęcie.
+/* Przejście do zdjęcia: warstwa sześcianów leży dokładnie na nakładce.
+   Każdy sześcian ma z przodu wycinek gotowego rysunku, z tyłu wycinek
+   zdjęcia, a po bokach szare ściany. Rysunek zostaje poszatkowany na
+   sześciany z widocznym obrysem krawędzi, fala z prawej na lewo obraca je
+   na stronę ze zdjęciem, a potem sześciany scalają się w zdjęcie.
    Ruch: klon.js. */
 .rozpad-kostki {
   position: absolute;
   z-index: 2;
-  perspective: 900px;
   pointer-events: none;
 }
 
@@ -634,6 +634,13 @@
   position: absolute;
   inset: 0;
   background: #fff;
+}
+
+.rozpad-kostki__scena {
+  position: absolute;
+  inset: 0;
+  perspective: 900px;
+  transform-style: preserve-3d;
 }
 
 .rozpad-kostki__kostka {
@@ -644,14 +651,34 @@
 
 .rozpad-kostki__sciana {
   position: absolute;
-  inset: 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   background-repeat: no-repeat;
 }
 
-.rozpad-kostki__sciana--tyl {
-  transform: rotateY(180deg);
+/* Ściany boczne: jasnoszare, z cieniem ku krawędziom, żeby było widać bryłę */
+.rozpad-kostki__sciana--bok {
+  background: linear-gradient(90deg, #aab4b8, #e3e8ea 45%, #c4cdd0);
+}
+
+.rozpad-kostki__sciana--pozioma {
+  background: linear-gradient(#9aa5a9, #cfd6d9);
+}
+
+/* Obrys krawędzi sześcianu */
+.rozpad-kostki__sciana::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(25, 35, 40, 0.7);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.rozpad-kostki__sciana--bok::after,
+.rozpad-kostki__sciana--pozioma::after,
+.rozpad-kostki.z-obrysem .rozpad-kostki__sciana::after {
+  opacity: 1;
 }
 
 @keyframes odslon-zdjecie {
